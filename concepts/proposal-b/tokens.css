@@ -1,0 +1,68 @@
+/* DESIGN TOKENS: the one place to change colors, type, spacing, borders and motion.
+   Values come from the approved Stitch design. Nothing here is content or logic.
+   styles.css only reads these variables; it never hard-codes a color or size that belongs here. */
+
+@font-face{font-family:"Urbanist";src:url("fonts/Urbanist-var-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Figtree";src:url("fonts/Figtree-var-latin.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-400-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/IBMPlexMono-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+:root{
+  /* ---- color: approved palette ---- */
+  --deep-slate:#4C5274;          /* body text */
+  --deep-slate-ink:#282E4E;      /* headings, strong text */
+  --deep-slate-muted:#565C7F;    /* secondary text */
+  --cerulean:#2F5D9B;
+  --cerulean-tint:#ECF1FF;       --on-cerulean-tint:#003061;
+  --sky-blue:#4FA9E0;
+  --sky-blue-tint:#E5F2FF;       --on-sky-blue-tint:#00344D;
+  --turquoise:#1FA7A1;           /* decorative only: borders, bars, diagrams, badges */
+  --on-turquoise:#00201E;
+  --turquoise-tint:#E6F4F1;      --on-turquoise-tint:#003735;
+  --turquoise-deep:#006A66;      /* primary filled buttons and selected controls */
+  --jade-green:#2F9B7A;
+  --jade-tint:#E1F6E7;           --on-jade-tint:#003829;
+  --linen:#F7F5F0;               /* page */
+  --linen-subtle:#EFECE4;
+  --cloud-white:#FFFFFF;         /* surfaces */
+  --border-hairline:#D4D0C7;
+
+  /* ---- color: roles (use these in components) ---- */
+  --c-page:var(--linen);
+  --c-surface:var(--cloud-white);
+  --c-text:var(--deep-slate);
+  --c-text-strong:var(--deep-slate-ink);
+  --c-text-muted:var(--deep-slate-muted);
+  --c-line:var(--border-hairline);
+  --c-label:var(--cerulean);
+  --c-primary:var(--turquoise-deep);
+  --c-on-primary:var(--turquoise-tint);
+  --c-focus:var(--cerulean);
+
+  /* ---- type ---- */
+  --font-display:"Urbanist","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --display-lg:300 52px/56px var(--font-display);      --display-lg-ls:-1.5px;
+  --display-lg-m:400 32px/38px var(--font-display);    --display-lg-m-ls:-.75px;
+  --headline-lg:400 36px/42px var(--font-display);     --headline-lg-ls:-.75px;
+  --headline-lg-m:500 28px/34px var(--font-display);   --headline-lg-m-ls:-.5px;
+  --headline-md:500 24px/30px var(--font-display);     --headline-md-ls:-.25px;
+  --title-lg:600 20px/26px var(--font-display);
+  --body-lg:400 17px/27px var(--font-body);
+  --body-md:400 15px/24px var(--font-body);
+  --label-lg:600 14px/20px var(--font-body);           --label-lg-ls:.25px;
+  --label-sm:500 12px/16px var(--font-mono);           --label-sm-ls:1px;
+
+  /* ---- spacing ---- */
+  --g-xs:4px; --g-sm:8px; --g-md:16px; --g-lg:24px; --g-xl:32px;
+  --section:64px; --page-margin:40px; --rail:260px; --content:920px;
+
+  /* ---- shape ---- */
+  --r-sm:2px; --r:4px; --r-md:6px; --r-lg:8px;   /* never pill-shaped */
+  --bw:1px; --bw-accent:2px; --bw-top:4px;
+
+  /* ---- motion ---- */
+  --t-state:120ms ease-out;
+  --t-enter:240ms cubic-bezier(.2,0,0,1);
+}

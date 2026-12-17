@@ -2,6 +2,8 @@
 
 Status: proposal only. The editor and the signing service are **not built**. The public proposal prototype in this folder already uses the data model below.
 
+Current state: the public proposal now uses the approved Stitch design (see `EDITING.md` for where everything lives). The editor and signing service remain unbuilt.
+
 ## 1. One source of truth
 
 ```

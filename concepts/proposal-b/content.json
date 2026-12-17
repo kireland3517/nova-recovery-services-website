@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "meta": {
-    "version": "draft-1",
+    "version": "draft-2",
     "title": "Website proposal",
     "validityDays": 30,
     "currency": "USD",
@@ -11,55 +11,61 @@
     },
     "author": {
       "name": "Katie"
-    }
+    },
+    "prepared": "December 2026",
+    "platformName": "Squarespace Core"
   },
   "sections": [
     {
       "id": "vision",
       "visible": true,
-      "nav": "Vision",
+      "nav": "The Vision",
       "title": "The Vision",
       "headline": "A website that reflects your purpose."
     },
     {
       "id": "packages",
       "visible": true,
-      "nav": "Packages",
+      "nav": "Website Packages",
       "title": "Website Packages",
-      "headline": "Three ways to bring NOVA online."
+      "headline": "Three ways to bring NOVA online.",
+      "desc": "Fixed-price packages. Choose the one that feels right and it carries through the whole proposal."
     },
     {
       "id": "deliverables",
       "visible": true,
-      "nav": "Deliverables",
+      "nav": "Scope & Deliverables",
       "title": "Scope & Deliverables",
-      "headline": "Compare your options."
+      "headline": "Compare your options.",
+      "desc": "Every package includes mobile-friendly design, colors and fonts. Here is what each one adds."
     },
     {
       "id": "platform",
       "visible": true,
-      "nav": "Platform",
+      "nav": "Platform & Ownership",
       "title": "Platform & Ownership",
       "headline": "Built for you. Owned by you."
     },
     {
       "id": "enhancements",
       "visible": true,
-      "nav": "Enhancements",
+      "nav": "Optional Enhancements",
       "title": "Optional Enhancements",
-      "headline": "Make it your own."
+      "headline": "Make it your own.",
+      "desc": "Prices apply only when the service is not already included in your package."
     },
     {
       "id": "investment",
       "visible": true,
-      "nav": "Investment",
+      "nav": "Your Investment",
       "title": "Your Investment",
-      "headline": "Clear costs, no surprises."
+      "headline": "Clear costs, no surprises.",
+      "desc": "Your project fee, any enhancements you choose and your yearly costs are shown separately."
     },
     {
       "id": "timeline",
       "visible": true,
-      "nav": "Timeline",
+      "nav": "Project Timeline",
       "title": "Project Timeline",
       "headline": "From concept to launch."
     },
@@ -73,7 +79,7 @@
     {
       "id": "terms",
       "visible": true,
-      "nav": "Terms",
+      "nav": "Project Terms",
       "title": "Project Terms",
       "headline": "The important details."
     },
@@ -115,6 +121,47 @@
         "Let organizations ask about trainings and supervision"
       ],
       "aim": "Aim: more inquiries from the people you serve. Search rankings are not guaranteed."
+    },
+    "principles": [
+      {
+        "tone": "turquoise",
+        "title": "Warm and personal",
+        "text": "Plain, friendly wording that sounds like you, on phones and computers."
+      },
+      {
+        "tone": "cerulean",
+        "title": "Builds credibility",
+        "text": "A clear page that shows who you are and how to reach you."
+      },
+      {
+        "tone": "sky",
+        "title": "Grows with you",
+        "text": "A foundation you can add to later without starting over."
+      }
+    ],
+    "figure": {
+      "src": "images/placeholder-photo.svg",
+      "alt": "Neutral placeholder where a photograph will go",
+      "label": "Fig 1.1 · Placeholder",
+      "caption": "Photo to be selected"
+    },
+    "diagram": {
+      "title": "How it comes together",
+      "steps": [
+        {
+          "label": "01. Design and wording, together",
+          "tag": "With you"
+        },
+        {
+          "label": "02. The website build",
+          "tag": "{{deliveryRange}}"
+        },
+        {
+          "label": "03. Domain, site and accounts",
+          "tag": "Client-owned accounts",
+          "tone": "jade"
+        }
+      ]
     }
   },
   "packages": [
@@ -216,11 +263,11 @@
     "note": "Business Growth includes setup of up to five initial resources supplied or approved by you, five reusable invoice service items and three inquiry response templates. Consultation scheduling includes one appointment type. Search rankings are not guaranteed.",
     "groups": [
       {
-        "title": "Pages and writing",
+        "title": "Website Design",
         "rows": [
           {
             "id": "pages",
-            "label": "Website pages",
+            "label": "Number of website pages",
             "values": {
               "f": "1",
               "p": "4",
@@ -228,14 +275,37 @@
             }
           },
           {
-            "id": "mobile",
-            "label": "Mobile-friendly design, colors and fonts",
+            "id": "design",
+            "label": "Custom website design",
             "values": {
               "f": true,
               "p": true,
               "g": true
             }
           },
+          {
+            "id": "mobile",
+            "label": "Responsive desktop and mobile layouts",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "palette",
+            "label": "Color palette and typography",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          }
+        ]
+      },
+      {
+        "title": "Content & Messaging",
+        "rows": [
           {
             "id": "descriptions",
             "label": "Business and service descriptions",
@@ -257,7 +327,7 @@
         ]
       },
       {
-        "title": "Getting found and getting in touch",
+        "title": "Features & Functionality",
         "rows": [
           {
             "id": "contact",
@@ -270,7 +340,7 @@
           },
           {
             "id": "scheduling",
-            "label": "Free consultation scheduling",
+            "label": "Free consultation scheduling (one appointment type)",
             "values": {
               "f": false,
               "p": true,
@@ -278,14 +348,96 @@
             }
           },
           {
-            "id": "domainEmail",
-            "label": "Domain and business email setup",
+            "id": "inquiryForm",
+            "label": "Training and supervision inquiry form",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "invoicing",
+            "label": "Client invoicing and payment setup",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "invoiceItems",
+            "label": "Reusable invoice items",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": "5 items"
+            }
+          },
+          {
+            "id": "library",
+            "label": "Resource library",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": "Up to 5 initial resources"
+            }
+          },
+          {
+            "id": "templates",
+            "label": "Inquiry response email templates",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": "3 templates"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Business Essentials",
+        "rows": [
+          {
+            "id": "domain",
+            "label": "Domain setup",
             "values": {
               "f": true,
               "p": true,
               "g": true
             }
           },
+          {
+            "id": "email",
+            "label": "Professional business email setup",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "seo",
+            "label": "Search engine optimization",
+            "values": {
+              "f": "Foundational",
+              "p": "Foundational",
+              "g": "Enhanced, including AI discoverability setup"
+            }
+          },
+          {
+            "id": "analytics",
+            "label": "Website analytics walkthrough",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          }
+        ]
+      },
+      {
+        "title": "Marketing Materials",
+        "rows": [
           {
             "id": "qr",
             "label": "Website QR code",
@@ -305,47 +457,6 @@
             }
           },
           {
-            "id": "seo",
-            "label": "Search engine optimization",
-            "values": {
-              "f": "Foundational",
-              "p": "Foundational",
-              "g": "Enhanced, including AI discoverability setup"
-            }
-          }
-        ]
-      },
-      {
-        "title": "Business tools",
-        "rows": [
-          {
-            "id": "inquiryForm",
-            "label": "Training and supervision inquiry form",
-            "values": {
-              "f": false,
-              "p": false,
-              "g": true
-            }
-          },
-          {
-            "id": "library",
-            "label": "Resource library",
-            "values": {
-              "f": false,
-              "p": false,
-              "g": true
-            }
-          },
-          {
-            "id": "invoicing",
-            "label": "Client invoicing and payment setup",
-            "values": {
-              "f": false,
-              "p": false,
-              "g": true
-            }
-          },
-          {
             "id": "brochure",
             "label": "One-page digital services brochure",
             "values": {
@@ -353,29 +464,11 @@
               "p": false,
               "g": true
             }
-          },
-          {
-            "id": "templates",
-            "label": "Inquiry response email templates",
-            "values": {
-              "f": false,
-              "p": false,
-              "g": true
-            }
-          },
-          {
-            "id": "analytics",
-            "label": "Website analytics walkthrough",
-            "values": {
-              "f": false,
-              "p": false,
-              "g": true
-            }
           }
         ]
       },
       {
-        "title": "Training, revisions and support",
+        "title": "Training & Support",
         "rows": [
           {
             "id": "training",
@@ -412,17 +505,18 @@
               "p": "1 hour within 30 days",
               "g": "3 hours within 90 days"
             }
+          },
+          {
+            "id": "delivery",
+            "label": "Estimated delivery",
+            "values": {
+              "f": "{{delivery.f}}",
+              "p": "{{delivery.p}}",
+              "g": "{{delivery.g}}"
+            }
           }
         ]
       }
-    ],
-    "essential": [
-      "pages",
-      "tagline",
-      "scheduling",
-      "invoicing",
-      "revisions",
-      "contentUpdates"
     ]
   },
   "enhancements": {
@@ -485,63 +579,41 @@
     ]
   },
   "platform": {
-    "summary": "I recommend Squarespace Core for its ease of use and flexibility as your business grows. Your website and accounts will belong to you, and subscriptions will be paid directly by you.",
-    "access": "I'll work through separate administrator access and show you how to manage your site.",
+    "summary": "I recommend Squarespace Core for NOVA because it offers the flexibility to grow with your business while remaining simple to manage. Its visual editor makes it easy to update content independently, and its built-in tools and integration options provide a strong foundation for future expansion.",
     "flow": [
       {
-        "icon": "user",
-        "title": "You",
-        "text": "Own the website, domain and accounts"
-      },
-      {
-        "icon": "layers",
-        "title": "Squarespace Core",
-        "text": "Recommended for ease of use and room to grow",
-        "costs": [
-          0
-        ]
-      },
-      {
-        "icon": "globe",
         "title": "Your domain and email",
-        "text": "Registered and paid by you",
-        "costs": [
-          1,
-          2
-        ]
+        "text": "Registered and paid by you"
+      },
+      {
+        "title": "Squarespace Core",
+        "text": "Recommended platform, subscription paid by you"
+      },
+      {
+        "title": "Client-owned accounts",
+        "text": "Your website, domain and accounts belong to you",
+        "tone": "jade"
       }
     ],
-    "connects": [
+    "growth": "You can expand your website later, with upgrades quoted based on the work needed.",
+    "assumption": "The pricing and scope in this proposal assume Squarespace Core. If you would prefer another platform, we can talk through what that changes before we begin.",
+    "points": [
       {
-        "label": "Contact form",
-        "row": "contact"
+        "icon": "shield",
+        "title": "Full Ownership",
+        "text": "You own your website, domain and accounts, and you pay your subscriptions directly. I work through separate administrator access."
       },
       {
-        "label": "Domain and business email",
-        "row": "domainEmail"
-      },
-      {
-        "label": "Website QR code",
-        "row": "qr"
-      },
-      {
-        "label": "Consultation scheduling",
-        "row": "scheduling"
-      },
-      {
-        "label": "Invoicing and payments",
-        "row": "invoicing"
-      },
-      {
-        "label": "Analytics walkthrough",
-        "row": "analytics"
+        "icon": "edit",
+        "title": "Easy to Manage",
+        "text": "The visual editor lets you update your own words, photos and business details, and I will show you how to manage your site."
       }
     ],
-    "growth": "You can expand your website later, with upgrades quoted based on the work needed."
+    "flowTitle": "Your Digital Foundation"
   },
   "domains": {
     "title": "Domain name ideas",
-    "note": "Availability may change before registration. A preference is not a commitment.",
+    "note": "Both available names work well. Availability may change before registration, and a preference is not a commitment.",
     "options": [
       {
         "name": "novarecoveryservices.com",
@@ -696,6 +768,12 @@
       "text": "You own your website, domain and accounts. I work through separate administrator access and show you how to manage your site."
     },
     {
+      "id": "platform",
+      "title": "Platform",
+      "open": false,
+      "text": "Pricing and scope assume Squarespace Core, the platform I recommend. If you would prefer another platform, we can talk through what that changes before we begin."
+    },
+    {
       "id": "privacy",
       "title": "Privacy",
       "open": true,
@@ -722,26 +800,8 @@
   "ui": {
     "preparedFor": "Prepared for",
     "validFor": "Valid for {{meta.validityDays}} days",
-    "stats": [
-      {
-        "value": "{{packageCount}}",
-        "label": "website packages"
-      },
-      {
-        "value": "{{fromPrice}}",
-        "label": "starting price"
-      },
-      {
-        "value": "{{payment.beginPct}}/{{payment.launchPct}}",
-        "label": "two simple payments"
-      },
-      {
-        "value": "{{support.technical.days}} days",
-        "label": "support after launch"
-      }
-    ],
     "recommended": "Recommended",
-    "choose": "Choose {{name}}",
+    "choose": "Select {{name}}",
     "selected": "Selected",
     "noPackage": "No package selected yet. Read everything first and choose when you are ready.",
     "yourChoice": "Your choice",
@@ -766,15 +826,29 @@
     "paymentToBegin": "to begin",
     "paymentBeforeLaunch": "before launch",
     "reviewTitle": "Review before you accept",
-    "signNote": "Prototype only: nothing is sent. In the finished proposal this posts to the signing service.",
+    "signNote": "Preview only: nothing has been sent. Signing and saving your acceptance will be switched on before this proposal is shared with you.",
     "compareLink": "Compare every detail",
     "unavailable": "Unavailable",
     "available": "Available",
-    "yearlyLink": "See the yearly breakdown",
+    "yearlyLink": "See the estimated yearly costs",
     "supportPointer": "Optional paid website support is available under Optional Enhancements.",
     "supportBilled": "Billed separately, not part of the project total",
     "pickSupport": "Choose one, or none.",
     "yourPackage": "Your package",
-    "paymentsTitle": "Two payments"
+    "paymentsTitle": "Two payments",
+    "deliveryTitle": "Estimated delivery",
+    "investPackage": "Project fee",
+    "investEnh": "Optional enhancements",
+    "investTotal": "One-time project total",
+    "yearlyTitle": "Yearly operating costs",
+    "yearlyTag": "Paid by you, not part of the project total",
+    "accountTitle": "Direct client accounts",
+    "accountText": "Your Squarespace Core subscription, domain and business email are billed directly to your own accounts, so you keep full ownership from day one.",
+    "timelineBadge": "Estimated: {{weeks}} ({{name}})",
+    "timelineBadgeNone": "Estimated: {{range}}",
+    "signNeeds": "Please complete the following before accepting:",
+    "optionalSupport": "Optional ongoing website support",
+    "payBeginNote": "Due to begin, along with the materials I need.",
+    "payLaunchNote": "Due after your approval and before launch."
   }
 }

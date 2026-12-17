@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Neutral placeholder for a photograph">
+  <rect width="1600" height="1000" fill="#EFECE4"/>
+  <rect y="640" width="1600" height="360" fill="#E3DFD3"/>
+  <rect x="150" y="300" width="560" height="340" fill="#F7F5F0" stroke="#D4D0C7" stroke-width="3"/>
+  <rect x="190" y="340" width="260" height="22" fill="#D4D0C7"/>
+  <rect x="190" y="385" width="480" height="14" fill="#E3DFD3"/>
+  <rect x="190" y="415" width="420" height="14" fill="#E3DFD3"/>
+  <rect x="190" y="445" width="450" height="14" fill="#E3DFD3"/>
+  <circle cx="1130" cy="400" r="150" fill="#E6F4F1" stroke="#1FA7A1" stroke-width="3"/>
+  <path d="M1130 300 L1148 382 L1230 400 L1148 418 L1130 500 L1112 418 L1030 400 L1112 382 Z" fill="#1FA7A1" opacity=".85"/>
+  <text x="800" y="860" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="34" fill="#565C7F">Photo to be selected</text>
+</svg>

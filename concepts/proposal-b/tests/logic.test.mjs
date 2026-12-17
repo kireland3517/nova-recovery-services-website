@@ -86,7 +86,7 @@ test('acceptance record freezes content and prices against later edits', () => {
   c.packages[1].price = 999;                                   // Katie edits afterwards
   assert.equal(rec.content.packages[1].price, 800);
   assert.equal(rec.quote.total, 105000);
-  assert.equal(rec.publishedVersion, 'draft-1');
+  assert.equal(rec.publishedVersion, 'draft-2');
 });
 
 test('hidden sections drop out and numbering closes up', () => {

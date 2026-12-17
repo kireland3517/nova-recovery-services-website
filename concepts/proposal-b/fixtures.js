@@ -13,7 +13,7 @@ window.Fixtures = (function () {
       c.enhancements.items[1].name = 'Business card design with QR code, including print-ready files for two professional print shops';
       c.enhancements.items[4].name = 'Professional email signature, set up and tested in your two most-used email apps';
       c.domains.options[1].name = 'recoverwithnovarecoveryservicesonline.com';
-      c.comparison.groups[0].rows[2].values.p = 'Collaborative writing, with two rounds of reviewing every page together';
+      c.comparison.groups.flatMap(g => g.rows).find(r => r.id === 'descriptions').values.p = 'Collaborative writing, with two rounds of reviewing every page together';
       c.support.technical.items.push('Adjusting how a page looks after the original build when something is clearly broken');
       c.terms[3].text += ' ' + c.terms[3].text;
     },
@@ -30,8 +30,8 @@ window.Fixtures = (function () {
         highlights: ['10 pages', 'Everything in Business Growth', '5 hours of content updates within 120 days'],
         pages: [...c.packages[2].pages.slice(0, 6), { key: 'training', label: 'Trainings' }, { key: 'supervision', label: 'Supervision' }, { key: 'blog', label: 'Journal' }, { key: 'contact', label: 'Contact' }] });
       c.comparison.groups.forEach(g => g.rows.forEach(r => { r.values.x = r.values.g; }));
-      c.comparison.groups[3].rows.splice(3, 0, { id: 'extra1', label: 'A brand-new comparison row added by the editor', values: { f: false, p: 'Basic', g: 'Full', x: 'Full, plus workshop' } });
-      c.comparison.groups[1].rows.push({ id: 'extra2', label: 'Newsletter signup form', values: { f: false, p: false, g: true, x: true } });
+      c.comparison.groups[c.comparison.groups.length - 1].rows.splice(3, 0, { id: 'extra1', label: 'A brand-new comparison row added by the editor', values: { f: false, p: 'Basic', g: 'Full', x: 'Full, plus workshop' } });
+      c.comparison.groups[2].rows.push({ id: 'extra2', label: 'Newsletter signup form', values: { f: false, p: false, g: true, x: true } });
       c.enhancements.items.splice(2, 0, { id: 'photo', name: 'Photo editing for up to ten images', priceType: 'fixed', price: 120 });
       c.enhancements.items.splice(3, 0, { id: 'news', name: 'Newsletter signup form', priceType: 'fixed', price: 60, includedBy: 'extra2' });
       c.domains.options.push({ name: 'novarecoverycoaching.com', status: 'available' });
