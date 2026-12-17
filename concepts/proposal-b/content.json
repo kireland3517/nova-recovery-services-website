@@ -1,0 +1,780 @@
+{
+  "schema": 1,
+  "meta": {
+    "version": "draft-1",
+    "title": "Website proposal",
+    "validityDays": 30,
+    "currency": "USD",
+    "client": {
+      "name": "Kristina",
+      "business": "NOVA Recovery Services"
+    },
+    "author": {
+      "name": "Katie"
+    }
+  },
+  "sections": [
+    {
+      "id": "vision",
+      "visible": true,
+      "nav": "Vision",
+      "title": "The Vision",
+      "headline": "A website that reflects your purpose."
+    },
+    {
+      "id": "packages",
+      "visible": true,
+      "nav": "Packages",
+      "title": "Website Packages",
+      "headline": "Three ways to bring NOVA online."
+    },
+    {
+      "id": "deliverables",
+      "visible": true,
+      "nav": "Deliverables",
+      "title": "Scope & Deliverables",
+      "headline": "Compare your options."
+    },
+    {
+      "id": "platform",
+      "visible": true,
+      "nav": "Platform",
+      "title": "Platform & Ownership",
+      "headline": "Built for you. Owned by you."
+    },
+    {
+      "id": "enhancements",
+      "visible": true,
+      "nav": "Enhancements",
+      "title": "Optional Enhancements",
+      "headline": "Make it your own."
+    },
+    {
+      "id": "investment",
+      "visible": true,
+      "nav": "Investment",
+      "title": "Your Investment",
+      "headline": "Clear costs, no surprises."
+    },
+    {
+      "id": "timeline",
+      "visible": true,
+      "nav": "Timeline",
+      "title": "Project Timeline",
+      "headline": "From concept to launch."
+    },
+    {
+      "id": "support",
+      "visible": true,
+      "nav": "After Launch",
+      "title": "After Launch",
+      "headline": "Here when you need me."
+    },
+    {
+      "id": "terms",
+      "visible": true,
+      "nav": "Terms",
+      "title": "Project Terms",
+      "headline": "The important details."
+    },
+    {
+      "id": "acceptance",
+      "visible": true,
+      "nav": "Acceptance",
+      "title": "Acceptance",
+      "headline": "Let's get started."
+    }
+  ],
+  "intro": {
+    "greeting": "Hi Kristina,",
+    "paragraphs": [
+      "I love the meaning behind NOVA and its connection to rediscovering your light. I'd like to build a warm, personal website that reflects that message, establishes credibility and grows with your business."
+    ],
+    "symbolism": {
+      "draft": true,
+      "title": "The name",
+      "text": "A nova is a star that suddenly becomes dramatically brighter: rediscovering your light, reclaiming your identity and recognizing the strength that was always there."
+    },
+    "signoff": "Katie",
+    "audience": {
+      "draft": true,
+      "title": "Who it is for",
+      "items": [
+        "Adults in or considering recovery",
+        "Families",
+        "Organizations"
+      ]
+    },
+    "purposes": {
+      "draft": true,
+      "title": "What it should do",
+      "items": [
+        "Make it easy to get in touch through one simple contact form",
+        "Explain each service: recovery coaching, family coaching, interventions, trainings and supervision",
+        "Help visitors feel confident this is someone they can trust",
+        "Let organizations ask about trainings and supervision"
+      ],
+      "aim": "Aim: more inquiries from the people you serve. Search rankings are not guaranteed."
+    }
+  },
+  "packages": [
+    {
+      "id": "f",
+      "name": "Foundation",
+      "price": 450,
+      "weeks": 1,
+      "recommended": false,
+      "description": "A simple, professional online presence for referrals.",
+      "highlights": [
+        "1 page: Home, all-in-one",
+        "Contact form, domain and business email",
+        "1 round of revisions"
+      ],
+      "pages": [
+        {
+          "key": "home",
+          "label": "Home (all-in-one)"
+        }
+      ]
+    },
+    {
+      "id": "p",
+      "name": "Professional",
+      "price": 800,
+      "weeks": 2,
+      "recommended": true,
+      "description": "A complete website that helps prospective clients learn about you, explore your services and connect with you.",
+      "highlights": [
+        "4 pages",
+        "Free consultation scheduling and a tagline",
+        "2 rounds of revisions, 1 hour of content updates"
+      ],
+      "pages": [
+        {
+          "key": "home",
+          "label": "Home"
+        },
+        {
+          "key": "about",
+          "label": "About"
+        },
+        {
+          "key": "services",
+          "label": "Services"
+        },
+        {
+          "key": "contact",
+          "label": "Contact"
+        }
+      ]
+    },
+    {
+      "id": "g",
+      "name": "Business Growth",
+      "price": 1500,
+      "weeks": 3,
+      "recommended": false,
+      "description": "An expanded website with resources and business tools to support client relationships, organizational outreach and day-to-day operations.",
+      "highlights": [
+        "7 pages, with paths for individuals, families and organizations",
+        "Resource library, invoicing, brochure, analytics walkthrough",
+        "3 hours of content updates within 90 days"
+      ],
+      "pages": [
+        {
+          "key": "home",
+          "label": "Home"
+        },
+        {
+          "key": "about",
+          "label": "About"
+        },
+        {
+          "key": "services",
+          "label": "Services"
+        },
+        {
+          "key": "families",
+          "label": "Individuals & Families"
+        },
+        {
+          "key": "orgs",
+          "label": "Organizations"
+        },
+        {
+          "key": "resources",
+          "label": "Resources"
+        },
+        {
+          "key": "contact",
+          "label": "Contact"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "note": "Business Growth includes setup of up to five initial resources supplied or approved by you, five reusable invoice service items and three inquiry response templates. Consultation scheduling includes one appointment type. Search rankings are not guaranteed.",
+    "groups": [
+      {
+        "title": "Pages and writing",
+        "rows": [
+          {
+            "id": "pages",
+            "label": "Website pages",
+            "values": {
+              "f": "1",
+              "p": "4",
+              "g": "7"
+            }
+          },
+          {
+            "id": "mobile",
+            "label": "Mobile-friendly design, colors and fonts",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "descriptions",
+            "label": "Business and service descriptions",
+            "values": {
+              "f": "Light editing",
+              "p": "Collaborative writing",
+              "g": "Expanded writing"
+            }
+          },
+          {
+            "id": "tagline",
+            "label": "Tagline development",
+            "values": {
+              "f": false,
+              "p": true,
+              "g": true
+            }
+          }
+        ]
+      },
+      {
+        "title": "Getting found and getting in touch",
+        "rows": [
+          {
+            "id": "contact",
+            "label": "Contact form",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "scheduling",
+            "label": "Free consultation scheduling",
+            "values": {
+              "f": false,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "domainEmail",
+            "label": "Domain and business email setup",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "qr",
+            "label": "Website QR code",
+            "values": {
+              "f": true,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "signature",
+            "label": "Professional email signature",
+            "values": {
+              "f": false,
+              "p": true,
+              "g": true
+            }
+          },
+          {
+            "id": "seo",
+            "label": "Search engine optimization",
+            "values": {
+              "f": "Foundational",
+              "p": "Foundational",
+              "g": "Enhanced, including AI discoverability setup"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Business tools",
+        "rows": [
+          {
+            "id": "inquiryForm",
+            "label": "Training and supervision inquiry form",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "library",
+            "label": "Resource library",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "invoicing",
+            "label": "Client invoicing and payment setup",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "brochure",
+            "label": "One-page digital services brochure",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "templates",
+            "label": "Inquiry response email templates",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          },
+          {
+            "id": "analytics",
+            "label": "Website analytics walkthrough",
+            "values": {
+              "f": false,
+              "p": false,
+              "g": true
+            }
+          }
+        ]
+      },
+      {
+        "title": "Training, revisions and support",
+        "rows": [
+          {
+            "id": "training",
+            "label": "Website management training",
+            "values": {
+              "f": "30 minutes",
+              "p": "60 minutes",
+              "g": "90 minutes"
+            }
+          },
+          {
+            "id": "revisions",
+            "label": "Revision rounds",
+            "values": {
+              "f": "1",
+              "p": "2",
+              "g": "2"
+            }
+          },
+          {
+            "id": "technical",
+            "label": "Post-launch technical support",
+            "values": {
+              "f": "{{support.technical.days}} days",
+              "p": "{{support.technical.days}} days",
+              "g": "{{support.technical.days}} days"
+            }
+          },
+          {
+            "id": "contentUpdates",
+            "label": "Included content updates",
+            "values": {
+              "f": "None",
+              "p": "1 hour within 30 days",
+              "g": "3 hours within 90 days"
+            }
+          }
+        ]
+      }
+    ],
+    "essential": [
+      "pages",
+      "tagline",
+      "scheduling",
+      "invoicing",
+      "revisions",
+      "contentUpdates"
+    ]
+  },
+  "enhancements": {
+    "intro": "Prices apply only when the service is not already included in your package.",
+    "items": [
+      {
+        "id": "logo",
+        "name": "Logo design",
+        "priceType": "from",
+        "price": 250
+      },
+      {
+        "id": "card",
+        "name": "Business card design with QR code",
+        "priceType": "fixed",
+        "price": 150
+      },
+      {
+        "id": "sched",
+        "name": "Consultation scheduling setup",
+        "priceType": "fixed",
+        "price": 75,
+        "includedBy": "scheduling"
+      },
+      {
+        "id": "inv",
+        "name": "Invoicing setup",
+        "priceType": "fixed",
+        "price": 75,
+        "includedBy": "invoicing"
+      },
+      {
+        "id": "sig",
+        "name": "Professional email signature",
+        "priceType": "fixed",
+        "price": 50,
+        "includedBy": "signature"
+      },
+      {
+        "id": "bro",
+        "name": "Digital services brochure",
+        "priceType": "fixed",
+        "price": 150,
+        "includedBy": "brochure"
+      },
+      {
+        "id": "page",
+        "name": "Additional standard website page",
+        "priceType": "from",
+        "price": 150,
+        "kind": "page",
+        "max": 9
+      },
+      {
+        "id": "quote",
+        "name": "Training materials or advanced integrations",
+        "priceType": "quote",
+        "detail": "Quoted for your approval before any work begins"
+      }
+    ]
+  },
+  "platform": {
+    "summary": "I recommend Squarespace Core for its ease of use and flexibility as your business grows. Your website and accounts will belong to you, and subscriptions will be paid directly by you.",
+    "access": "I'll work through separate administrator access and show you how to manage your site.",
+    "flow": [
+      {
+        "icon": "user",
+        "title": "You",
+        "text": "Own the website, domain and accounts"
+      },
+      {
+        "icon": "layers",
+        "title": "Squarespace Core",
+        "text": "Recommended for ease of use and room to grow",
+        "costs": [
+          0
+        ]
+      },
+      {
+        "icon": "globe",
+        "title": "Your domain and email",
+        "text": "Registered and paid by you",
+        "costs": [
+          1,
+          2
+        ]
+      }
+    ],
+    "connects": [
+      {
+        "label": "Contact form",
+        "row": "contact"
+      },
+      {
+        "label": "Domain and business email",
+        "row": "domainEmail"
+      },
+      {
+        "label": "Website QR code",
+        "row": "qr"
+      },
+      {
+        "label": "Consultation scheduling",
+        "row": "scheduling"
+      },
+      {
+        "label": "Invoicing and payments",
+        "row": "invoicing"
+      },
+      {
+        "label": "Analytics walkthrough",
+        "row": "analytics"
+      }
+    ],
+    "growth": "You can expand your website later, with upgrades quoted based on the work needed."
+  },
+  "domains": {
+    "title": "Domain name ideas",
+    "note": "Availability may change before registration. A preference is not a commitment.",
+    "options": [
+      {
+        "name": "novarecoveryservices.com",
+        "status": "taken"
+      },
+      {
+        "name": "recoverwithnova.com",
+        "status": "available"
+      },
+      {
+        "name": "novarecoverysupport.com",
+        "status": "available"
+      }
+    ]
+  },
+  "operating": {
+    "title": "Estimated annual costs",
+    "items": [
+      {
+        "label": "Squarespace Core",
+        "first": 348,
+        "following": 348
+      },
+      {
+        "label": "Domain",
+        "first": {
+          "text": "Included*"
+        },
+        "following": 20
+      },
+      {
+        "label": "Business email",
+        "first": {
+          "text": "Included*"
+        },
+        "following": 84
+      }
+    ],
+    "footnote": "*First-year domain and email offers are subject to eligibility. Estimates exclude taxes, optional subscriptions, printing and payment processing fees; provider pricing may change."
+  },
+  "payment": {
+    "beginPct": 50
+  },
+  "timeline": {
+    "steps": [
+      {
+        "owner": "you",
+        "title": "Start",
+        "text": "{{payment.beginPct}}% to begin and the materials I need"
+      },
+      {
+        "owner": "katie",
+        "title": "Build",
+        "text": "Your website is built"
+      },
+      {
+        "owner": "you",
+        "title": "Review",
+        "text": "One consolidated set of feedback per round"
+      },
+      {
+        "owner": "katie",
+        "title": "Revise",
+        "text": "Changes made within your revision rounds"
+      },
+      {
+        "owner": "you",
+        "title": "Approve",
+        "text": "Approve, then pay the remaining {{payment.launchPct}}% before launch"
+      },
+      {
+        "owner": "katie",
+        "title": "Launch",
+        "text": "Launch, then website management training"
+      }
+    ],
+    "note": "Estimated from your {{payment.beginPct}}% payment and receipt of the required materials. Timing depends on feedback and approvals."
+  },
+  "support": {
+    "technical": {
+      "title": "Technical support",
+      "days": 30,
+      "summary": "After launch, with every package.",
+      "items": [
+        "Correcting broken links",
+        "Fixing display or formatting issues",
+        "Correcting form or integration errors",
+        "Fixing original development errors"
+      ],
+      "note": "Covers issues with the original implementation, not third-party outages, subsequent edits or new features."
+    },
+    "content": {
+      "title": "Content updates",
+      "summary": "Hours included with your package:",
+      "rowId": "contentUpdates",
+      "items": [
+        "Editing text and service descriptions",
+        "Replacing photos",
+        "Updating business information",
+        "Adding resources to existing pages or making minor design adjustments"
+      ]
+    },
+    "ongoing": {
+      "title": "Ongoing website support",
+      "summary": "One service, two ways to pay.",
+      "options": [
+        {
+          "id": "hourly",
+          "price": 50,
+          "unit": "hour",
+          "note": "As needed"
+        },
+        {
+          "id": "monthly",
+          "price": 125,
+          "unit": "month",
+          "note": "Up to three hours"
+        }
+      ],
+      "note": "Monthly support is optional, cancel anytime, and unused hours do not roll over. New pages, major redesigns and new functionality are quoted separately."
+    }
+  },
+  "terms": [
+    {
+      "id": "payment",
+      "title": "Payment",
+      "open": true,
+      "text": "Paid in two parts: {{payment.beginPct}}% to begin and {{payment.launchPct}}% before launch. Optional ongoing support and third-party subscriptions are separate from the project fee."
+    },
+    {
+      "id": "delivery",
+      "title": "Estimated delivery",
+      "open": true,
+      "text": "{{deliveryList}}, following the deposit and receipt of required materials. Timing depends on feedback and approvals."
+    },
+    {
+      "id": "revisions",
+      "title": "Revisions",
+      "open": false,
+      "text": "One consolidated set of feedback per round. Additional work is quoted for approval before it begins."
+    },
+    {
+      "id": "scope",
+      "title": "Scope boundaries",
+      "open": false,
+      "text": "Technical support covers issues with the original implementation, not third-party outages, subsequent edits or new features. New pages, major redesigns and new functionality are quoted separately."
+    },
+    {
+      "id": "ownership",
+      "title": "Ownership",
+      "open": false,
+      "text": "You own your website, domain and accounts. I work through separate administrator access and show you how to manage your site."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy",
+      "open": true,
+      "text": "The website is not intended to collect health information. HIPAA compliance is outside this project's scope; contact, scheduling and payment workflows must be appropriate for your privacy obligations before activation."
+    },
+    {
+      "id": "validity",
+      "title": "Proposal validity",
+      "open": false,
+      "text": "{{meta.validityDays}} days. You can expand your website later, with upgrades quoted based on the work needed."
+    }
+  ],
+  "acceptance": {
+    "closing": "Take a look and let me know which option feels right for you. We can build from there.",
+    "agreement": "I have read this proposal and accept the package, enhancements and terms above.",
+    "nextTitle": "What happens next",
+    "next": [
+      "I confirm receipt of your acceptance.",
+      "Your {{payment.beginPct}}% payment to begin and the materials I need start the timeline.",
+      "I build, and you give one consolidated set of feedback per round.",
+      "The remaining {{payment.launchPct}}% is paid before launch."
+    ]
+  },
+  "ui": {
+    "preparedFor": "Prepared for",
+    "validFor": "Valid for {{meta.validityDays}} days",
+    "stats": [
+      {
+        "value": "{{packageCount}}",
+        "label": "website packages"
+      },
+      {
+        "value": "{{fromPrice}}",
+        "label": "starting price"
+      },
+      {
+        "value": "{{payment.beginPct}}/{{payment.launchPct}}",
+        "label": "two simple payments"
+      },
+      {
+        "value": "{{support.technical.days}} days",
+        "label": "support after launch"
+      }
+    ],
+    "recommended": "Recommended",
+    "choose": "Choose {{name}}",
+    "selected": "Selected",
+    "noPackage": "No package selected yet. Read everything first and choose when you are ready.",
+    "yourChoice": "Your choice",
+    "changeAnytime": "You can change this at any time. Nothing is final until Acceptance.",
+    "clear": "Clear selection",
+    "seeIncluded": "See what is included",
+    "everyPackage": "In every package",
+    "newPages": "Pages added compared with the size before",
+    "alreadyIncluded": "Already included in {{name}}, not charged",
+    "included": "Included",
+    "customQuote": "Custom quote",
+    "from": "From",
+    "projectFee": "One-time project fee",
+    "separate": "Separate from the project fee",
+    "separateNote": "Yearly costs, paid by you directly to the providers.",
+    "firstYear": "Estimated first-year cost",
+    "firstYearNote": "Project total plus first-year subscriptions, before taxes",
+    "fromNote": "Includes starting prices; any \"from\" price is confirmed with you before work begins.",
+    "enhancementsNote": "Logo and page prices are starting prices.",
+    "nothingYet": "Nothing to total yet. Choose a package in Website Packages and your investment appears here. The yearly costs apply to every package.",
+    "estimatedDelivery": "Estimated delivery",
+    "paymentToBegin": "to begin",
+    "paymentBeforeLaunch": "before launch",
+    "reviewTitle": "Review before you accept",
+    "signNote": "Prototype only: nothing is sent. In the finished proposal this posts to the signing service.",
+    "compareLink": "Compare every detail",
+    "unavailable": "Unavailable",
+    "available": "Available",
+    "yearlyLink": "See the yearly breakdown",
+    "supportPointer": "Optional paid website support is available under Optional Enhancements.",
+    "supportBilled": "Billed separately, not part of the project total",
+    "pickSupport": "Choose one, or none.",
+    "yourPackage": "Your package",
+    "paymentsTitle": "Two payments"
+  }
+}

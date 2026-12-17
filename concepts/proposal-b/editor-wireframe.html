@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Private editor: wireframe (not functional)</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"Figtree";src:url("fonts/Figtree-var-latin.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Urbanist";src:url("fonts/Urbanist-var-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#171717;--g7:#4a4a4a;--g5:#767676;--g3:#c9c9c9;--g2:#e6e6e6;--g1:#f3f3f3;--w:#fff;--hd:"Urbanist",system-ui,sans-serif;--bd:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font:400 15px/1.5 var(--bd);color:var(--ink);background:var(--g1)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3{font-family:var(--hd);font-weight:600}
+.note{background:var(--ink);color:#fff;padding:8px 18px;font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.note b{font-weight:700}.note nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.note button{background:transparent;border:1px solid #777;color:#eee;border-radius:99px;padding:4px 12px;min-height:30px;cursor:pointer}
+.note button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.app{display:grid;grid-template-rows:auto 1fr;height:calc(100vh - 48px);min-height:640px}
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--w);border-bottom:1.5px solid var(--ink)}
+.top h1{font-size:18px}.top .meta{color:var(--g5);font-size:13.5px}
+.sp{flex:1}
+.btn{border:1.5px solid var(--ink);background:var(--w);border-radius:8px;padding:7px 14px;min-height:38px;cursor:pointer;font-weight:600}
+.btn.p{background:var(--ink);color:#fff}.btn.s{border-color:var(--g3);color:var(--g7)}
+.tag{display:inline-block;border:1.5px dashed var(--g5);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;color:var(--g7)}
+.tag.solid{background:var(--ink);color:#fff;border-style:solid;border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:230px minmax(380px,1fr) minmax(320px,.9fr);min-height:0}
+.side{background:var(--w);border-right:1px solid var(--g3);overflow:auto;padding:12px 10px}
+.side h2{font:700 11.5px var(--bd);letter-spacing:.1em;text-transform:uppercase;color:var(--g5);padding:10px 8px 4px}
+.side a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;min-height:38px;align-items:center;cursor:pointer}
+.side a[aria-current]{background:var(--ink);color:#fff}.side a small{color:var(--g5);font-weight:600}.side a[aria-current] small{color:#ddd}
+.main{overflow:auto;padding:22px 26px 60px}
+.main h2{font-size:24px;margin-bottom:4px}.main .sub{color:var(--g5);margin-bottom:18px;max-width:46em}
+.card{background:var(--w);border:1.5px solid var(--g3);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card.act{border-color:var(--ink)}
+.card h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px}.grid .full{grid-column:1/-1}
+label.f{display:grid;gap:4px;font-weight:600;font-size:13.5px}
+.in{border:1.5px solid var(--g5);border-radius:8px;padding:8px 10px;background:var(--w);min-height:40px;font-weight:400}
+.in.area{min-height:72px}
+.in.pre{display:flex;align-items:center;gap:6px}
+.rte{display:flex;gap:4px;margin-bottom:-2px}.rte span{border:1px solid var(--g3);border-bottom:0;border-radius:6px 6px 0 0;padding:2px 9px;font-size:13px;background:var(--g1);font-weight:700}
+.list{display:grid;gap:6px;margin-top:8px}
+.li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--g3);border-radius:8px;padding:6px 10px;background:var(--w);min-height:42px}
+.li .h{color:var(--g5);cursor:grab;font-weight:900;letter-spacing:-2px}.li .x{margin-left:auto;color:var(--g5)}
+.li.off{opacity:.55;border-style:dashed}
+.sw{width:38px;height:22px;border-radius:99px;border:1.5px solid var(--ink);position:relative;flex:none;background:var(--w)}.sw::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.sw.on{background:var(--ink)}.sw.on::after{left:19px;background:#fff}
+.warn{border:1.5px solid var(--ink);border-radius:8px;padding:10px 14px;margin-bottom:12px;background:var(--w)}
+.warn b{display:block}.ok{border-left-color:var(--g5)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--w)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--g2);text-align:left}th{font-weight:700}
+td.c,th.c{text-align:center}
+.box{width:20px;height:20px;border:2px solid var(--ink);border-radius:5px;display:inline-grid;place-items:center;font-size:13px;font-weight:900}.box.on{background:var(--ink);color:#fff}
+.prev{background:var(--g2);border-left:1px solid var(--g3);display:flex;flex-direction:column;min-height:0}
+.prev .bar{display:flex;gap:6px;padding:10px 12px;align-items:center;border-bottom:1px solid var(--g3);background:var(--w)}
+.prev .bar button{border:1.5px solid var(--g3);background:var(--w);border-radius:99px;padding:3px 12px;min-height:30px;cursor:pointer}
+.prev .bar button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.frame{flex:1;overflow:auto;display:grid;place-items:start center;padding:14px}
+.frame iframe{border:1.5px solid var(--ink);border-radius:10px;background:#fff;width:100%;height:100%;min-height:520px}
+.frame.m iframe{width:390px}
+.screen{display:none}.screen.on{display:block}
+.modal{border:2px solid var(--ink);border-radius:14px;background:var(--w);padding:22px;max-width:640px;margin:10px auto}
+.modal h2{font-size:22px}
+.signin{max-width:420px;margin:60px auto;background:var(--w);border:2px solid var(--ink);border-radius:14px;padding:26px}
+.signin .in{margin:6px 0 14px}
+.annot{font-size:13px;color:var(--g7);border-top:1.5px dashed var(--g5);margin-top:16px;padding-top:10px}
+@media(max-width:1100px){.cols{grid-template-columns:200px 1fr}.prev{display:none}}
+</style>
+</head>
+<body>
+<div class="note"><b>Wireframe only.</b> Nothing here saves. Grayscale on purpose: colour and type belong to the proposal's design system, which the editor never exposes.
+<nav aria-label="Wireframe screens">
+ <button data-s="packages" aria-pressed="true">1 Edit packages</button><button data-s="sections" aria-pressed="false">2 Sections</button><button data-s="matrix" aria-pressed="false">3 Inclusion rules</button><button data-s="publish" aria-pressed="false">4 Preview and publish</button><button data-s="backup" aria-pressed="false">5 Backups, duplicate</button><button data-s="signin" aria-pressed="false">6 Sign-in</button></nav></div>
+
+<div class="app" id="app">
+ <div class="top"><h1>Proposal editor</h1><span class="meta">Kristina · NOVA Recovery Services</span><span class="tag">Draft, saved 2 min ago</span><span class="meta">Published: v3 (live)</span><span class="sp"></span>
+  <button class="btn s">Undo</button><button class="btn">Save draft</button><button class="btn">Preview as Kristina</button><button class="btn p">Review and publish…</button></div>
+
+ <div class="cols">
+  <nav class="side" aria-label="Content">
+   <h2>Proposal</h2><a data-n="info">Client and details</a><a data-n="sections">Sections and order <small>10</small></a>
+   <h2>Content</h2><a data-n="intro">Introduction</a><a data-n="packages" aria-current="page">Packages <small>3</small></a><a data-n="matrix">Comparison and inclusion rules</a><a data-n="sitemaps">Website pages (sitemaps)</a><a data-n="enh">Optional enhancements <small>8</small></a>
+   <h2>Money and time</h2><a data-n="domains">Domains and yearly costs</a><a data-n="pay">Payment split</a><a data-n="time">Timeline</a>
+   <h2>After launch</h2><a data-n="support">Support</a><a data-n="terms">Project terms <small>7</small></a><a data-n="accept">Acceptance wording</a>
+   <h2>Manage</h2><a data-n="versions">Versions and acceptances</a><a data-n="backup">Backups and duplicate</a>
+  </nav>
+
+  <div class="main">
+   <!-- 1 packages -->
+   <section class="screen on" id="s-packages" aria-label="Edit packages">
+    <h2>Packages</h2><p class="sub">Names, prices and what each package says about itself. Colour, layout and fonts are fixed by the design system; you only change words and numbers.</p>
+    <div class="warn ok"><b>Pricing check passed</b>Totals for every package were recalculated from these numbers. Open "Preview and publish" to see them.</div>
+    <div class="card act"><h3>Professional <span class="tag solid">Recommended</span><span class="sp"></span><span class="tag">Edit</span></h3>
+     <div class="grid">
+      <label class="f">Name<span class="in">Professional</span></label>
+      <label class="f">Price<span class="in pre">$ <span>800</span></span></label>
+      <label class="f full">Description <span class="rte"><span>B</span><span>I</span><span>Link</span></span><span class="in area">A complete website that helps prospective clients learn about you, explore your services and connect with you.</span></label>
+      <label class="f">Estimated delivery (weeks)<span class="in">2</span></label>
+      <label class="f">Recommended <span class="sw on" role="img" aria-label="On"></span></label>
+     </div>
+     <h3 style="margin-top:16px;font-size:15px">Highlights on the card</h3>
+     <div class="list"><div class="li"><span class="h">⋮⋮</span>4 pages<span class="x">Remove</span></div><div class="li"><span class="h">⋮⋮</span>Free consultation scheduling and a tagline<span class="x">Remove</span></div><div class="li"><span class="h">⋮⋮</span>2 rounds of revisions, 1 hour of content updates<span class="x">Remove</span></div><div class="li" style="border-style:dashed;color:var(--g5)">+ Add a highlight</div></div>
+     <p class="annot">Website pages for this package are edited under "Website pages". Which features it includes are set once, in "Comparison and inclusion rules".</p>
+    </div>
+    <div class="card"><h3>Foundation <span class="sp"></span><span class="tag">Edit</span></h3><p class="sub" style="margin:4px 0 0">$450 · 1 week · 1 page</p></div>
+    <div class="card"><h3>Business Growth <span class="sp"></span><span class="tag">Edit</span></h3><p class="sub" style="margin:4px 0 0">$1,500 · 3 weeks · 7 pages</p></div>
+    <div class="li" style="border-style:dashed;color:var(--g5)">+ Add a package (the comparison table and sitemaps grow automatically)</div>
+   </section>
+
+   <!-- 2 sections -->
+   <section class="screen" id="s-sections" aria-label="Sections">
+    <h2>Sections and order</h2><p class="sub">Drag to reorder, switch off what you do not need. Numbers and the side navigation update by themselves; hidden sections leave no gap.</p>
+    <div class="list">
+     <div class="li"><span class="h">⋮⋮</span><b>01</b> The Vision<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>02</b> Website Packages<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>03</b> Scope &amp; Deliverables<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>04</b> Platform &amp; Ownership<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>05</b> Optional Enhancements<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>06</b> Your Investment<span class="tag">Locked on</span></div>
+     <div class="li off"><span class="h">⋮⋮</span><b>–</b> Project Timeline <span class="tag">Hidden</span><span class="x sw" role="img" aria-label="Hidden"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>07</b> Ongoing Support<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>08</b> Project Terms<span class="x sw on" role="img" aria-label="Shown"></span></div>
+     <div class="li"><span class="h">⋮⋮</span><b>09</b> Acceptance<span class="tag">Locked on</span></div>
+    </div>
+    <p class="annot">Locked: Investment and Acceptance cannot be hidden, because a client must always see the total and the terms before signing. Titles and display headlines are editable per section.</p>
+   </section>
+
+   <!-- 3 matrix -->
+   <section class="screen" id="s-matrix" aria-label="Inclusion rules">
+    <h2>Comparison and inclusion rules</h2><p class="sub">One table is the source for the client's comparison, the "in every package" list, the Platform connections, and which add-ons are free. Tick a box and every one of those updates.</p>
+    <table><thead><tr><th>Feature</th><th class="c">Foundation</th><th class="c">Professional</th><th class="c">Business Growth</th><th>Linked add-on</th></tr></thead><tbody>
+     <tr><td>Free consultation scheduling</td><td class="c"><span class="box"></span></td><td class="c"><span class="box on">✓</span></td><td class="c"><span class="box on">✓</span></td><td>Consultation scheduling setup, $75</td></tr>
+     <tr><td>Professional email signature</td><td class="c"><span class="box"></span></td><td class="c"><span class="box on">✓</span></td><td class="c"><span class="box on">✓</span></td><td>Professional email signature, $50</td></tr>
+     <tr><td>Client invoicing and payment setup</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c"><span class="box on">✓</span></td><td>Invoicing setup, $75</td></tr>
+     <tr><td>Website pages</td><td class="c">1</td><td class="c">4</td><td class="c">7</td><td>–</td></tr>
+     <tr><td colspan="5" style="color:var(--g5)">+ Add a row (choose: tick, text, or number)</td></tr></tbody></table>
+    <div class="warn" style="margin-top:14px"><b>What this changes for pricing</b>Tick "Invoicing" for Professional and the editor shows: "Invoicing setup ($75) will no longer be charged to Professional clients. 0 accepted proposals are affected." Past acceptances never change.</div>
+   </section>
+
+   <!-- 4 publish -->
+   <section class="screen" id="s-publish" aria-label="Preview and publish">
+    <div class="modal"><h2>Review and publish</h2><p class="sub">Publishing creates version 4. Kristina's link keeps working and shows the new version. Proposals already accepted keep exactly what they accepted.</p>
+     <div class="warn ok"><b>Checks passed</b>No missing text · no unknown package or add-on · every price is a number · Investment and Acceptance are shown · payment split totals 100%.</div>
+     <h3 style="font-size:16px;margin:12px 0 6px">What changed since v3</h3>
+     <ul style="padding-left:18px;display:grid;gap:3px"><li>Professional: price $800 → <b>$850</b></li><li>Timeline: hidden</li><li>Terms › Revisions: wording edited</li></ul>
+     <h3 style="font-size:16px;margin:14px 0 6px">Recalculated totals</h3>
+     <table><thead><tr><th>Package alone</th><th class="c">Total</th><th class="c">To begin</th><th class="c">Before launch</th></tr></thead><tbody><tr><td>Foundation</td><td class="c">$450.00</td><td class="c">$225.00</td><td class="c">$225.00</td></tr><tr><td>Professional</td><td class="c"><b>$850.00</b></td><td class="c">$425.00</td><td class="c">$425.00</td></tr><tr><td>Business Growth</td><td class="c">$1,500.00</td><td class="c">$750.00</td><td class="c">$750.00</td></tr></tbody></table>
+     <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn p">Publish v4</button><button class="btn">Open preview link</button><button class="btn s">Back to editing</button></div>
+     <p class="annot">The preview link is private (needs sign-in). Publishing is the only step that changes what Kristina sees.</p></div>
+   </section>
+
+   <!-- 5 backup -->
+   <section class="screen" id="s-backup" aria-label="Backups and duplicate">
+    <h2>Backups and duplicate</h2><p class="sub">Your content is yours to keep.</p>
+    <div class="card"><h3>Export a backup</h3><p class="sub" style="margin:4px 0 10px">One file with this proposal's content and its version history. No client signatures inside.</p><button class="btn">Download backup (.json)</button></div>
+    <div class="card"><h3>Import a backup</h3><p class="sub" style="margin:4px 0 10px">Loads as a new draft. It never overwrites a published version.</p><span class="in" style="display:block">Choose a file…</span></div>
+    <div class="card act"><h3>Duplicate for a new client</h3><div class="grid"><label class="f">Client first name<span class="in">e.g. Maria</span></label><label class="f">Business name<span class="in">e.g. Harbor Counseling</span></label></div><p class="sub" style="margin:10px 0">Copies all content and prices into a new private draft. Client name, greeting and "valid for" are cleared so nothing from Kristina's proposal can leak into the next one.</p><button class="btn p">Create draft</button></div>
+    <div class="card"><h3>Versions</h3><table><tbody><tr><td>v3 · live</td><td>Dec 12</td><td>1 acceptance</td></tr><tr><td>v2</td><td>Dec 9</td><td>0</td></tr><tr><td>v1</td><td>Dec 4</td><td>0</td></tr></tbody></table></div>
+   </section>
+
+   <!-- 6 signin -->
+   <section class="screen" id="s-signin" aria-label="Sign-in">
+    <div class="signin"><h2>Sign in to edit</h2><p class="sub" style="margin-bottom:10px">Only the email addresses on the allow-list can continue.</p>
+     <label class="f">Email<span class="in">you@example.com</span></label><button class="btn p" style="width:100%">Send me a one-time code</button>
+     <p class="annot">Handled by the hosting provider's access gate before the editor loads at all. The editor's own API checks the same signed token again. A secret web address alone gives nothing.</p></div>
+   </section>
+  </div>
+
+  <aside class="prev" aria-label="Live preview"><div class="bar"><b>Live preview</b><span class="sp"></span><button aria-pressed="true" data-v="d">Desktop</button><button aria-pressed="false" data-v="m">Phone</button></div>
+   <div class="frame" id="frame"><iframe title="Live preview of the proposal" src="index.html?review=0&state=pkg&go=packages"></iframe></div></aside>
+ </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));$$('.note nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));
+ const side=$('.cols'); const full=id==='signin'||id==='publish'; $$('.side,.prev').forEach(e=>e.style.display=id==='signin'?'none':'');
+ $('.cols').style.gridTemplateColumns=id==='signin'?'1fr':'';
+ $$('.side a').forEach(a=>a.removeAttribute('aria-current'));const m={packages:'packages',sections:'sections',matrix:'matrix',backup:'backup'}[id];if(m)$(`.side a[data-n=${m}]`).setAttribute('aria-current','page')}
+$$('.note nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+$$('.side a').forEach(a=>{a.tabIndex=0;a.addEventListener('click',()=>{const n=a.dataset.n;if(['packages','sections','matrix','backup'].includes(n))show(n)});a.addEventListener('keydown',e=>{if(e.key==='Enter')a.click()})});
+$$('.prev .bar button').forEach(b=>b.addEventListener('click',()=>{$$('.prev .bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#frame').classList.toggle('m',b.dataset.v==='m')}));
+</script>
+</body>
+</html>

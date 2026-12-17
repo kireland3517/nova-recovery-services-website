@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>NOVA Recovery Services: Website proposal</title>
+<style>
+/* Proposal styling only. The accent is a proposal colour, not NOVA's brand. */
+:root{
+  --paper:#fcfbf8; --ink:#1e1b16; --mute:#625d54; --line:#dcd7cc; --soft:#f1eee7;
+  --accent:#2b4c8c; --tint:#edf1f9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --s1:8px; --s2:16px; --s3:32px; --s4:64px; --s5:96px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px;scroll-padding-bottom:104px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);padding-bottom:96px}
+@media(min-width:720px){body{padding-bottom:0}}
+main{max-width:1040px;margin:0 auto;padding:var(--s3) 20px var(--s5)}
+p{margin:0 0 var(--s2);max-width:62ch}
+ul,ol{margin:0;padding:0;list-style:none}
+b,strong{font-weight:650}
+.small{font-size:.875rem;color:var(--mute);max-width:70ch}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* Masthead */
+.mast{display:flex;justify-content:space-between;gap:var(--s2);font-size:.9rem;color:var(--mute);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.mast b{color:var(--ink);font-weight:650}
+h1{font:600 clamp(2.5rem,7.2vw,5rem)/1.02 var(--serif);letter-spacing:-.02em;margin:var(--s4) 0 var(--s3);max-width:15ch;text-wrap:balance}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s2);margin:var(--s4) 0 0;font-size:.9rem}
+.meta dt{color:var(--mute);margin:0}
+.meta dd{margin:2px 0 0;font-weight:600}
+@media(max-width:720px){.meta{grid-template-columns:1fr 1fr;row-gap:var(--s2)}}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--s4);margin-top:var(--s4)}
+.letter .lead{font:500 1.5rem/1.3 var(--serif);letter-spacing:-.01em;max-width:18ch}
+@media(max-width:820px){.letter{grid-template-columns:1fr;gap:var(--s2)}}
+.short{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line)}
+
+/* Sections */
+section.sec{margin-top:var(--s5);padding-top:var(--s2);border-top:1px solid var(--ink)}
+.sec-h{display:grid;grid-template-columns:64px 1fr;align-items:baseline;gap:var(--s2);margin-bottom:var(--s3)}
+.sec-h .n{font:500 .95rem var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+h2{font:600 clamp(1.9rem,4.6vw,3rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0;max-width:20ch;text-wrap:balance}
+.sec-h p{grid-column:2;margin:var(--s2) 0 0;color:var(--mute)}
+@media(max-width:600px){.sec-h{grid-template-columns:1fr;gap:6px}.sec-h p{grid-column:1}}
+h3{font:650 1.05rem/1.3 var(--sans);margin:var(--s3) 0 var(--s1)}
+.indent{margin-left:80px}
+@media(max-width:600px){.indent{margin-left:0}}
+section.sec>.small,section.sec>p{max-width:62ch}
+
+/* Option cards */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);align-items:stretch}
+@media(max-width:860px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:44px 24px 24px;cursor:pointer;position:relative;transition:border-color .15s,box-shadow .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.is-rec{border-top:3px solid var(--accent);padding-top:42px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.opt .rec{position:absolute;top:14px;left:24px;font-size:.85rem;font-weight:650;color:var(--accent)}
+.opt .name{font:600 1.35rem/1.2 var(--serif)}
+.opt .price{font:600 3rem/1 var(--serif);letter-spacing:-.02em;margin:var(--s2) 0 var(--s1);font-variant-numeric:lining-nums tabular-nums}
+.opt .desc{color:var(--mute);font-size:.95rem;margin:0 0 var(--s2)}
+.opt ul{border-top:1px solid var(--line);margin-bottom:var(--s2);flex:1}
+.opt li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.opt .pick{display:block;font-weight:650;font-size:.95rem;padding:12px 0 2px;min-height:44px}
+.opt[aria-pressed=true] .pick{color:var(--accent)}
+.opt:not([aria-pressed=true]) .pick{text-decoration:underline;text-underline-offset:3px}
+
+/* Comparison table */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cmp{min-width:640px}
+th,td{padding:12px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{border-bottom:1px solid var(--ink);font:650 .95rem var(--sans);padding-top:14px;vertical-align:bottom}
+.cmp thead th.rc{border-top:3px solid var(--accent)}
+.cmp td:first-child,.cmp th:first-child{padding-left:0;width:34%;font-weight:500}
+.cmp .grp th{padding:var(--s3) 0 8px;font:650 .8rem var(--sans);color:var(--mute);border-bottom:1px solid var(--line);letter-spacing:.01em}
+.cmp td.c,.cmp th.c{text-align:center}
+.yes{font-weight:700}
+.no{color:#8b857a}
+@media(max-width:720px){
+  .cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--paper);min-width:150px;box-shadow:1px 0 0 var(--line)}
+}
+.hint{display:none;font-size:.85rem;color:var(--mute);margin:0 0 var(--s1)}
+@media(max-width:720px){.hint{display:block}}
+
+/* Sitemap */
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+@media(max-width:860px){.maps{grid-template-columns:1fr;gap:var(--s3)}}
+.map h3{margin:0 0 var(--s2);font:600 1.15rem var(--serif)}
+.map h3 span{font:400 .875rem var(--sans);color:var(--mute);margin-left:6px}
+.root{display:inline-block;border:1px solid var(--ink);border-radius:4px;padding:8px 14px;font-weight:650;background:#fff}
+.kids{margin:0 0 0 18px;padding-left:20px;border-left:1px solid var(--ink)}
+.kids li{position:relative;padding:7px 0}
+.kids li::before{content:"";position:absolute;left:-20px;top:50%;width:14px;border-top:1px solid var(--ink)}
+.kids li span{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:5px 12px;background:#fff;font-size:.95rem}
+.kids li.add span{border-color:var(--accent);color:var(--accent);font-weight:600;background:var(--tint)}
+.kids li.add span::before{content:"+ "}
+.legend{margin-top:var(--s2);font-size:.875rem;color:var(--mute)}
+.legend b{color:var(--accent)}
+
+/* Add-ons */
+.adn{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.adn:first-child{border-top:1px solid var(--line)}
+.adn input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.adn .t{flex:1}
+.adn .p{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.adn .inc{display:block;color:var(--mute);font-size:.875rem}
+.adn.is-inc{cursor:default}
+.adn.is-inc .t,.adn.is-inc .p{color:var(--mute)}
+
+/* Receipt */
+.receipt{margin-top:var(--s3);border:1px solid var(--ink);border-radius:4px;background:#fff;padding:var(--s3) 28px 28px}
+.receipt .row{display:flex;justify-content:space-between;gap:var(--s2);padding:6px 0;font-variant-numeric:tabular-nums}
+.receipt .tot{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);border-top:1px solid var(--ink);margin-top:10px;padding-top:var(--s2)}
+.receipt .tot .lbl{font-weight:650}
+.receipt .tot .amt{font:600 clamp(2.4rem,7vw,3.6rem)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2)}
+.split>div{border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.split span{display:block;font-size:.875rem;color:var(--mute)}
+.split b{font:600 1.6rem/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.monthly{margin:var(--s2) 0 0;padding-top:var(--s2);border-top:1px dashed var(--line);font-size:.9rem;color:var(--mute);max-width:none}
+
+/* Diagrams */
+.own{display:grid;grid-template-columns:1fr 28px 1.15fr 28px 1fr;align-items:stretch;gap:0;margin:0 0 var(--s3)}
+.node{border:1px solid var(--line);border-radius:4px;padding:20px;background:#fff}
+.node h3{margin:0 0 4px;font:600 1.1rem var(--serif)}
+.node p{font-size:.9rem;color:var(--mute);margin:0 0 var(--s1)}
+.node li{padding:7px 0;border-top:1px solid var(--line);font-size:.95rem}
+.node.you{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.node.you .badge{display:inline-block;font-size:.8rem;font-weight:650;color:var(--accent);margin-bottom:4px}
+.arrow{position:relative}
+.arrow::before{content:"";position:absolute;left:0;right:6px;top:50%;border-top:1px solid var(--ink)}
+.arrow::after{content:"";position:absolute;right:0;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.arrow.back::after{right:auto;left:0;border-left:0;border-right:7px solid var(--ink)}
+.arrow.back::before{left:6px;right:0}
+@media(max-width:860px){
+  .own{grid-template-columns:1fr;grid-template-rows:auto 32px auto 32px auto}
+  .arrow::before{left:50%;right:auto;top:0;bottom:6px;border-top:0;border-left:1px solid var(--ink)}
+  .arrow::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .arrow.back::before{top:6px;bottom:0}
+  .arrow.back::after{top:0;bottom:auto;border:5px solid transparent;border-bottom:7px solid var(--ink);border-top:0}
+}
+.own-note{max-width:70ch}
+
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s2);position:relative;margin:0 0 var(--s3)}
+.steps::before{content:"";position:absolute;left:18px;right:18px;top:18px;border-top:1px solid var(--ink)}
+.steps li{position:relative;padding-top:56px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:37px;height:37px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;font-weight:650;font-size:.95rem}
+.steps li.pay::before{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps b{display:block;font:600 1.1rem/1.25 var(--serif);margin-bottom:4px}
+.steps span{display:block;font-size:.9rem;color:var(--mute)}
+.steps em{display:block;font-style:normal;font-size:.85rem;font-weight:650;color:var(--accent);margin-top:6px}
+@media(max-width:860px){
+  .steps{grid-template-columns:1fr;gap:var(--s3)}
+  .steps::before{left:18px;right:auto;top:18px;bottom:18px;border-top:0;border-left:1px solid var(--ink)}
+  .steps li{padding:2px 0 0 56px;min-height:37px}
+}
+.timing{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s2)}
+.timing>div span{display:block;font-size:.875rem;color:var(--mute)}
+.timing>div b{font:600 1.3rem var(--serif)}
+@media(max-width:600px){.timing{grid-template-columns:1fr}}
+
+/* Cost */
+.cost{max-width:640px}
+.cost td.r,.cost th.r{text-align:right;font-variant-numeric:tabular-nums}
+.cost td:first-child,.cost th:first-child{padding-left:0}
+.cost tr.total th{border-bottom:1px solid var(--ink);border-top:1px solid var(--ink);font-weight:650}
+.cost thead th{font-weight:650;border-bottom:1px solid var(--ink);color:var(--mute);font-size:.875rem}
+.y1{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-top:var(--s3)}
+.y1>div{border-top:1px solid var(--ink);padding-top:12px}
+.y1 .nm{font-weight:650}
+.y1 .big{font:600 2.2rem/1.1 var(--serif);letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;margin:6px 0 2px}
+.y1 small{display:block;color:var(--mute);font-size:.875rem}
+@media(max-width:720px){.y1{grid-template-columns:1fr}}
+.domains li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:var(--s2);max-width:560px}
+.domains li:last-child{border-bottom:1px solid var(--line)}
+.domains .st{color:var(--mute);font-size:.9rem}
+
+/* Support */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.two>div{border-top:3px solid var(--ink);padding-top:var(--s2)}
+.two>div.alt{border-top-color:var(--accent)}
+.two h3{margin:0 0 4px;font:600 1.35rem var(--serif)}
+.two p.what{color:var(--mute);font-size:.95rem}
+.two li{padding:9px 0;border-top:1px solid var(--line);font-size:.95rem}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin:var(--s2) 0}
+@media(max-width:600px){.rates{grid-template-columns:1fr}}
+.rates>div{border:1px solid var(--line);border-radius:4px;padding:16px 20px;background:#fff}
+.rates .big{font:600 2rem/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.rates .nm{font-weight:650}
+.rates small{display:block;color:var(--mute);margin-top:6px;font-size:.9rem}
+
+/* Details */
+.dl{display:grid;grid-template-columns:200px 1fr;gap:0 var(--s3);margin:0}
+.dl dt{font-weight:650;padding:14px 0;border-top:1px solid var(--line)}
+.dl dd{margin:0;padding:14px 0;border-top:1px solid var(--line);max-width:62ch}
+@media(max-width:600px){.dl{grid-template-columns:1fr}.dl dt{padding-bottom:0;border-bottom:0}.dl dd{border-top:0;padding-top:4px}}
+
+/* Accept */
+.sumbox{border:1px solid var(--ink);border-radius:4px;background:#fff;padding:24px 28px;margin-bottom:var(--s3)}
+.sumbox .row{display:flex;justify-content:space-between;gap:var(--s2);padding:6px 0;font-variant-numeric:tabular-nums}
+.sumbox .row.t{border-top:1px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:650}
+.sumbox .empty{color:var(--mute);margin:0}
+form{max-width:640px}
+.fld{margin-bottom:var(--s2)}
+label.l{display:block;font-weight:650;font-size:.95rem;margin-bottom:6px}
+.fld input[type=text],.fld input[type=email],.fld input[type=date]{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-height:48px}
+.fld input.sig{font:italic 1.6rem var(--serif);border-width:0 0 1px;border-radius:0;background:transparent;padding-left:2px}
+.fld .help{font-size:.875rem;color:var(--mute);margin:6px 0 0}
+.fld .err{color:#a1261f;font-size:.9rem;margin:6px 0 0;font-weight:600}
+.fld input[aria-invalid=true]{border-color:#a1261f;box-shadow:0 0 0 1px #a1261f}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:var(--s2) 0;cursor:pointer}
+.agree input{width:24px;height:24px;margin-top:2px;accent-color:var(--accent);flex:none}
+.btn{font:650 1rem var(--sans);border-radius:4px;padding:14px 24px;min-height:48px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:background .15s,transform .05s}
+.btn:hover{background:#223f76}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:var(--s2)}
+.status{margin-top:var(--s2);padding:14px 16px;border-left:3px solid var(--ink);background:var(--soft);max-width:62ch}
+.status.bad{border-left-color:#a1261f}
+.status[hidden]{display:none}
+.signoff{margin-top:var(--s4);font:500 1.5rem/1.3 var(--serif)}
+
+/* Mobile pricing bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--ink);padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:var(--s2);min-height:64px}
+.bar[hidden]{display:none}
+.bar .bt{font-size:.85rem;color:var(--mute);line-height:1.2}
+.bar .bt b{display:block;color:var(--ink);font:600 1.35rem var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.bar a.btn{text-decoration:none;display:inline-flex;align-items:center;padding:10px 18px}
+@media(min-width:720px){.bar{display:none!important}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;font-size:11pt;padding:0}
+  main{max-width:none;padding:0}
+  .bar,.noprint,.hint{display:none!important}
+  section.sec{margin-top:28pt;break-inside:auto}
+  .sec-h,h2,h3{break-after:avoid}
+  .opt,.node,.map,.receipt,.sumbox,.two>div,.rates>div{break-inside:avoid}
+  .scroll{overflow:visible}
+  h1{font-size:34pt}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="mast"><span><b>NOVA Recovery Services</b></span><span>Website proposal</span></div>
+  <h1>A website that helps people find you and feel at ease.</h1>
+  <dl class="meta">
+    <div><dt>Prepared for</dt><dd>Kristina</dd></div>
+    <div><dt>Prepared by</dt><dd>Katie</dd></div>
+    <div><dt>Three options</dt><dd class="num">$450 to $1,500</dd></div>
+    <div><dt>Valid for</dt><dd>30 days</dd></div>
+  </dl>
+</header>
+
+<div class="letter">
+  <p class="lead">Hi Kristina,</p>
+  <div>
+    <p>I love the meaning behind NOVA and its connection to rediscovering your light. I'd like to build a warm, personal website that reflects that message, establishes credibility and grows with your business.</p>
+    <p class="short"><b>The short version:</b> there are three website sizes. <b>Foundation</b> is one simple page. <b>Professional</b> (my recommendation) is a full website with a way for people to book a free consultation. <b>Business Growth</b> adds tools for your business, like invoicing and a resource library. You can start small and add more later.</p>
+  </div>
+</div>
+
+<!-- 01 -->
+<section class="sec" id="choose" aria-labelledby="h-choose">
+  <div class="sec-h"><span class="n">01</span><h2 id="h-choose">Pick the size that fits where you are now</h2>
+    <p class="noprint">Tap an option to see your total below. Nothing is final until you say so.</p></div>
+  <div class="opts" id="cards"></div>
+</section>
+
+<!-- 02 -->
+<section class="sec" id="included" aria-labelledby="h-included">
+  <div class="sec-h"><span class="n">02</span><h2 id="h-included">See exactly what each one includes</h2></div>
+  <p class="hint">Swipe sideways to compare. The first column stays in view.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="What each website option includes"><table class="cmp" id="cmp"></table></div>
+</section>
+
+<!-- 03 -->
+<section class="sec" id="structure" aria-labelledby="h-structure">
+  <div class="sec-h"><span class="n">03</span><h2 id="h-structure">See how your pages are laid out</h2></div>
+  <div class="maps" id="maps"></div>
+  <p class="legend"><b>+</b> marks a page added in that option.</p>
+  <p class="small">Business Growth includes setup of up to five initial resources supplied or approved by you, five reusable invoice service items and three inquiry response templates. Consultation scheduling includes one appointment type. Search rankings are not guaranteed.</p>
+</section>
+
+<!-- 04 -->
+<section class="sec" id="addons-sec" aria-labelledby="h-add">
+  <div class="sec-h"><span class="n">04</span><h2 id="h-add">Add only what you need</h2>
+    <p>Prices apply only when the service is not already included in your package. Tick anything you'd like and your total will update.</p></div>
+  <div id="addons"></div>
+  <p class="small" style="margin-top:16px">Additional standard pages start at $150. Training materials or advanced integrations are quoted separately.</p>
+
+  <div class="receipt" id="total" aria-live="polite">
+    <div class="row"><span id="tName">No option chosen yet</span><span id="tBase">&mdash;</span></div>
+    <div class="row"><span>Enhancements</span><span id="tAdd">$0</span></div>
+    <div class="tot"><span class="lbl">Project total</span><span class="amt" id="tTotal">$0</span></div>
+    <div class="split">
+      <div><span>To begin (50%)</span><b id="tDep">$0</b></div>
+      <div><span>At launch (50%)</span><b id="tBal">$0</b></div>
+    </div>
+    <p class="monthly">Optional ongoing support is separate ($125 a month, cancel anytime) and is never charged at signing.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="sec" id="costs" aria-labelledby="h-cost">
+  <div class="sec-h"><span class="n">05</span><h2 id="h-cost">Your site and accounts stay yours, and the costs are clear</h2>
+    <p>I recommend Squarespace Core for its ease of use and flexibility as your business grows. Your website and accounts will belong to you, and subscriptions will be paid directly by you.</p></div>
+
+  <figure class="own" style="margin-inline:0" aria-label="How the website, your accounts and your business tools fit together">
+    <div class="node">
+      <h3>Katie builds</h3>
+      <p>Through separate administrator access, then shows you how to manage your site.</p>
+      <ul><li>Design and writing</li><li>Setup and connections</li><li>Training for you</li></ul>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node you">
+      <span class="badge">You own and pay for</span>
+      <h3>Your Squarespace site</h3>
+      <ul><li>Squarespace Core website</li><li>Your web address</li><li>Your business email</li></ul>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="node">
+      <h3>Connected to your site</h3>
+      <ul><li>Contact form</li><li>Free consultation scheduling <span class="small">(Professional and Business Growth)</span></li><li>Invoicing and payments <span class="small">(Business Growth)</span></li></ul>
+    </div>
+  </figure>
+
+  <div class="scroll"><table class="cost">
+    <thead><tr><th>Estimated annual costs</th><th class="r">First year</th><th class="r">Following years</th></tr></thead>
+    <tbody>
+      <tr><td>Squarespace Core</td><td class="r">$348</td><td class="r">$348</td></tr>
+      <tr><td>Domain</td><td class="r">Included*</td><td class="r">$20</td></tr>
+      <tr><td>Business email</td><td class="r">Included*</td><td class="r">$84</td></tr>
+      <tr class="total"><th>Total</th><th class="r">$348</th><th class="r">$452</th></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:12px">*First-year domain and email offers are subject to eligibility. Estimates exclude taxes, optional subscriptions, printing and payment processing fees; provider pricing may change.</p>
+
+  <h3>The first year, all together</h3>
+  <div class="y1">
+    <div><span class="nm">Foundation</span><div class="big">$798</div><small>$450 website fee ($225 to begin, $225 at launch) plus $348 Squarespace</small></div>
+    <div><span class="nm">Professional</span><div class="big">$1,148</div><small>$800 website fee ($400 to begin, $400 at launch) plus $348 Squarespace</small></div>
+    <div><span class="nm">Business Growth</span><div class="big">$1,848</div><small>$1,500 website fee ($750 to begin, $750 at launch) plus $348 Squarespace</small></div>
+  </div>
+  <p class="small" style="margin-top:12px">Year-one totals combine the website fee with the estimated Squarespace cost. Following years are about $452 for the platform, domain and email. Taxes, printing and payment processing fees are not included.</p>
+
+  <h3>Web address ideas</h3>
+  <p>Your domain is your web address, the name people type to find your website. It also gives you a professional email address, like kristina@yourdomain.com.</p>
+  <ul class="domains">
+    <li><span>novarecoveryservices.com</span><span class="st">Taken</span></li>
+    <li><span>recoverwithnova.com</span><span class="st">Available</span></li>
+    <li><span>novarecoverysupport.com</span><span class="st">Available</span></li>
+  </ul>
+  <p class="small" style="margin-top:8px">Availability may change before registration.</p>
+</section>
+
+<!-- 06 -->
+<section class="sec" id="process" aria-labelledby="h-process">
+  <div class="sec-h"><span class="n">06</span><h2 id="h-process">From a yes to launch day in a few weeks</h2></div>
+  <ol class="steps">
+    <li class="pay"><b>Say yes</b><span>Sign this proposal and we begin.</span><em>50% to begin</em></li>
+    <li><b>Share what I need</b><span>Your wording, photos and details. Timing starts once I have them.</span></li>
+    <li><b>I build your site</b><span>Foundation about 1 week, Professional about 2, Business Growth about 3.</span></li>
+    <li><b>You review</b><span>One consolidated set of feedback per round. Foundation has 1 round, the others 2.</span></li>
+    <li class="pay"><b>Launch</b><span>Your site goes live and I show you how to manage it.</span><em>50% at launch</em></li>
+  </ol>
+  <p class="small" style="margin-top:12px">Estimated delivery follows the deposit and receipt of required materials. Timing depends on feedback and approvals.</p>
+</section>
+
+<!-- 07 -->
+<section class="sec" id="support" aria-labelledby="h-support">
+  <div class="sec-h"><span class="n">07</span><h2 id="h-support">Help after launch, so you're never stuck</h2>
+    <p>Every option includes 30 days of technical support. Technical support and content updates are different things, so here is each one.</p></div>
+  <div class="two">
+    <div>
+      <h3>Technical support</h3>
+      <p class="what">Making sure the site works as built. Included for 30 days after launch.</p>
+      <ul><li>Correcting broken links</li><li>Fixing display or formatting issues</li><li>Correcting form or integration errors</li><li>Fixing original development errors</li></ul>
+    </div>
+    <div class="alt">
+      <h3>Content updates</h3>
+      <p class="what">Changing what your site says. Included hours: Foundation none, Professional 1 hour within 30 days, Business Growth 3 hours within 90 days.</p>
+      <ul><li>Editing text and service descriptions</li><li>Replacing photos</li><li>Updating business information</li><li>Adding resources to existing pages or making minor design adjustments</li></ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:16px">Technical support covers issues with the original implementation, not third-party outages, subsequent edits or new features.</p>
+
+  <h3>After your included support ends</h3>
+  <div class="rates">
+    <div><span class="nm">As needed</span><div class="big">$50 an hour</div><small>Only when you ask. No commitment.</small></div>
+    <div><span class="nm">Monthly (optional)</span><div class="big">$125 a month</div><small>Up to 3 hours. Unused hours do not roll over. Cancel anytime.</small></div>
+  </div>
+  <p class="small">New pages, major redesigns and new functionality are quoted separately.</p>
+</section>
+
+<!-- 08 -->
+<section class="sec" id="details" aria-labelledby="h-details">
+  <div class="sec-h"><span class="n">08</span><h2 id="h-details">The details, in plain words</h2></div>
+  <dl class="dl">
+    <dt>Payment</dt><dd>50% to begin, 50% at launch.</dd>
+    <dt>Estimated delivery</dt><dd>Foundation 1 week, Professional 2 weeks, Growth 3 weeks, following deposit and receipt of required materials. Timing depends on feedback and approvals.</dd>
+    <dt>Ownership</dt><dd>You own your website, domain and accounts. I'll work through separate administrator access and show you how to manage your site.</dd>
+    <dt>Revisions</dt><dd>One consolidated set of feedback per round. Additional work is quoted for approval before it begins.</dd>
+    <dt>Privacy</dt><dd>The website is not intended to collect health information. HIPAA compliance is outside this project's scope; contact, scheduling and payment workflows must be appropriate for your privacy obligations before activation.</dd>
+    <dt>Proposal validity</dt><dd>30 days. You can expand your website later, with upgrades quoted based on the work needed.</dd>
+  </dl>
+</section>
+
+<!-- 09 -->
+<section class="sec" id="accept" aria-labelledby="h-accept">
+  <div class="sec-h"><span class="n">09</span><h2 id="h-accept">Ready when you are</h2>
+    <p>Take a look and let me know which option feels right for you. We can build from there.</p></div>
+
+  <div class="sumbox" id="sum" aria-live="polite"></div>
+
+  <form id="signForm" novalidate>
+    <div class="fld"><label class="l" for="fName">Full name</label><input type="text" id="fName" autocomplete="name" aria-describedby="eName"><p class="err" id="eName" hidden></p></div>
+    <div class="fld"><label class="l" for="fEmail">Email</label><input type="email" id="fEmail" autocomplete="email" aria-describedby="eEmail"><p class="err" id="eEmail" hidden></p></div>
+    <div class="fld"><label class="l" for="fDate">Date</label><input type="date" id="fDate" aria-describedby="eDate"><p class="err" id="eDate" hidden></p></div>
+    <div class="fld"><label class="l" for="fSig">Type your full name to sign</label><input type="text" id="fSig" class="sig" autocomplete="off" aria-describedby="hSig eSig"><p class="help" id="hSig">It needs to match the name above.</p><p class="err" id="eSig" hidden></p></div>
+    <label class="agree"><input type="checkbox" id="fAgree" aria-describedby="eAgree"><span>I agree to the selected scope of work, project cost, and payment terms outlined in this proposal.</span></label>
+    <p class="err" id="eAgree" hidden style="margin-top:-8px;color:#a1261f;font-weight:600;font-size:.9rem"></p>
+    <div class="actions noprint">
+      <button type="submit" class="btn" id="signBtn">Sign and accept</button>
+      <button type="button" class="btn alt" onclick="window.print()">Download PDF</button>
+    </div>
+    <div class="status" id="status" role="status" hidden></div>
+  </form>
+  <p class="signoff">Katie</p>
+</section>
+
+</main>
+
+<div class="bar noprint" id="bar" hidden>
+  <div class="bt"><span id="barName">Your total</span><b id="barTotal">$0</b></div>
+  <a class="btn" href="#total">See total</a>
+</div>
+
+<script>
+const PK=[
+ {id:'f',name:'Foundation',price:450,desc:'A simple, professional online presence for referrals.'},
+ {id:'p',name:'Professional',price:800,rec:1,desc:'A complete website that helps prospective clients learn about you, explore your services and connect with you.'},
+ {id:'g',name:'Business Growth',price:1500,desc:'An expanded website with resources and business tools to support client relationships, organizational outreach and day-to-day operations.'}
+];
+const HI={
+ f:['One page with your story, services and contact','Contact form, web address and business email set up','1 round of changes'],
+ p:['Everything in Foundation','4 pages and free consultation booking','Tagline written together, 2 rounds of changes'],
+ g:['Everything in Professional','7 pages, with paths for families and organizations','Resource library and invoicing setup']
+};
+const Y='Included',N='';
+const GROUPS=[
+ ['Your pages and words',[
+  ['Best for','Sharing your name and contact details with people who already know you','Helping new people learn about you and book a free consultation','Reaching organizations and running the business side in one place'],
+  ['Website pages','1','4','7'],
+  ['Mobile-friendly design, colors and fonts',Y,Y,Y],
+  ['Business and service descriptions','Light editing','Collaborative writing','Expanded writing'],
+  ['Tagline development',N,Y,Y]]],
+ ['Getting found and getting in touch',[
+  ['Contact form',Y,Y,Y],
+  ['Free consultation scheduling',N,Y,Y],
+  ['Domain and business email setup',Y,Y,Y],
+  ['Website QR code',Y,Y,Y],
+  ['Professional email signature',N,Y,Y],
+  ['Search engine optimization','Foundational','Foundational','Enhanced, including AI discoverability setup']]],
+ ['Tools for running your business',[
+  ['Training and supervision inquiry form',N,N,Y],
+  ['Resource library',N,N,Y],
+  ['Client invoicing and payment setup',N,N,Y],
+  ['One-page digital services brochure',N,N,Y],
+  ['Inquiry response email templates',N,N,Y],
+  ['Website analytics walkthrough',N,N,Y]]],
+ ['Support and timing',[
+  ['Ready in','About 1 week','About 2 weeks','About 3 weeks'],
+  ['Website management training','30 minutes','60 minutes','90 minutes'],
+  ['Revision rounds','1','2','2'],
+  ['Post-launch technical support','30 days','30 days','30 days'],
+  ['Included content updates','None','1 hour within 30 days','3 hours within 90 days']]]
+];
+const MAPS=[
+ {k:'f',t:'Foundation',s:'1 page',root:'Home (all-in-one)',kids:[]},
+ {k:'p',t:'Professional',s:'4 pages',root:'Home',kids:[['About',1],['Services',1],['Contact',1]]},
+ {k:'g',t:'Business Growth',s:'7 pages',root:'Home',kids:[['About',0],['Services',0],['Individuals & Families',1],['Organizations',1],['Resources',1],['Contact',0]]}
+];
+const AD=[
+ {id:'logo',n:'Logo design',p:250,pre:'From ',inc:[]},
+ {id:'card',n:'Business card design with QR code',p:150,inc:[]},
+ {id:'sched',n:'Consultation scheduling setup',p:75,inc:['p','g']},
+ {id:'inv',n:'Invoicing setup',p:75,inc:['g']},
+ {id:'sig',n:'Professional email signature',p:50,inc:['p','g']},
+ {id:'bro',n:'Digital services brochure',p:150,inc:['g']}
+];
+const NAMES={f:'Foundation',p:'Professional',g:'Business Growth'};
+let sel=null,picked={};
+const $=i=>document.getElementById(i),m=n=>'$'+n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function renderCards(){
+ $('cards').innerHTML=PK.map(k=>`<button type="button" class="opt${k.rec?' is-rec':''}" aria-pressed="${sel===k.id}" data-k="${k.id}">${k.rec?'<span class="rec">Recommended</span>':''}<span class="name">${k.name}</span><span class="price">${m(k.price)}</span><span class="desc">${k.desc}</span><ul>${HI[k.id].map(x=>`<li>${x}</li>`).join('')}</ul><span class="pick">${sel===k.id?'Selected':'Choose '+k.name}</span></button>`).join('');
+ $('cards').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=b.dataset.k;calc();renderCards();const f=$('cards').querySelector('[data-k="'+sel+'"]');if(f)f.focus({preventScroll:true})});
+}
+function renderTable(){
+ const cell=(c,i)=>`<td class="c${i==1?' rc':''}${c===Y?' yes':''}${c===N?' no':''}">${c===Y?'<span aria-label="Included">&#10003;</span>':c===N?'<span aria-label="Not included">&ndash;</span>':c}</td>`;
+ $('cmp').innerHTML=`<thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">What is included</span></th>${PK.map((k,i)=>`<th scope="col" class="c${i==1?' rc':''}">${k.name}<br><span style="font-weight:400;color:var(--mute)" class="num">${m(k.price)}${k.rec?' · Recommended':''}</span></th>`).join('')}</tr></thead><tbody>`+
+ GROUPS.map(g=>`<tr class="grp"><th colspan="4" scope="colgroup">${g[0]}</th></tr>`+g[1].map(r=>`<tr><th scope="row" style="font-weight:500">${r[0]}</th>${r.slice(1).map(cell).join('')}</tr>`).join('')).join('')+'</tbody>';
+}
+function renderMaps(){
+ $('maps').innerHTML=MAPS.map(x=>`<div class="map"><h3>${x.t}<span>${x.s}</span></h3><div class="root">${x.root}</div>${x.kids.length?`<ul class="kids">${x.kids.map(c=>`<li class="${c[1]?'add':''}"><span>${esc(c[0])}</span></li>`).join('')}</ul>`:''}</div>`).join('');
+}
+function addons(){
+ $('addons').innerHTML=AD.map(a=>{
+  const inc=sel&&a.inc.includes(sel);
+  const note=inc?'Already included in your package':(!sel&&a.inc.length?'Included in '+a.inc.map(k=>NAMES[k]).join(' and '):'');
+  return `<label class="adn${inc?' is-inc':''}"><input type="checkbox" data-a="${a.id}" ${picked[a.id]&&!inc?'checked':''} ${inc?'disabled':''}><span class="t">${a.n}${note?`<span class="inc">${note}</span>`:''}</span><span class="p">${inc?'Included':(a.pre||'')+m(a.p)}</span></label>`}).join('');
+ $('addons').querySelectorAll('input').forEach(i=>i.onchange=()=>{picked[i.dataset.a]=i.checked;calc()});
+}
+function chosenAdds(){return AD.filter(a=>picked[a.id]&&!(sel&&a.inc.includes(sel)))}
+function calc(){
+ const k=PK.find(x=>x.id===sel);
+ addons();
+ const adds=chosenAdds(),add=adds.reduce((s,a)=>s+a.p,0);
+ const base=k?k.price:0,t=base+add,dep=Math.ceil(t/2);
+ $('tName').textContent=k?k.name:'No option chosen yet';
+ $('tBase').textContent=k?m(base):'—';
+ $('tAdd').textContent=m(add);$('tTotal').textContent=m(t);
+ $('tDep').textContent=m(dep);$('tBal').textContent=m(t-dep);
+ $('barName').textContent=k?k.name+' total':'Your total';$('barTotal').textContent=m(t);
+ $('sum').innerHTML=k?
+  `<div class="row"><span>${k.name}</span><span>${m(base)}</span></div>`+adds.map(a=>`<div class="row"><span>${a.n}</span><span>${(a.pre||'')+m(a.p)}</span></div>`).join('')+
+  `<div class="row t"><span>Project total</span><span>${m(t)}</span></div><div class="row"><span>To begin (50%)</span><span>${m(dep)}</span></div><div class="row"><span>At launch (50%)</span><span>${m(t-dep)}</span></div>`
+  :'<p class="empty">Choose an option above and your summary will appear here.</p>';
+ updateBar();
+}
+/* Mobile bar: only while a choice exists and neither the receipt nor the signing section is on screen */
+const vis={total:false,accept:false};
+function updateBar(){$('bar').hidden=!(sel&&!vis.total&&!vis.accept)}
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{vis[e.target.id]=e.isIntersecting});updateBar()},{threshold:0.05});
+ io.observe($('total'));io.observe($('accept'));
+}
+
+/* Signing: follows nova-proposal-page-design.md. Amounts are never sent; the server recomputes them. */
+const SIGN_URL='/api/sign';
+function setErr(id,msg){const e=$(id);e.textContent=msg||'';e.hidden=!msg;const inp={eName:'fName',eEmail:'fEmail',eDate:'fDate',eSig:'fSig',eAgree:'fAgree'}[id];if(inp)$(inp).setAttribute('aria-invalid',msg?'true':'false')}
+$('fDate').value=new Date().toISOString().slice(0,10);
+$('signForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const name=$('fName').value.trim(),email=$('fEmail').value.trim(),date=$('fDate').value,sig=$('fSig').value.trim();
+ const bad=[];
+ const chk=(id,cond,msg)=>{setErr(id,cond?'':msg);if(!cond)bad.push(id)};
+ chk('eName',name.length>1,'Add your full name.');
+ chk('eEmail',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email),'Add an email address, like name@example.com.');
+ chk('eDate',!!date,'Choose today’s date.');
+ chk('eSig',sig.toLowerCase()===name.toLowerCase()&&sig.length>1,'Type your full name exactly as above.');
+ chk('eAgree',$('fAgree').checked,'Tick the box to confirm you agree.');
+ const st=$('status');st.hidden=true;st.classList.remove('bad');
+ if(!sel){st.hidden=false;st.classList.add('bad');st.textContent='Choose an option first, in section 01, so I know what you are accepting.';bad.push('x')}
+ if(bad.length){const first=bad.find(x=>x!=='x');const f=first?$({eName:'fName',eEmail:'fEmail',eDate:'fDate',eSig:'fSig',eAgree:'fAgree'}[first]):$('cards');if(f)f.focus();return}
+ const btn=$('signBtn');btn.disabled=true;btn.textContent='Signing…';
+ try{
+  const r=await fetch(SIGN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({option:sel,addons:chosenAdds().map(a=>a.id),name,email,date,signature:sig,agree:true})});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json().catch(()=>({}));
+  st.hidden=false;st.innerHTML='Thank you, '+esc(name)+'. Your choice is recorded and copies are on their way.'+(d.url?' <a href="'+esc(d.url)+'">Download your signed copy</a>.':'');
+ }catch(e){
+  st.hidden=false;st.classList.add('bad');st.textContent='Your signature could not be recorded just now, so nothing has been sent. Please try again in a moment, or message Katie.';
+ }
+ btn.disabled=false;btn.textContent='Sign and accept';
+});
+
+renderCards();renderTable();renderMaps();calc();
+</script>
+</body>
+</html>

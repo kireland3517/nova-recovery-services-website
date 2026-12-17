@@ -1,0 +1,941 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA Recovery Services — Website Proposal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-slate': '#4C5274',
+        'deep-slate-ink': '#282E4E',
+        'deep-slate-muted': '#565C7F',
+        'cerulean': '#2F5D9B',
+        'on-cerulean': '#FFFFFF',
+        'cerulean-tint': '#ECF1FF',
+        'on-cerulean-tint': '#003061',
+        'sky-blue': '#4FA9E0',
+        'on-sky-blue': '#001E2F',
+        'sky-blue-tint': '#E5F2FF',
+        'on-sky-blue-tint': '#00344D',
+        'turquoise': '#1FA7A1',
+        'on-turquoise': '#00201E',
+        'turquoise-tint': '#E6F4F1',
+        'on-turquoise-tint': '#003735',
+        'turquoise-deep': '#006A66',
+        'on-turquoise-deep': '#FFFFFF',
+        'jade-green': '#2F9B7A',
+        'on-jade-green': '#002117',
+        'jade-tint': '#E1F6E7',
+        'on-jade-tint': '#003829',
+        'linen': '#F7F5F0',
+        'linen-subtle': '#EFECE4',
+        'cloud-white': '#FFFFFF',
+        'border-hairline': '#D4D0C7',
+        'light-primary': '#006A66',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#2F5D9B',
+        'light-on-secondary': '#FFFFFF',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#4C5274',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7F5F0',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface': '#4C5274',
+        'light-on-surface-variant': '#565C7F',
+        'light-outline': '#565C7F',
+        'light-outline-variant': '#D4D0C7',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Urbanist"', 'sans-serif'],
+        'headline': ['"Urbanist"', 'sans-serif'],
+        'title': ['"Urbanist"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-1.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Urbanist:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-mono-index { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body class="bg-linen text-deep-slate font-body antialiased selection:bg-turquoise selection:text-on-turquoise">
+
+  <!-- Mobile Top Header (Collapsible Navigation) -->
+  <header class="lg:hidden sticky top-0 z-40 bg-cloud-white border-b border-border-hairline px-gutter-md py-gutter-md flex items-center justify-between">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <span class="font-mono-index text-label-sm uppercase text-cerulean shrink-0">NOVA</span>
+      <span class="text-border-hairline shrink-0">/</span>
+      <span class="font-headline text-title-lg text-deep-slate truncate" id="mobile-active-label">01 The Vision</span>
+    </div>
+    <button type="button" id="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-cerulean bg-cerulean-tint text-on-cerulean-tint text-label-lg rounded-sm shrink-0">
+      <span>Index</span>
+      <span class="material-symbols-outlined text-[18px]">menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Collapsible Drawer (All 10 Sections, No Checkmarks) -->
+  <div id="mobile-nav-drawer" hidden class="lg:hidden fixed inset-x-0 top-14 z-30 bg-cloud-white border-b border-border-hairline px-gutter-lg py-gutter-lg max-h-[819px] overflow-y-auto" data-stitch-vh="max-h-[819px]===max-h-[80vh]">
+    <nav aria-label="Proposal sections mobile" class="grid grid-cols-1 gap-gutter-xs">
+      <a href="#vision" data-nav-target="vision" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-cerulean pl-gutter-md bg-cerulean-tint text-on-cerulean-tint font-semibold">
+        <span class="font-mono-index text-label-sm text-cerulean">01</span><span class="text-body-md">The Vision</span>
+      </a>
+      <a href="#packages" data-nav-target="packages" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">02</span><span class="text-body-md">Website Packages</span>
+      </a>
+      <a href="#scope" data-nav-target="scope" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">03</span><span class="text-body-md">Scope &amp; Deliverables</span>
+      </a>
+      <a href="#platform" data-nav-target="platform" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">04</span><span class="text-body-md">Platform &amp; Ownership</span>
+      </a>
+      <a href="#enhancements" data-nav-target="enhancements" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">05</span><span class="text-body-md">Optional Enhancements</span>
+      </a>
+      <a href="#investment" data-nav-target="investment" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">06</span><span class="text-body-md">Your Investment</span>
+      </a>
+      <a href="#timeline" data-nav-target="timeline" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">07</span><span class="text-body-md">Project Timeline</span>
+      </a>
+      <a href="#after-launch" data-nav-target="after-launch" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">08</span><span class="text-body-md">After Launch</span>
+      </a>
+      <a href="#terms" data-nav-target="terms" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">09</span><span class="text-body-md">Project Terms</span>
+      </a>
+      <a href="#acceptance" data-nav-target="acceptance" class="nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted">
+        <span class="font-mono-index text-label-sm">10</span><span class="text-body-md">Acceptance</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Desktop Persistent Left Rail + Continuous Editorial Document -->
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:justify-between lg:w-[260px] lg:shrink-0 lg:sticky lg:top-0 lg:self-start min-h-[1024px] bg-cloud-white border-r border-border-hairline px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Proposal Masthead -->
+        <div class="border-b border-border-hairline pb-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2.5 h-2.5 bg-turquoise rounded-sm"></span>
+            <p class="font-mono-index text-label-sm uppercase text-cerulean">Website Proposal</p>
+          </div>
+          <p class="font-headline text-title-lg text-deep-slate-ink mt-gutter-xs">NOVA Recovery Services</p>
+          <p class="text-body-md text-deep-slate-muted mt-gutter-xs">Prepared December 2026</p>
+        </div>
+
+        <!-- 10-Section Editorial Index (Highlights current section without checkmarks) -->
+        <nav aria-label="Proposal sections" class="flex flex-col gap-gutter-xs">
+          <a href="#vision" data-nav-target="vision" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-cerulean bg-cerulean-tint text-on-cerulean-tint font-semibold transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm text-cerulean">01</span>
+            <span class="text-body-md">The Vision</span>
+          </a>
+          <a href="#packages" data-nav-target="packages" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">02</span>
+            <span class="text-body-md">Website Packages</span>
+          </a>
+          <a href="#scope" data-nav-target="scope" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">03</span>
+            <span class="text-body-md">Scope &amp; Deliverables</span>
+          </a>
+          <a href="#platform" data-nav-target="platform" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">04</span>
+            <span class="text-body-md">Platform &amp; Ownership</span>
+          </a>
+          <a href="#enhancements" data-nav-target="enhancements" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">05</span>
+            <span class="text-body-md">Optional Enhancements</span>
+          </a>
+          <a href="#investment" data-nav-target="investment" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">06</span>
+            <span class="text-body-md">Your Investment</span>
+          </a>
+          <a href="#timeline" data-nav-target="timeline" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">07</span>
+            <span class="text-body-md">Project Timeline</span>
+          </a>
+          <a href="#after-launch" data-nav-target="after-launch" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">08</span>
+            <span class="text-body-md">After Launch</span>
+          </a>
+          <a href="#terms" data-nav-target="terms" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">09</span>
+            <span class="text-body-md">Project Terms</span>
+          </a>
+          <a href="#acceptance" data-nav-target="acceptance" class="nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change">
+            <span class="font-mono-index text-label-sm">10</span>
+            <span class="text-body-md">Acceptance</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Studio Footer Metadata -->
+      <div class="border-t border-border-hairline pt-gutter-lg flex flex-col gap-gutter-xs">
+        <span class="font-mono-index text-label-sm uppercase text-cerulean">Selected Package</span>
+        <span class="text-body-md font-semibold text-deep-slate-ink" id="rail-pkg-summary">Professional · $800</span>
+        <span class="text-body-md text-deep-slate-muted">Squarespace Core · Client-owned</span>
+      </div>
+    </aside>
+
+    <!-- Main Continuous Editorial Document -->
+    <main class="flex-1 min-w-0 px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section">
+      <div class="max-w-[920px] mx-auto flex flex-col gap-section">
+
+        <!-- ============================================================ -->
+        <!-- 01 THE VISION                                                -->
+        <!-- ============================================================ -->
+        <section id="vision" data-section="vision" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex items-center justify-between border-b border-border-hairline pb-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">01 / The Vision</span>
+              <span class="text-deep-slate-muted">—</span>
+              <span class="text-label-lg text-deep-slate">NOVA Recovery Services</span>
+            </div>
+            <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted hidden sm:inline">Squarespace Core</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-deep-slate-ink text-balance">
+                A website that reflects your purpose.
+              </h1>
+              <p class="text-body-lg text-deep-slate text-pretty max-w-prose">
+                People reaching out to NOVA Recovery Services are often making an important decision under pressure. Your website should meet them with clarity, warmth, and quiet professionalism—answering what you do, how to connect, and why they can trust you within seconds.
+              </p>
+              <p class="text-body-md text-deep-slate-muted text-pretty max-w-prose">
+                Rather than a generic template or clinical brochure, this proposal outlines a grounded, approachable web presence built on Squarespace Core—designed so you own every account, domain, and page outright from day one.
+              </p>
+
+              <!-- Editorial Principles Strip -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg border-t border-border-hairline pt-gutter-lg mt-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs border-l-2 border-turquoise pl-gutter-md">
+                  <span class="font-mono-index text-label-sm uppercase text-on-turquoise-tint font-medium">Clarity First</span>
+                  <span class="text-body-md text-deep-slate">Plain-spoken copy and clear next steps on mobile and desktop.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-l-2 border-cerulean pl-gutter-md">
+                  <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">Independent</span>
+                  <span class="text-body-md text-deep-slate">Approachable tone without generic wellness clichés.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-l-2 border-sky-blue pl-gutter-md">
+                  <span class="font-mono-index text-label-sm uppercase text-on-sky-blue-tint font-medium">Self-Reliant</span>
+                  <span class="text-body-md text-deep-slate">Easy for you to update without calling a developer.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5-Col: Studio Craft Photo + Sky Blue Architecture Diagram -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="border border-border-hairline bg-cloud-white p-gutter-sm">
+                <img src="images/image_1.png" alt="Editorial web design studio desk with laptop" class="w-full aspect-[16/10] object-cover">
+                <div class="pt-gutter-sm flex items-center justify-between">
+                  <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted">Fig 1.1 · Studio Craft</span>
+                  <span class="text-body-md text-deep-slate">Tailored to NOVA</span>
+                </div>
+              </div>
+
+              <!-- Sky Blue Supporting Diagram -->
+              <div class="border border-sky-blue bg-sky-blue-tint p-gutter-lg flex flex-col gap-gutter-md">
+                <span class="font-mono-index text-label-sm uppercase text-on-sky-blue-tint font-medium">Architecture &amp; Ownership</span>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between border-b border-sky-blue pb-gutter-sm">
+                    <span class="text-label-lg text-on-sky-blue-tint">01. Design &amp; Copy Structure</span>
+                    <span class="font-mono-index text-label-sm text-on-sky-blue-tint">Studio</span>
+                  </div>
+                  <div class="flex items-center justify-between border-b border-sky-blue pb-gutter-sm">
+                    <span class="text-label-lg text-on-sky-blue-tint">02. Squarespace Core Build</span>
+                    <span class="font-mono-index text-label-sm text-on-sky-blue-tint">1–3 Weeks</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-label-lg text-on-jade-tint font-semibold">03. Domain, Site &amp; Accounts</span>
+                    <span class="font-mono-index text-label-sm text-on-jade-tint font-semibold">100% Yours</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 02 WEBSITE PACKAGES                                          -->
+        <!-- ============================================================ -->
+        <section id="packages" data-section="packages" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">02 / Website Packages</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+                Three ways to bring NOVA online.
+              </h2>
+            </div>
+            <p class="text-body-md text-deep-slate-muted max-w-sm">
+              Fixed-price packages on Squarespace Core. Select a package to sync scope, timeline, and investment across the proposal.
+            </p>
+          </div>
+
+          <!-- Comparative Architectural Ledger -->
+          <div class="overflow-x-auto border border-border-hairline bg-cloud-white">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-border-hairline">
+                  <th class="p-gutter-lg w-[22%] align-top">
+                    <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted">Comparison</span>
+                  </th>
+                  <th class="p-gutter-lg w-[26%] align-top border-l border-border-hairline">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted">Tier 01</span>
+                      <span class="font-headline text-headline-md text-deep-slate-ink">Foundation</span>
+                      <span class="font-display text-headline-lg text-deep-slate-ink tabular-nums mt-gutter-xs">$450</span>
+                    </div>
+                  </th>
+                  <!-- Recommended Column Highlighted with Turquoise -->
+                  <th class="p-gutter-lg w-[26%] align-top border-l border-border-hairline border-t-4 border-t-turquoise bg-turquoise-tint">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="inline-block self-start px-gutter-sm py-gutter-xs bg-turquoise text-on-turquoise font-mono-index text-label-sm uppercase font-semibold rounded-sm">Recommended</span>
+                      <span class="font-headline text-headline-md text-on-turquoise-tint mt-gutter-xs">Professional</span>
+                      <span class="font-display text-headline-lg text-on-turquoise-tint tabular-nums mt-gutter-xs">$800</span>
+                    </div>
+                  </th>
+                  <th class="p-gutter-lg w-[26%] align-top border-l border-border-hairline">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted">Tier 03</span>
+                      <span class="font-headline text-headline-md text-deep-slate-ink">Business Growth</span>
+                      <span class="font-display text-headline-lg text-deep-slate-ink tabular-nums mt-gutter-xs">$1,500</span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline">
+                <tr>
+                  <td class="p-gutter-lg text-label-lg text-deep-slate-muted">Site Structure</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate font-medium">One-page website</td>
+                  <td class="p-gutter-lg border-l border-border-hairline bg-turquoise-tint/40 text-body-md text-deep-slate-ink font-semibold">Four-page website</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate font-medium">Seven-page website</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-lg text-label-lg text-deep-slate-muted">Delivery Estimate</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate tabular-nums">1 week</td>
+                  <td class="p-gutter-lg border-l border-border-hairline bg-turquoise-tint/40 text-body-md text-deep-slate-ink font-semibold tabular-nums">2 weeks</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate tabular-nums">3 weeks</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-lg text-label-lg text-deep-slate-muted">Core Focus</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate-muted">Essential online presence: who you are, core service, and direct contact.</td>
+                  <td class="p-gutter-lg border-l border-border-hairline bg-turquoise-tint/40 text-body-md text-deep-slate">Dedicated pages for Home, Services, About, and Contact—built for clarity and trust.</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate-muted">Expanded service architecture plus integrated business tools for inquiries and growth.</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-lg text-label-lg text-deep-slate-muted">Business Tools</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate-muted">Contact form &amp; mobile layout</td>
+                  <td class="p-gutter-lg border-l border-border-hairline bg-turquoise-tint/40 text-body-md text-deep-slate">Structured intake form &amp; SEO basics</td>
+                  <td class="p-gutter-lg border-l border-border-hairline text-body-md text-deep-slate">Scheduling, intake workflows &amp; analytics</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-lg text-label-lg text-deep-slate-muted">Select Option</td>
+                  <td class="p-gutter-lg border-l border-border-hairline">
+                    <button type="button" data-select-pkg="foundation" class="pkg-btn w-full py-gutter-sm px-gutter-md border border-cerulean text-cerulean text-label-lg hover:bg-cerulean-tint transition-colors duration-state-change rounded-sm">
+                      Select Foundation
+                    </button>
+                  </td>
+                  <td class="p-gutter-lg border-l border-border-hairline bg-turquoise-tint/40">
+                    <button type="button" data-select-pkg="professional" class="pkg-btn w-full py-gutter-sm px-gutter-md bg-turquoise text-on-turquoise text-label-lg font-semibold transition-colors duration-state-change rounded-sm">
+                      Selected · Professional
+                    </button>
+                  </td>
+                  <td class="p-gutter-lg border-l border-border-hairline">
+                    <button type="button" data-select-pkg="growth" class="pkg-btn w-full py-gutter-sm px-gutter-md border border-cerulean text-cerulean text-label-lg hover:bg-cerulean-tint transition-colors duration-state-change rounded-sm">
+                      Select Business Growth
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 03 SCOPE & DELIVERABLES                                      -->
+        <!-- ============================================================ -->
+        <section id="scope" data-section="scope" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">03 / Scope &amp; Deliverables</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+                Compare your options.
+              </h2>
+            </div>
+            <p class="text-body-md text-deep-slate-muted max-w-sm">
+              Every build includes responsive design, clean typography, and direct handover on Squarespace Core.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto border border-border-hairline bg-cloud-white">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-border-hairline bg-linen">
+                  <th class="p-gutter-md font-mono-index text-label-sm uppercase text-deep-slate-muted w-[40%]">Deliverable</th>
+                  <th class="p-gutter-md font-headline text-title-lg text-deep-slate-ink w-[20%] border-l border-border-hairline">Foundation</th>
+                  <th class="p-gutter-md font-headline text-title-lg text-on-turquoise-tint w-[20%] border-l border-border-hairline bg-turquoise-tint">Professional</th>
+                  <th class="p-gutter-md font-headline text-title-lg text-deep-slate-ink w-[20%] border-l border-border-hairline">Business Growth</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-hairline text-body-md">
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Custom Squarespace Core Page Design</td>
+                  <td class="p-gutter-md border-l border-border-hairline text-deep-slate">1 page</td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30 text-deep-slate-ink font-semibold">4 pages</td>
+                  <td class="p-gutter-md border-l border-border-hairline text-deep-slate">7 pages</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Mobile &amp; Desktop Responsive Layout</td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Inquiry &amp; Contact Form Setup</td>
+                  <td class="p-gutter-md border-l border-border-hairline text-deep-slate-muted">Standard form</td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30 text-deep-slate">Structured intake</td>
+                  <td class="p-gutter-md border-l border-border-hairline text-deep-slate">Multi-step intake</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Foundational SEO &amp; Page Titles</td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Integrated Business Tools (Scheduling / Workflows)</td>
+                  <td class="p-gutter-md border-l border-border-hairline text-deep-slate-muted">—</td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30 text-deep-slate-muted">—</td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md text-deep-slate font-medium">Domain Connection &amp; Launch Walkthrough</td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline bg-turquoise-tint/30"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                  <td class="p-gutter-md border-l border-border-hairline"><span class="material-symbols-outlined text-jade-green text-[20px]">check_circle</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 04 PLATFORM & OWNERSHIP                                      -->
+        <!-- ============================================================ -->
+        <section id="platform" data-section="platform" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col gap-gutter-xs border-b border-border-hairline pb-gutter-md">
+            <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">04 / Platform &amp; Ownership</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+              Built for you. Owned by you.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <p class="text-body-lg text-deep-slate">
+                Your website is built on <strong>Squarespace Core</strong>—chosen for its stability, built-in security, and straightforward visual editor so you can update text, hours, or resources yourself without technical overhead.
+              </p>
+              <div class="border-t border-border-hairline pt-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-jade-green text-[20px] mt-0.5">verified_user</span>
+                  <div>
+                    <p class="text-label-lg text-deep-slate-ink">Your Domain &amp; Accounts Stay in Your Name</p>
+                    <p class="text-body-md text-deep-slate-muted">You hold the primary login and billing for your domain registrar and Squarespace Core subscription.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-jade-green text-[20px] mt-0.5">edit_note</span>
+                  <div>
+                    <p class="text-label-lg text-deep-slate-ink">Zero Lock-In or Proprietary Code</p>
+                    <p class="text-body-md text-deep-slate-muted">No custom plugins to break or developer retainers required for everyday content updates.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sky Blue Ownership Flow Diagram -->
+            <div class="lg:col-span-6 border border-sky-blue bg-sky-blue-tint p-gutter-xl flex flex-col gap-gutter-lg">
+              <span class="font-mono-index text-label-sm uppercase text-on-sky-blue-tint font-medium">Ownership Flow Diagram</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="bg-cloud-white border border-sky-blue p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono-index text-label-sm text-cerulean">01</span>
+                  <span class="text-label-lg text-deep-slate-ink">Your Domain</span>
+                  <span class="text-body-md text-deep-slate-muted">Registered in your name</span>
+                </div>
+                <div class="bg-cloud-white border border-sky-blue p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono-index text-label-sm text-cerulean">02</span>
+                  <span class="text-label-lg text-deep-slate-ink">Squarespace Core</span>
+                  <span class="text-body-md text-deep-slate-muted">Your direct account</span>
+                </div>
+                <div class="bg-jade-tint border border-jade-green p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-mono-index text-label-sm text-on-jade-tint font-semibold">03</span>
+                  <span class="text-label-lg text-on-jade-tint font-semibold">Full Control</span>
+                  <span class="text-body-md text-on-jade-tint">100% client-owned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 05 OPTIONAL ENHANCEMENTS                                     -->
+        <!-- ============================================================ -->
+        <section id="enhancements" data-section="enhancements" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">05 / Optional Enhancements</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+                Make it your own.
+              </h2>
+            </div>
+            <p class="text-body-md text-deep-slate-muted max-w-sm">
+              Available if you want to expand your launch scope later. Always quoted clearly before any work begins.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="bg-cloud-white border border-border-hairline border-l-4 border-l-sky-blue p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">Enhancement 01</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Copywriting &amp; Messaging Support</h3>
+              <p class="text-body-md text-deep-slate-muted">Collaborative editing or drafting of your service descriptions, about story, and client FAQ copy.</p>
+            </div>
+            <div class="bg-cloud-white border border-border-hairline border-l-4 border-l-turquoise p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-on-turquoise-tint">Enhancement 02</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Scheduling &amp; Intake Integrations</h3>
+              <p class="text-body-md text-deep-slate-muted">Connecting external booking calendars or specialized intake forms directly into your Squarespace Core pages.</p>
+            </div>
+            <div class="bg-cloud-white border border-border-hairline border-l-4 border-l-cerulean p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">Enhancement 03</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Additional Pages Beyond Scope</h3>
+              <p class="text-body-md text-deep-slate-muted">Adding extra resource hubs, team bios, or program-specific landing pages as NOVA grows.</p>
+            </div>
+            <div class="bg-cloud-white border border-border-hairline border-l-4 border-l-sky-blue p-gutter-lg flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-on-sky-blue-tint">Enhancement 04</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Photography &amp; Visual Sourcing</h3>
+              <p class="text-body-md text-deep-slate-muted">Curating cohesive, non-cliché editorial photography or preparing your own studio photos for web.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 06 YOUR INVESTMENT                                           -->
+        <!-- ============================================================ -->
+        <section id="investment" data-section="investment" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">06 / Your Investment</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+                Clear costs, no surprises.
+              </h2>
+            </div>
+            <div class="inline-flex border border-border-hairline bg-cloud-white p-gutter-xs rounded-sm" role="group" aria-label="Choose package for investment calculation">
+              <button type="button" data-select-pkg="foundation" class="inv-tab px-gutter-md py-gutter-xs text-label-lg text-deep-slate-muted rounded-sm transition-colors duration-state-change">Foundation</button>
+              <button type="button" data-select-pkg="professional" class="inv-tab px-gutter-md py-gutter-xs text-label-lg bg-turquoise text-on-turquoise font-semibold rounded-sm transition-colors duration-state-change">Professional</button>
+              <button type="button" data-select-pkg="growth" class="inv-tab px-gutter-md py-gutter-xs text-label-lg text-deep-slate-muted rounded-sm transition-colors duration-state-change">Growth</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg border border-border-hairline bg-cloud-white p-gutter-xl">
+              <div class="flex items-baseline justify-between border-b border-border-hairline pb-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono-index text-label-sm uppercase text-deep-slate-muted" id="inv-pkg-name">Professional · 4-Page Website</span>
+                  <span class="font-display text-display-lg text-deep-slate-ink tabular-nums" id="inv-total">$800</span>
+                </div>
+                <div class="text-right flex flex-col gap-gutter-xs">
+                  <span class="font-mono-index text-label-sm uppercase text-cerulean">Estimated Timeline</span>
+                  <span class="font-headline text-title-lg text-deep-slate-ink tabular-nums" id="inv-timeline">2 Weeks</span>
+                </div>
+              </div>
+
+              <!-- Visual 50/50 Split Diagram -->
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between text-label-sm font-mono-index uppercase text-deep-slate-muted">
+                  <span>Payment Schedule · 50 / 50 Split</span>
+                  <span>No Hourly Billing</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-xs h-3">
+                  <div class="bg-turquoise"></div>
+                  <div class="bg-cerulean"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-gutter-sm">
+                  <div class="border-l-2 border-turquoise pl-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-mono-index text-label-sm uppercase text-on-turquoise-tint font-semibold">50% Upfront</span>
+                    <span class="font-headline text-headline-md text-deep-slate-ink tabular-nums" id="inv-deposit">$400</span>
+                    <span class="text-body-md text-deep-slate-muted">Reserves your start date and kicks off discovery &amp; design.</span>
+                  </div>
+                  <div class="border-l-2 border-cerulean pl-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-mono-index text-label-sm uppercase text-cerulean font-semibold">50% Before Launch</span>
+                    <span class="font-headline text-headline-md text-deep-slate-ink tabular-nums" id="inv-final">$400</span>
+                    <span class="text-body-md text-deep-slate-muted">Due upon your final approval, right before we connect your domain.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5-Col: Ownership & Account Clarity -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md border border-border-hairline bg-cloud-white p-gutter-xl">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">Account Transparency</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Direct Client Accounts</h3>
+              <p class="text-body-md text-deep-slate-muted">
+                Your Squarespace Core subscription and domain renewal are billed directly to your own accounts so you retain 100% ownership from day one.
+              </p>
+              <div class="border-t border-border-hairline pt-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-jade-green">check_circle</span>
+                  <span class="text-body-md text-deep-slate">Fixed-price design &amp; build fee</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-jade-green">check_circle</span>
+                  <span class="text-body-md text-deep-slate">Full administrative ownership</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-jade-green">check_circle</span>
+                  <span class="text-body-md text-deep-slate">1-on-1 handover walkthrough</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 07 PROJECT TIMELINE                                          -->
+        <!-- ============================================================ -->
+        <section id="timeline" data-section="timeline" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-border-hairline pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">07 / Project Timeline</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+                From concept to launch.
+              </h2>
+            </div>
+            <span class="inline-block px-gutter-md py-gutter-xs bg-sky-blue-tint text-on-sky-blue-tint border border-sky-blue font-mono-index text-label-sm uppercase font-medium" id="timeline-badge">
+              Estimated: 2 Weeks (Professional)
+            </span>
+          </div>
+
+          <!-- Visual Phase Diagram -->
+          <div class="bg-cloud-white border border-border-hairline p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+              <div class="border-t-4 border-t-sky-blue pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono-index text-label-sm uppercase text-on-sky-blue-tint">Phase 01</span>
+                <h3 class="font-headline text-title-lg text-deep-slate-ink">Kick-off &amp; Content</h3>
+                <p class="text-body-md text-deep-slate-muted">Deposit received, goals aligned, and existing text/photos gathered.</p>
+              </div>
+              <div class="border-t-4 border-t-cerulean pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono-index text-label-sm uppercase text-cerulean">Phase 02</span>
+                <h3 class="font-headline text-title-lg text-deep-slate-ink">Structure &amp; Build</h3>
+                <p class="text-body-md text-deep-slate-muted">Pages designed and built directly inside your Squarespace Core site.</p>
+              </div>
+              <div class="border-t-4 border-t-turquoise pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono-index text-label-sm uppercase text-on-turquoise-tint">Phase 03</span>
+                <h3 class="font-headline text-title-lg text-deep-slate-ink">Review &amp; Refine</h3>
+                <p class="text-body-md text-deep-slate-muted">Walkthrough of desktop and mobile views with focused revisions.</p>
+              </div>
+              <div class="border-t-4 border-t-jade-green pt-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-mono-index text-label-sm uppercase text-on-jade-tint">Phase 04</span>
+                <h3 class="font-headline text-title-lg text-deep-slate-ink">Launch &amp; Handover</h3>
+                <p class="text-body-md text-deep-slate-muted">Final 50% payment, domain connection, and 1-on-1 training.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 08 AFTER LAUNCH                                              -->
+        <!-- ============================================================ -->
+        <section id="after-launch" data-section="after-launch" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col gap-gutter-xs border-b border-border-hairline pb-gutter-md">
+            <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">08 / After Launch</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+              Here when you need me.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <div class="bg-cloud-white border border-border-hairline p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-cerulean text-[24px]">school</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Handover Walkthrough</h3>
+              <p class="text-body-md text-deep-slate-muted">A clear, recorded walkthrough showing how to edit copy, swap images, and manage forms in Squarespace Core.</p>
+            </div>
+            <div class="bg-cloud-white border border-border-hairline p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-turquoise text-[24px]">support_agent</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Post-Launch Check-In</h3>
+              <p class="text-body-md text-deep-slate-muted">Support after launch day to ensure forms, domain routing, and mobile layouts behave smoothly in the real world.</p>
+            </div>
+            <div class="bg-cloud-white border border-border-hairline p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-jade-green text-[24px]">trending_up</span>
+              <h3 class="font-headline text-headline-md text-deep-slate-ink">Optional Future Support</h3>
+              <p class="text-body-md text-deep-slate-muted">No mandatory monthly retainer—reach out whenever you want to add pages or business tools down the road.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 09 PROJECT TERMS                                             -->
+        <!-- ============================================================ -->
+        <section id="terms" data-section="terms" class="scroll-mt-8 flex flex-col gap-gutter-xl pb-section border-b border-border-hairline">
+          <div class="flex flex-col gap-gutter-xs border-b border-border-hairline pb-gutter-md">
+            <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">09 / Project Terms</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+              The important details.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl bg-cloud-white border border-border-hairline p-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">01 · Payment Terms</span>
+              <p class="text-body-md text-deep-slate">50% upfront deposit is due upon proposal acceptance to schedule your start date. The remaining 50% is due upon your final approval, prior to connecting your live domain.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">02 · Ownership &amp; Accounts</span>
+              <p class="text-body-md text-deep-slate">NOVA Recovery Services retains full ownership of the website, domain, and Squarespace Core account. Direct platform subscription fees are paid by the client to Squarespace.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">03 · Timeline &amp; Feedback</span>
+              <p class="text-body-md text-deep-slate">Initial delivery estimates (1, 2, or 3 weeks) depend on timely feedback and content delivery. Delays in materials shift the target launch date accordingly.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">04 · Scope Changes</span>
+              <p class="text-body-md text-deep-slate">Any additions beyond the selected package are discussed and priced transparently before extra work begins.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 10 ACCEPTANCE                                                -->
+        <!-- ============================================================ -->
+        <section id="acceptance" data-section="acceptance" class="scroll-mt-8 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs border-b border-border-hairline pb-gutter-md">
+            <span class="font-mono-index text-label-sm uppercase text-cerulean font-medium">10 / Acceptance</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-slate-ink">
+              Let&#39;s get started.
+            </h2>
+          </div>
+
+          <div class="bg-cloud-white border border-border-hairline p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md border-b lg:border-b-0 lg:border-r border-border-hairline pb-gutter-lg lg:pb-0 lg:pr-gutter-xl">
+              <span class="font-mono-index text-label-sm uppercase text-cerulean">Summary to Confirm</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="text-label-lg text-deep-slate-ink" id="acc-pkg-name">Professional — 4-Page Website</span>
+                <span class="font-display text-display-lg text-deep-slate-ink tabular-nums" id="acc-total">$800</span>
+                <span class="text-body-md text-deep-slate-muted tabular-nums" id="acc-split">50% upfront ($400) · 50% before launch ($400)</span>
+              </div>
+              <div class="pt-gutter-sm border-t border-border-hairline text-body-md text-deep-slate-muted">
+                Platform: <strong class="text-deep-slate">Squarespace Core</strong> · Client-owned domain &amp; accounts.
+              </div>
+            </div>
+
+            <form id="acceptance-form" class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-lg text-deep-slate">Your Name</span>
+                  <input type="text" required placeholder="Full Name" class="border border-border-hairline bg-linen px-gutter-md py-gutter-sm text-body-md text-deep-slate-ink rounded-sm focus:border-turquoise focus:ring-turquoise">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-lg text-deep-slate">Email Address</span>
+                  <input type="email" required placeholder="you@novarecovery.example" class="border border-border-hairline bg-linen px-gutter-md py-gutter-sm text-body-md text-deep-slate-ink rounded-sm focus:border-turquoise focus:ring-turquoise">
+                </label>
+              </div>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-lg text-deep-slate">Digital Signature (Type Full Name)</span>
+                <input type="text" required placeholder="Type your full name to accept" class="border border-border-hairline bg-linen px-gutter-md py-gutter-sm text-body-md text-deep-slate-ink rounded-sm focus:border-turquoise focus:ring-turquoise">
+              </label>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button type="submit" class="px-gutter-xl py-gutter-md bg-turquoise text-on-turquoise text-label-lg font-semibold rounded-sm hover:opacity-90 transition-opacity duration-state-change">
+                  Accept Proposal &amp; Lock Start Date
+                </button>
+              </div>
+              <div id="acceptance-confirmation" hidden class="border border-jade-green bg-jade-tint text-on-jade-tint p-gutter-md flex items-center gap-gutter-sm rounded-sm">
+                <span class="material-symbols-outlined text-[20px] text-on-jade-tint">check_circle</span>
+                <span class="text-body-md font-medium">Proposal accepted! Your kick-off details and 50% deposit invoice will follow shortly.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PACKAGES = {
+        foundation: { short: 'Foundation · $450', name: 'Foundation · 1-Page Website', full: 'Foundation — 1-Page Website', total: '$450', split: '$225', timeline: '1 Week' },
+        professional: { short: 'Professional · $800', name: 'Professional · 4-Page Website', full: 'Professional — 4-Page Website', total: '$800', split: '$400', timeline: '2 Weeks' },
+        growth: { short: 'Business Growth · $1,500', name: 'Business Growth · 7-Page Website + Tools', full: 'Business Growth — 7-Page Website + Tools', total: '$1,500', split: '$750', timeline: '3 Weeks' }
+      };
+
+      function selectPackage(key) {
+        const data = PACKAGES[key];
+        if (!data) return;
+
+        document.getElementById('rail-pkg-summary').textContent = data.short;
+        document.getElementById('inv-pkg-name').textContent = data.name;
+        document.getElementById('inv-total').textContent = data.total;
+        document.getElementById('inv-timeline').textContent = data.timeline;
+        document.getElementById('inv-deposit').textContent = data.split;
+        document.getElementById('inv-final').textContent = data.split;
+        document.getElementById('timeline-badge').textContent = 'Estimated: ' + data.timeline + ' (' + (key === 'growth' ? 'Business Growth' : key.charAt(0).toUpperCase() + key.slice(1)) + ')';
+        document.getElementById('acc-pkg-name').textContent = data.full;
+        document.getElementById('acc-total').textContent = data.total;
+        document.getElementById('acc-split').textContent = '50% upfront (' + data.split + ') · 50% before launch (' + data.split + ')';
+
+        document.querySelectorAll('.pkg-btn').forEach(btn => {
+          const isMatch = btn.dataset.selectPkg === key;
+          btn.className = isMatch
+            ? 'pkg-btn w-full py-gutter-sm px-gutter-md bg-turquoise text-on-turquoise text-label-lg font-semibold transition-colors duration-state-change rounded-sm'
+            : 'pkg-btn w-full py-gutter-sm px-gutter-md border border-cerulean text-cerulean text-label-lg hover:bg-cerulean-tint transition-colors duration-state-change rounded-sm';
+          if (btn.dataset.selectPkg === 'foundation') btn.textContent = isMatch ? 'Selected · Foundation' : 'Select Foundation';
+          if (btn.dataset.selectPkg === 'professional') btn.textContent = isMatch ? 'Selected · Professional' : 'Select Professional';
+          if (btn.dataset.selectPkg === 'growth') btn.textContent = isMatch ? 'Selected · Business Growth' : 'Select Business Growth';
+        });
+
+        document.querySelectorAll('.inv-tab').forEach(tab => {
+          const isMatch = tab.dataset.selectPkg === key;
+          tab.className = isMatch
+            ? 'inv-tab px-gutter-md py-gutter-xs text-label-lg bg-turquoise text-on-turquoise font-semibold rounded-sm transition-colors duration-state-change'
+            : 'inv-tab px-gutter-md py-gutter-xs text-label-lg text-deep-slate-muted rounded-sm transition-colors duration-state-change';
+        });
+      }
+
+      document.querySelectorAll('[data-select-pkg]').forEach(el => {
+        el.addEventListener('click', () => selectPackage(el.dataset.selectPkg));
+      });
+
+      const form = document.getElementById('acceptance-form');
+      const confirmation = document.getElementById('acceptance-confirmation');
+      if (form && confirmation) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          confirmation.removeAttribute('hidden');
+        });
+      }
+
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', () => {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const labels = {
+        vision: '01 The Vision',
+        packages: '02 Website Packages',
+        scope: '03 Scope & Deliverables',
+        platform: '04 Platform & Ownership',
+        enhancements: '05 Optional Enhancements',
+        investment: '06 Your Investment',
+        timeline: '07 Project Timeline',
+        'after-launch': '08 After Launch',
+        terms: '09 Project Terms',
+        acceptance: '10 Acceptance'
+      };
+      const mobileActiveLabel = document.getElementById('mobile-active-label');
+
+      function setActiveNav(target) {
+        if (mobileActiveLabel && labels[target]) mobileActiveLabel.textContent = labels[target];
+        document.querySelectorAll('.nav-link').forEach(link => {
+          const active = link.dataset.navTarget === target;
+          link.className = active
+            ? 'nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-cerulean bg-cerulean-tint text-on-cerulean-tint font-semibold transition-colors duration-state-change'
+            : 'nav-link group flex items-baseline gap-gutter-md py-gutter-sm pl-gutter-md pr-gutter-sm border-l-2 border-transparent text-deep-slate-muted hover:text-deep-slate hover:bg-linen transition-colors duration-state-change';
+          const num = link.querySelector('span:first-child');
+          if (num) num.className = active ? 'font-mono-index text-label-sm text-cerulean' : 'font-mono-index text-label-sm';
+        });
+        document.querySelectorAll('.nav-link-mobile').forEach(link => {
+          const active = link.dataset.navTarget === target;
+          link.className = active
+            ? 'nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-cerulean pl-gutter-md bg-cerulean-tint text-on-cerulean-tint font-semibold'
+            : 'nav-link-mobile flex items-baseline gap-gutter-md py-gutter-sm border-l-2 border-transparent pl-gutter-md text-deep-slate-muted';
+        });
+      }
+
+      document.querySelectorAll('.nav-link, .nav-link-mobile').forEach(link => {
+        link.addEventListener('click', () => {
+          setActiveNav(link.dataset.navTarget);
+          if (mobileDrawer && !mobileDrawer.hasAttribute('hidden')) {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) setActiveNav(entry.target.dataset.section);
+        });
+      }, { rootMargin: '-20% 0px -60% 0px' });
+
+      document.querySelectorAll('[data-section]').forEach(sec => observer.observe(sec));
+    })();
+  </script>
+
+
+</body></html>
