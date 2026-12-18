@@ -1,6 +1,6 @@
 # Component editability checklist
 
-Audited December 17, 2026, in the local editor prototype. Open it with `python -m http.server 8765` in `concepts/proposal-b`, then `/editor/`.
+Audited December 17, 2026. The control sets below were swept component by component in the earlier browser-only prototype. The local build keeps the same controls and adds blocks, pointer and keyboard reordering, and database saving, which were tested as whole workflows.
 
 ## The standard control sets
 
@@ -13,7 +13,7 @@ Every component below offers these unless its row says otherwise. Columns in the
 - **Scope:** "Only this one" or "Every one like it".
 - **Reset:** one property, or the whole component.
 
-**Persists** means the setting survived autosave and a page refresh. In the browser sweep, a background, radius and padding were set on 59 components: all applied, and all survived a refresh except the two noted below. Publish, restore and backup carry the whole draft, and were tested on a mix of settings rather than on every component one by one. Publishing is **simulated** in your browser.
+**Persists** means the setting survived autosave and a page refresh. In the browser sweep, a background, radius and padding were set on 59 components: all applied, and all survived a refresh except the two noted below. Publish, restore and backup carry the whole draft, and were tested on a mix of settings and blocks rather than on every component one by one.
 
 **Full** = content (where it has any), Type, Look and Layout all editable. **Partial** = something is limited.
 
@@ -45,7 +45,7 @@ Every component below offers these unless its row says otherwise. Columns in the
 | Top bar | Text | Standard | Yes | | Full |
 | Headline, greeting, lead paragraphs | Text | Standard, move | Yes | | Full |
 | Name box and principles | Text; add, copy, remove, reorder principles | Standard, move | Yes | | Full |
-| Photo | Upload, crop, zoom, position, alt text, caption | Proportions, fit, focus, width, height, Look | Yes | This is the only picture on the page; new picture blocks cannot be added. No Type controls | Full |
+| Photo | Upload, crop, zoom, position, alt text, caption | Proportions, fit, focus, width, height, Look | Yes | No Type controls | Full |
 | "How it comes together" diagram | Labels and tags | Standard | Yes | Boxes cannot be added here | Full |
 | Audience and purpose lists | Text | Standard | Yes | Add or remove items through the Vision section panel | Full |
 
@@ -89,6 +89,17 @@ Every component below offers these unless its row says otherwise. Columns in the
 | Agreement | Wording | Standard | Yes | | Full |
 | Sign and print buttons | Labels | Standard, pointer-over state | Yes | Signing itself is not built | Full |
 | Form messages | The listed "needs" messages | Standard (select in Layers) | Yes | Edit their wording under Acceptance or by selecting them | Partial |
+
+## Added blocks
+
+| Block | Content | Controls | Limits |
+|---|---|---|---|
+| Text | Text, `**bold**` | Standard | |
+| Picture | Upload, crop, description, caption | Standard | The uncropped original stays private |
+| Button | Label; a section, `https://` or `mailto:` | Standard, pointer-over | |
+| Divider | | Standard | |
+
+Up to 30 per section. They can be moved into a column of their own section, not between sections or into calculated areas.
 
 ## Not editable
 

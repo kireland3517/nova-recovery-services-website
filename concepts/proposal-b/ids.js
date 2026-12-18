@@ -16,7 +16,9 @@
       const sec = ch.classList.contains('sec');
       const key = sec ? ch.id : ch.getAttribute('data-k') || ch.getAttribute('data-region') || ch.id;
       let s = scope, t = tail;
-      if (key) { s = sec ? clean(key) : scope + '/@' + clean(key); t = ''; }
+      /* an added block is named after its section, so moving it into a column keeps its styling */
+      if (ch.hasAttribute('data-block')) { s = clean(ch.closest('.sec').id) + '/@' + clean(key); t = ''; }
+      else if (key) { s = sec ? clean(key) : scope + '/@' + clean(key); t = ''; }
       else { seen[name] = (seen[name] || 0) + 1; t = `${tail}/${name}${seen[name] > 1 ? ':' + seen[name] : ''}`; }
       ch.setAttribute('data-el', s + t);
       /* "kind" groups look-alikes, so one setting can apply to all of them */
@@ -29,6 +31,11 @@
     for (const [parent, list] of Object.entries(order || {})) {
       const el = doc.querySelector(`[data-el="${CSS.escape(parent)}"]`);
       if (!el) continue;
+      /* blocks listed under a column move into it. Never into areas that redraw themselves. */
+      if (!el.closest('[data-region]')) for (const id of list) {
+        const b = doc.querySelector(`[data-el="${CSS.escape(id)}"]`);
+        if (b && b.hasAttribute('data-block') && b.parentElement !== el && !b.contains(el) && b.closest('.sec') === el.closest('.sec')) el.appendChild(b);
+      }
       const kids = [...el.children];
       const rank = k => { const i = list.indexOf(k.getAttribute('data-el')); return i < 0 ? list.length + kids.indexOf(k) : i; };
       const sorted = [...kids].sort((a, b) => rank(a) - rank(b));

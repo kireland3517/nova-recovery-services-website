@@ -1,34 +1,59 @@
-/* PROTOTYPE editor. The preview is the real ../index.html with its own renderer and app.js.
-   The editor changes that page's content object in place and re-renders; public files are untouched.
-   "Server" behaviour (drafts, versions, conflicts) is simulated with localStorage. */
+/* The proposal editor. The preview is the real ../index.html with its own renderer and app.js.
+   Drafts, versions and pictures live in the database behind the private editor Worker. */
 (async function () {
   const L = NovaLogic, S = NovaSchema, A = NovaAssets, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clone = o => JSON.parse(JSON.stringify(o));
   const same = (a, b) => L.stableStringify(a) === L.stableStringify(b);
-  const frame = $('#frame'), KEY = 'nova-editor-proto';
+  const frame = $('#frame');
 
-  /* ---------- store (stands in for D1 + the private Worker) ---------- */
-  const base = await (await fetch('../content.json')).json();
-  const BLANK = () => ({ global: {}, elements: {}, order: {} });
-  await A.load();
-  const read = () => { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x.schema !== 2) return null; for (const r of [x.draft, ...x.versions]) r.styles = S.cleanStyles(r.styles); return x; } catch (e) { return null; } };
-  const write = db => { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { alert('This browser is out of storage space for the prototype.'); return false; } };
-  let db = read();
-  if (!db) { const old = localStorage.getItem(KEY); if (old) localStorage.setItem(KEY + '-before-update', old); const at = new Date().toISOString(); db = { schema: 2, draft: { rev: 1, at, content: clone(base), styles: BLANK() }, versions: [{ n: 1, at, note: 'Approved proposal', content: clone(base), styles: BLANK() }] }; write(db); }
+  /* ---------- store: the private editor Worker ---------- */
+  async function call(path, method = 'GET', data) {
+    let res;
+    try { res = await fetch(path, { method, headers: method === 'GET' ? {} : { 'content-type': 'application/json', 'x-nova-editor': '1' }, body: data && JSON.stringify(data) }); }
+    catch (e) { throw new Error('The editor server cannot be reached. Check that it is running.'); }
+    const out = await res.json().catch(() => null);
+    if (!res.ok || out === null) { const e = new Error(out?.error || 'Your sign-in may have expired. Reload the page.'); e.status = res.status; throw e; }
+    return out;
+  }
+  const db = {};
+  async function loadVersions() {
+    db.versions = await call('/api/versions');
+    db.live = await call('/api/versions/' + db.versions[0].number);
+  }
+  let base;
+  try {
+    base = await (await fetch('../content.json')).json();
+    db.draft = await call('/api/draft');
+    await loadVersions();
+  } catch (e) {
+    $('#status').textContent = e.message;
+    return;
+  }
   let doc = clone({ content: db.draft.content, styles: db.draft.styles });
-  let rev = db.draft.rev, past = [], future = [], lastDoc = clone(doc), autosave = 0, conflict = false;
-  const live = () => db.versions[db.versions.length - 1];
+  let rev = db.draft.revision, past = [], future = [], lastDoc = clone(doc), autosave = 0, conflict = false, problem = '';
+  const live = () => ({ n: db.live.number, at: db.live.publishedAt, content: db.live.content, styles: db.live.styles });
   const dirty = () => !same(doc, { content: db.draft.content, styles: db.draft.styles });
 
-  function save() {
-    clearTimeout(autosave);
-    const now = read();
-    if (now && now.draft.rev !== rev) { conflict = true; status(); return false; }   /* someone else saved first */
-    db = now || db;
-    db.draft = { rev: rev + 1, at: new Date().toISOString(), content: clone(doc.content), styles: clone(doc.styles) };
-    if (!write(db)) return false;
-    rev++; status(); return true;
+  /* saves run one after another, so each one knows the revision the last one produced */
+  let saving = Promise.resolve(true);
+  function save() { clearTimeout(autosave); return (saving = saving.then(saveNow)); }
+  async function saveNow() {
+    if (conflict) return false;
+    if (!dirty()) return true;
+    const sent = clone(doc);
+    try {
+      const out = await call('/api/draft', 'PUT', { revision: rev, ...sent });
+      rev = out.revision; db.draft = { revision: rev, updatedAt: new Date().toISOString(), ...sent }; problem = '';
+    } catch (e) {
+      if (e.status === 409) conflict = true; else problem = e.message;
+    }
+    status();
+    return !conflict && !problem;
+  }
+  async function takeServerDraft() {
+    db.draft = await call('/api/draft');
+    doc = clone({ content: db.draft.content, styles: db.draft.styles }); lastDoc = clone(doc); rev = db.draft.revision; conflict = false; problem = '';
   }
   function commit(opts = {}) {
     if (same(doc, lastDoc)) return;
@@ -44,12 +69,18 @@
   }
 
   const when = iso => new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  /* another tab or computer may have saved while this one was away */
+  addEventListener('focus', async () => {
+    try { await saving; const d = await call('/api/draft'); if (d.revision !== rev && !conflict) { conflict = true; status(); } } catch (e) { /* the next save reports it */ }
+  });
   function status() {
     const unpublished = !same(doc, { content: live().content, styles: live().styles });
-    $('#status').innerHTML = conflict ? '<b>Another tab saved a newer draft.</b> <button class="link" id="reload">Load it</button>'
-      : `${dirty() ? '<b>Unsaved changes</b>' : 'Draft saved ' + esc(when(db.draft.at))}<br>${unpublished ? 'Not published yet. ' : ''}Live: version ${live().n}, ${esc(when(live().at))}`;
+    $('#status').innerHTML = conflict ? '<b>A newer draft was saved somewhere else.</b> <button class="link" id="reload">Load it</button>'
+      : problem ? `<b>Not saved.</b> ${esc(problem)} <button class="link" id="retry">Try again</button>`
+      : `${dirty() ? '<b>Unsaved changes</b>' : 'Draft saved ' + esc(when(db.draft.updatedAt))}<br>${unpublished ? 'Not published yet. ' : ''}Live: version ${live().n}, ${esc(when(live().at))}`;
     $('#undo').disabled = !past.length; $('#redo').disabled = !future.length;
-    const r = $('#reload'); if (r) r.onclick = () => { db = read(); doc = clone({ content: db.draft.content, styles: db.draft.styles }); lastDoc = clone(doc); rev = db.draft.rev; past = []; future = []; conflict = false; refresh(); };
+    const r = $('#reload'); if (r) r.onclick = async () => { await takeServerDraft(); past = []; future = []; refresh(); };
+    const t = $('#retry'); if (t) t.onclick = () => { problem = ''; save(); };
   }
   addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -65,7 +96,7 @@
   }
 
   /* ---------- marking: every display string carries its path through the real renderer ---------- */
-  const SKIP = new Set(['id', 'tone', 'src', 'status', 'priceType', 'kind', 'includedBy', 'owner', 'version', 'rowId', 'icon', 'currency']);
+  const SKIP = new Set(['id', 'type', 'link', 'original', 'tone', 'src', 'status', 'priceType', 'kind', 'includedBy', 'owner', 'version', 'rowId', 'icon', 'currency']);
   let paths = [];
   function marked() {
     paths = [];
@@ -132,8 +163,6 @@
     const snapshot = showing || doc, keep = doc;
     doc = snapshot;
     const c = w.__nova.content, fresh = marked(), y = w.scrollY;
-    /* uploads are shown from the local image store */
-    fresh.intro.figure.src = A.resolve(fresh.intro.figure.src);
     for (const k of Object.keys(c)) delete c[k];
     Object.assign(c, fresh);
     const st = w.__nova.state();
@@ -201,10 +230,24 @@
   function select(key) { selected = key; mark(); left(); right(); }
   function refresh() { paint(); left(); right(); status(); }
 
+  function keepFocus(box, draw) {
+    const a = document.activeElement;
+    let q = null;
+    if (a && box.contains(a)) {
+      if (a.id) q = '#' + CSS.escape(a.id);
+      else { const at = [...a.attributes].filter(x => x.name.startsWith('data-') || x.name === 'aria-label'); if (at.length) q = a.tagName.toLowerCase() + at.map(x => `[${x.name}="${CSS.escape(x.value)}"]`).join(''); }
+    }
+    draw();
+    if (q) box.querySelector(q)?.focus({ preventScroll: true });
+  }
+  let leftTimer = 0, rightTimer = 0;
+  function left() { clearTimeout(leftTimer); leftTimer = setTimeout(() => keepFocus($('#left'), drawLeft), 0); }
+  function right() { clearTimeout(rightTimer); rightTimer = setTimeout(() => keepFocus($('#right'), drawRight), 0); }
+
   /* ---------- left panel: layers and global design ---------- */
   let tab = 'layers';
   const open = new Set();
-  const FRIENDLY = { g12: 'Columns', c7: 'Left column', c5: 'Right column', c6: 'Column', stack: 'Stack', card: 'Card', btn: 'Button', sh: 'Section heading', fig: 'Photo', diagram: 'Diagram', principles: 'Principles', pr: 'Principle', duo: 'Two columns', pboard: 'Package table', pbr: 'Table row', pbc: 'Package cell', tw: 'Table', cmp: 'Comparison table', enhs: 'Enhancement grid', enh: 'Enhancement', terms: 'Terms', tm: 'Term', fine: 'Small print', lead: 'Lead text', img: 'Image',
+  const FRIENDLY = { 'blk-text': 'Text block', 'blk-img': 'Picture block', 'blk-btn': 'Button block', 'blk-div': 'Divider', g12: 'Columns', c7: 'Left column', c5: 'Right column', c6: 'Column', stack: 'Stack', card: 'Card', btn: 'Button', sh: 'Section heading', fig: 'Photo', diagram: 'Diagram', principles: 'Principles', pr: 'Principle', duo: 'Two columns', pboard: 'Package table', pbr: 'Table row', pbc: 'Package cell', tw: 'Table', cmp: 'Comparison table', enhs: 'Enhancement grid', enh: 'Enhancement', terms: 'Terms', tm: 'Term', fine: 'Small print', lead: 'Lead text', img: 'Image',
     rail: 'Navigation panel', 'rail-in': 'Panel padding', brand: 'Brand block', nav: 'Menu', navlink: 'Menu item', navno: 'Item number', 'rail-sum': 'Selected package box', mtop: 'Phone header', mnav: 'Phone menu', mbar: 'Phone summary bar', idxbtn: 'Index button', shell: 'Whole layout', docin: 'Proposal content', acc: 'Acceptance block', accl: 'Review column', accf: 'Signing form', fld: 'Form field', agree: 'Agreement', acts: 'Buttons', two: 'Two fields', inv: 'Investment card', ledger: 'Price list', pay: 'Payments', phs: 'Phases', ph: 'Phase', lanes: 'Timeline chart', trk: 'Timeline bar', g3: 'Three cards', sc: 'Support card', dom: 'Domain box', dm: 'Domain choice', nds: 'Ownership diagram', nd: 'Diagram box', pts: 'Points', sm: 'Sitemap', smt: 'Sitemap pages', 'sm-grid': 'Sitemap row', badge: 'Badge', status: 'Form message' };
   const REGION_NAMES = { packages: 'Packages table', cmp: 'Comparison table', maps: 'Sitemaps', dom: 'Domain ideas', ledger: 'Enhancements', invest: 'Investment', timeline: 'Timeline', support: 'Support cards', accsum: 'Review summary' };
   const TAGS = { h1: 'Headline', h2: 'Headline', h3: 'Title', h4: 'Title', p: 'Paragraph', ul: 'List', ol: 'List', li: 'List item', figure: 'Photo', figcaption: 'Caption', table: 'Table', thead: 'Table heading', tbody: 'Table rows', tr: 'Row', td: 'Cell', th: 'Heading cell', button: 'Button', a: 'Link', form: 'Form', label: 'Field', input: 'Input', svg: 'Icon', header: 'Header', aside: 'Side panel', main: 'Main column', nav: 'Menu' };
@@ -218,21 +261,23 @@
   const kids = el => [...el.children].flatMap(c => (c.tagName === 'NV-T' || c.tagName === 'COLGROUP' ? [] : c.dataset.el ? [c] : kids(c))).filter(c => !(c.tagName.toLowerCase() === 'path'));
   const holds = el => { const s = selected && byKey(selected); return !!s && s !== el && el.contains(s); };
   /* parts whose order the layout owns (table cells) or the content list owns */
+  const grip = name => `<button class="grip" data-grip aria-label="Reorder ${esc(name)}: drag, or press the up and down arrow keys" title="Drag, or use arrow keys">⠿</button>`;
   const FIXED = 'td,th,tr,.pbc,.pbr,.navlink,[data-s],.nav>li,.sec,.shell,.rail,#doc,.docin';
   const movable = el => !el.matches(FIXED) && !el.parentElement.closest('tr,.pbr,.nav,#menuList') && el.parentElement.dataset.el && kids(el.parentElement).length > 1;
   function node(el) {
     const k = el.dataset.el, ch = el.tagName.toLowerCase() === 'svg' ? [] : kids(el), isOpen = open.has(k) || holds(el);
-    return `<li><div class="node${selected === k ? ' on' : ''}" ${movable(el) ? `draggable="true" data-part="${esc(k)}" data-parent="${esc(el.parentElement.dataset.el)}"` : ''}><button class="tw" data-tw="${esc(k)}" aria-label="Expand" ${ch.length ? '' : 'disabled'}>${ch.length ? (isOpen ? '▾' : '▸') : ''}</button><button class="nm" data-pick="${esc(k)}">${esc(labelOf(el))}</button></div>${isOpen && ch.length ? `<ul>${ch.map(node).join('')}</ul>` : ''}</li>`;
+    const can = movable(el) || el.hasAttribute('data-block');
+    return `<li><div class="node${selected === k ? ' on' : ''}" ${can ? `data-part="${esc(k)}" data-parent="${esc(el.parentElement.dataset.el)}"` : ''}>${can ? grip(labelOf(el)) : ''}<button class="tw" data-tw="${esc(k)}" aria-label="Expand ${esc(labelOf(el))}" aria-expanded="${isOpen}" ${ch.length ? '' : 'disabled'}>${ch.length ? (isOpen ? '▾' : '▸') : ''}</button><button class="nm" data-pick="${esc(k)}">${esc(labelOf(el))}</button></div>${isOpen && ch.length ? `<ul>${ch.map(node).join('')}</ul>` : ''}</li>`;
   }
-  function left() {
+  function drawLeft() {
     const box = $('#left');
     if (tab === 'design') return designPanel(box);
     const d = frame.contentDocument, y = box.parentElement.scrollTop;
     const shellParts = ['aside.rail', 'header.mtop', '.mnav', '.mbar'].map(q => $(q, d)).filter(el => el?.dataset.el);
-    box.innerHTML = `<div class="tree"><p class="hint" style="padding:0 6px 6px">Drag to reorder. Esc selects the parent.</p><h3 style="padding:0 6px">Navigation</h3><ul style="padding:0">${shellParts.map(node).join('')}</ul><h3 style="padding:6px 6px 0">Proposal</h3><ul style="padding:0">${node($('.docin', d)).replace(/<ul>[\s\S]*<\/ul>/, '')}${doc.content.sections.map((s, i) => {
+    box.innerHTML = `<div class="tree"><p class="hint" style="padding:0 6px 6px">Drag the ⠿ handle to reorder, or focus it and press the arrow keys. Esc selects the parent.</p><h3 style="padding:0 6px">Navigation</h3><ul style="padding:0">${shellParts.map(node).join('')}</ul><h3 style="padding:6px 6px 0">Proposal</h3><ul style="padding:0">${node($('.docin', d)).replace(/<ul>[\s\S]*<\/ul>/, '')}${doc.content.sections.map((s, i) => {
       const el = d.getElementById(s.id), shown = s.visible !== false, locked = S.LOCKED_SECTIONS.includes(s.id), k = el?.dataset.el || s.id;
       const isOpen = el && (open.has(k) || holds(el));
-      return `<li><div class="node${selected === k ? ' on' : ''}${shown ? '' : ' off'}" draggable="true" data-sec="${i}"><button class="tw" data-tw="${esc(k)}" aria-label="Expand" ${el ? '' : 'disabled'}>${isOpen ? '▾' : '▸'}</button><button class="nm" data-pick="${esc(k)}">${esc(s.title)}</button><button class="eye" data-up="${i}" aria-label="Move ${esc(s.title)} up" ${i ? '' : 'disabled'}>↑</button><button class="eye" data-eye="${i}" ${locked ? 'disabled title="Required section"' : ''}>${locked ? 'Required' : shown ? 'Hide' : 'Show'}</button></div>${isOpen ? `<ul>${kids(el).map(node).join('')}</ul>` : ''}</li>`;
+      return `<li><div class="node${selected === k ? ' on' : ''}${shown ? '' : ' off'}" data-sec="${i}">${grip(s.title)}<button class="tw" data-tw="${esc(k)}" aria-label="Expand ${esc(s.title)}" aria-expanded="${!!isOpen}" ${el ? '' : 'disabled'}>${isOpen ? '▾' : '▸'}</button><button class="nm" data-pick="${esc(k)}">${esc(s.title)}</button><button class="eye" data-up="${i}" aria-label="Move ${esc(s.title)} up" ${i ? '' : 'disabled'}>↑</button><button class="eye" data-eye="${i}" aria-label="${locked ? 'Required section' : shown ? 'Hide' : 'Show'} ${esc(s.title)}" ${locked ? 'disabled title="Required section"' : ''}>${locked ? 'Required' : shown ? 'Hide' : 'Show'}</button></div>${isOpen ? `<ul>${kids(el).map(node).join('')}</ul>` : ''}</li>`;
     }).join('')}</ul></div>`;
     box.parentElement.scrollTop = y;
     box.querySelector('.node.on')?.scrollIntoView({ block: 'nearest' });
@@ -253,18 +298,68 @@
     else if (t.dataset.up) { moveItem(doc.content.sections, +t.dataset.up, +t.dataset.up - 1); commit(); }
     else if (t.dataset.rt) { delete doc.styles.global[t.dataset.rt]; commit(); }
   });
+  /* Pointer events rather than browser drag-and-drop: it works with mouse, pen and touch in every browser. */
+  const ROW = '[data-sec],[data-item],[data-part]';
+  const CONTAINER = el => el.matches('.sec,.stack,.c7,.c6,.c5') && !el.closest('[data-region]');
+  const keyOfRow = n => n.dataset.part || n.querySelector('[data-pick]')?.dataset.pick;
+  function canDrop(from, to) {
+    if (from.dataset.sec != null) return to.dataset.sec != null;
+    if (from.dataset.list) return to.dataset.list === from.dataset.list;
+    const el = byKey(from.dataset.part), target = byKey(keyOfRow(to));
+    if (!el || !target) return false;
+    if (el.hasAttribute('data-block')) return !el.contains(target) && el.closest('.sec') === target.closest('.sec') && (CONTAINER(target) || CONTAINER(target.parentElement));
+    return to.dataset.parent === from.dataset.parent;
+  }
+  function doDrop(from, to) {
+    if (from.dataset.sec != null) moveItem(doc.content.sections, +from.dataset.sec, +to.dataset.sec);
+    else if (from.dataset.list) moveItem(getAt(from.dataset.list), +from.dataset.item, +to.dataset.item);
+    else {
+      const key = from.dataset.part, el = byKey(key), target = byKey(keyOfRow(to));
+      if (!el.hasAttribute('data-block') || (!CONTAINER(target) && target.parentElement === el.parentElement)) return movePart(key, target.dataset.el);
+      const parent = CONTAINER(target) ? target : target.parentElement;
+      placeBlock(key, parent, parent === target ? null : target.dataset.el);
+    }
+    commit();
+  }
+  /* puts a block in a container, before another element or at the end */
+  function placeBlock(key, parent, before) {
+    for (const [k, list] of Object.entries(doc.styles.order)) doc.styles.order[k] = list.filter(x => x !== key);
+    const ids = kids(parent).map(c => c.dataset.el).filter(x => x !== key);
+    ids.splice(before && ids.includes(before) ? ids.indexOf(before) : ids.length, 0, key);
+    doc.styles.order[parent.dataset.el] = ids;
+  }
   let drag = null;
-  document.addEventListener('dragstart', e => { const n = e.target.closest?.('[data-sec],[data-item],[data-part]'); if (n) { drag = n; e.dataTransfer.setData('text/plain', ''); } });
-  document.addEventListener('dragover', e => { const n = e.target.closest?.('[data-sec],[data-item],[data-part]'); if (!n || !drag) return; if (drag.dataset.sec != null ? n.dataset.sec != null : drag.dataset.part ? n.dataset.parent === drag.dataset.parent : n.dataset.list != null && n.dataset.list === drag.dataset.list) { e.preventDefault(); $$('.drop').forEach(x => x.classList.remove('drop')); n.classList.add('drop'); } });
-  document.addEventListener('drop', e => {
-    const n = e.target.closest?.('[data-sec],[data-item],[data-part]'); if (!n || !drag) return; e.preventDefault();
-    if (drag.dataset.part && n.dataset.parent !== drag.dataset.parent) return;
-    if (drag.dataset.sec != null && n.dataset.sec != null) moveItem(doc.content.sections, +drag.dataset.sec, +n.dataset.sec);
-    else if (drag.dataset.part) { const [from, to] = [drag.dataset.part, n.dataset.part]; drag = null; return movePart(from, to); }
-    else if (drag.dataset.list && n.dataset.list === drag.dataset.list) moveItem(getAt(drag.dataset.list), +drag.dataset.item, +n.dataset.item);
-    drag = null; commit();
+  const unmark = () => $$('.drop').forEach(x => x.classList.remove('drop'));
+  document.addEventListener('pointerdown', e => {
+    const h = e.target.closest?.('[data-grip]'); if (!h || e.button) return;
+    e.preventDefault(); h.focus(); h.setPointerCapture(e.pointerId);
+    drag = { from: h.closest(ROW), over: null };
   });
-  document.addEventListener('dragend', () => { drag = null; $$('.drop').forEach(x => x.classList.remove('drop')); });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const hit = document.elementFromPoint(e.clientX, e.clientY), n = hit?.closest(ROW), panel = hit?.closest('.left,.right');
+    if (panel) { const r = panel.getBoundingClientRect(); if (e.clientY < r.top + 48) panel.scrollTop -= 14; else if (e.clientY > r.bottom - 48) panel.scrollTop += 14; }
+    unmark();
+    drag.over = n && n !== drag.from && canDrop(drag.from, n) ? n : null;
+    drag.over?.classList.add('drop');
+  });
+  const endDrag = cancel => { if (!drag) return; const { from, over } = drag; drag = null; unmark(); if (!cancel && over) doDrop(from, over); };
+  document.addEventListener('pointerup', () => endDrag());
+  document.addEventListener('pointercancel', () => endDrag(true));
+  document.addEventListener('click', e => { if (e.target.closest?.('[data-grip]')) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drag) return endDrag(true);
+    const h = e.target.closest?.('[data-grip]'), delta = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (!h || !delta) return;
+    e.preventDefault();
+    const row = h.closest(ROW), panel = h.closest('#left,#right');
+    const clamp = (i, n) => Math.max(0, Math.min(n - 1, i));
+    let next;
+    if (row.dataset.sec != null) { const i = +row.dataset.sec; moveItem(doc.content.sections, i, i + delta); next = `[data-sec="${clamp(i + delta, doc.content.sections.length)}"] [data-grip]`; commit(); }
+    else if (row.dataset.list) { const i = +row.dataset.item, to = clamp(i + delta, getAt(row.dataset.list).length); moveItem(getAt(row.dataset.list), i, to); next = `details[data-list="${row.dataset.list}"][data-item="${to}"] [data-grip]`; commit(); }
+    else { movePart(row.dataset.part, null, delta); next = `[data-part="${CSS.escape(row.dataset.part)}"] [data-grip]`; }
+    setTimeout(() => panel.querySelector(next)?.focus(), 30);
+  });
 
   function designPanel(box) {
     const g = doc.styles.global, cs = frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement);
@@ -313,7 +408,7 @@
     if (Array.isArray(v)) {
       return `<h3>${esc(label)}</h3>${v.map((x, i) => {
         const p = `${path}.${i}`, required = path === 'terms' && S.REQUIRED_TERMS.includes(x.id);
-        return `<details class="item" data-k="${p}" data-item="${i}" data-list="${path}" draggable="true" ${openF.has(p) ? 'open' : ''}><summary><span class="nm">${esc(itemName(x))}</span><button data-mv="${p}" data-d="-1" aria-label="Move up">↑</button><button data-mv="${p}" data-d="1" aria-label="Move down">↓</button><button data-dup="${p}" title="Duplicate">Copy</button><button data-del="${p}" ${required ? 'disabled title="Required"' : ''} title="Remove">✕</button></summary><div>${field(p, x, typeof x === 'string' ? 'Text' : '')}</div></details>`;
+        return `<details class="item" data-k="${p}" data-item="${i}" data-list="${path}" ${openF.has(p) ? 'open' : ''}><summary>${grip(itemName(x))}<span class="nm">${esc(itemName(x))}</span><button data-mv="${p}" data-d="-1" aria-label="Move up">↑</button><button data-mv="${p}" data-d="1" aria-label="Move down">↓</button><button data-dup="${p}" title="Duplicate">Copy</button><button data-del="${p}" ${required ? 'disabled title="Required"' : ''} title="Remove">✕</button></summary><div>${field(p, x, typeof x === 'string' ? 'Text' : '')}</div></details>`;
       }).join('')}<button data-add="${path}">Add ${esc(label.toLowerCase().replace(/s$/, ''))}</button>`;
     }
     if (key === 'values') return `<h3>${esc(label)}</h3>` + doc.content.packages.map(p => {
@@ -345,18 +440,19 @@
   const textsIn = el => [...new Set([el, ...$$('[data-edit],[data-attrs]', el)].flatMap(x => [x.dataset.edit, ...(x.dataset.attrs?.split(' ') || [])]).filter(Boolean))];
   const nameFor = p => (p.startsWith('ui.') ? `Label: ${LABELS[p.slice(3)] || nice(p.slice(3))} (shared wherever it appears)` : p.split('.').filter(k => !/^\d+$/.test(k)).slice(-2).map(nice).join(' › '));
 
-  function right() {
+  function drawRight() {
     const box = $('#right'), el = selected && byKey(selected), y = box.parentElement.scrollTop;
     if (mode !== 'edit') { box.innerHTML = '<div class="pane"><p class="hint">Preview mode: the page behaves as your client will see it. Switch to Edit to change something.</p></div>'; return; }
     if (!el) { box.innerHTML = '<div class="pane"><h2>Nothing selected</h2><p class="hint">Click anything in the preview or in Layers. Click selected text again to type on the page.</p></div>'; return; }
     const sec = el.closest('.sec'), sdef = sec && doc.content.sections.find(s => s.id === sec.id), si = doc.content.sections.indexOf(sdef);
     const crumbs = []; for (let n = el.parentElement; n && n.dataset.el; n = n.parentElement) crumbs.unshift(`<button class="link" data-pick="${esc(n.dataset.el)}">${esc(n === sec ? sdef.title : labelOf(n).split(':')[0])}</button>`);
-    const isSec = el === sec, isNav = !!el.closest('.rail,.mtop,.mnav,.mbar'), item = !isSec && itemOf(el);
+    const isSec = el === sec, isNav = !!el.closest('.rail,.mtop,.mnav,.mbar'), block = sec && blockAt(el), item = !isSec && !block && itemOf(el);
     const texts = isSec || el.matches('.docin,.shell,#doc') ? [] : textsIn(el);
     let content = texts.slice(0, 24).map(p => field(p, getAt(p), nameFor(p))).join('');
     if (texts.some(p => /\{\{|\*\*/.test(getAt(p)))) content += '<p class="hint">{{…}} fills in from your prices and dates. **word** makes bold.</p>';
     if (texts.length > 24) content += '<p class="hint">Select a smaller part to see the rest of its wording.</p>';
-    if (el.tagName === 'IMG') content = field('intro.figure', doc.content.intro.figure, '');
+    if (el.tagName === 'IMG' && !block) content = field('intro.figure', doc.content.intro.figure, '');
+    if (block) content = blockFields(block);
     if (isNav && !texts.length) content = '';
     if (el.matches('aside.rail,.nav,#menuList')) content += `<h3>Menu names</h3>` + doc.content.sections.map((s, i) => field(`sections.${i}.nav`, s.nav, s.title)).join('');
     if (item) content += `<h3>This item</h3>` + field(item, getAt(item), '');
@@ -390,14 +486,65 @@
       n('padY', 'Padding ↕', px(comp.paddingTop)) + n('padX', 'Padding ↔', px(comp.paddingLeft)) + n('marginY', 'Margin ↕', px(comp.marginTop)) + n('marginX', 'Margin ↔', px(comp.marginLeft)) + o('selfAlign', 'Place in parent', align) +
       (isBox ? n('gap', 'Gap', px(comp.rowGap) === 'auto' ? 0 : px(comp.rowGap)) + o('direction', 'Direction', [['row', 'Side by side'], ['column', 'Stacked']]) + o('align', 'Align items', align) + o('justify', 'Distribute', [['flex-start', 'Start'], ['center', 'Center'], ['flex-end', 'End'], ['space-between', 'Space between']]) : '') +
       (isGrid ? row('columns', 'Columns', `<input data-style="columns" value="${esc(cur.columns ?? '')}" placeholder="e.g. 7:5" aria-label="Column proportions">`) : ''), isImg);
+    const adder = sec && !block && CONTAINER(el) ? group('Add a block', `<p class="hint">It goes at the end of this ${isSec ? 'section' : 'column'}. Drag it in Layers to move it.</p><div class="row">${S.BLOCK_TYPES.map(t => `<button data-addblock="${t}">${BLOCK_NAMES[t]}</button>`).join('')}</div>`, true) : '';
     const hide = isSec || el.matches('.shell,#doc,.docin') || el.closest('#investment,#acceptance') ? '' : `<label class="row"><input type="checkbox" data-style="hidden" ${cur.hidden ? 'checked' : ''}> Hide</label>`;
-    const move = movable(el) ? `<div class="row"><button data-part-move="-1">Move earlier</button><button data-part-move="1">Move later</button></div>` : '';
+    const move = movable(el) || el.hasAttribute('data-block') ? `<div class="row"><button data-part-move="-1">Move earlier</button><button data-part-move="1">Move later</button></div>` : '';
 
     box.innerHTML = `<div class="pane"><div class="crumbs">${crumbs.join(' / ')}</div><h2>${esc(isSec ? sdef.title : labelOf(el))}</h2>
       ${el.parentElement.dataset.el ? `<div class="row"><button data-pick="${esc(el.parentElement.dataset.el)}">Select parent</button></div>` : ''}
-      ${content ? `<details data-k="g-Content" ${openF.has('x-Content') ? '' : 'open'}><summary>Content</summary><div>${content}</div></details>` : ''}${special}${where}${image}${typography}${appearance}${layout}${hide}${move}
+      ${content ? `<details data-k="g-Content" ${openF.has('x-Content') ? '' : 'open'}><summary>Content</summary><div>${content}</div></details>` : ''}${adder}${special}${where}${image}${typography}${appearance}${layout}${hide}${move}
       <div class="row"><button data-clear ${doc.styles.elements[key] || doc.styles.order[el.dataset.el] ? '' : 'disabled'}>Reset ${alike ? 'all like this' : 'element'}</button></div></div>`;
     box.parentElement.scrollTop = y;
+  }
+
+  /* ---------- added blocks ---------- */
+  const NEW_BLOCK = {
+    text: { text: 'New text. Double-click to edit.' },
+    image: { src: 'images/placeholder-photo.svg', alt: 'Describe this picture', caption: '' },
+    button: { label: 'New button', link: '#acceptance' },
+    divider: {},
+  };
+  const BLOCK_NAMES = { text: 'Text', image: 'Picture', button: 'Button', divider: 'Divider' };
+  let blockSeq = 0;
+  const blockId = () => `blk-${Date.now().toString(36)}-${(++blockSeq).toString(36)}`;
+  function blockAt(el) {
+    const node = el.closest('[data-block]'); if (!node) return null;
+    const si = doc.content.sections.findIndex(x => x.id === node.closest('.sec').id), list = doc.content.sections[si].blocks;
+    const bi = list.findIndex(b => b.id === node.dataset.k);
+    return bi < 0 ? null : { node, list, bi, b: list[bi], path: `sections.${si}.blocks.${bi}` };
+  }
+  /* the button that was just pressed is gone, so move to the first control of what is now selected */
+  const focusPanel = () => setTimeout(() => ($('#right [data-path]') || $('#right [data-addblock]') || $('#right button'))?.focus(), 40);
+  function addBlock(type) {
+    const el = byKey(selected), sec = el.closest('.sec'), s = doc.content.sections.find(x => x.id === sec.id), id = blockId(), key = `${sec.id}/@${id}`;
+    (s.blocks || (s.blocks = [])).push({ id, type, ...clone(NEW_BLOCK[type]) });
+    if (el !== sec) placeBlock(key, el, null);
+    selected = key; commit(); focusPanel();
+  }
+  function removeBlock() {
+    const at = blockAt(byKey(selected)), key = at.node.dataset.el, sec = at.node.closest('.sec').dataset.el;
+    at.list.splice(at.bi, 1);
+    for (const k of Object.keys(doc.styles.elements)) if (k === key || k.startsWith(key + '/')) delete doc.styles.elements[k];
+    for (const [k, list] of Object.entries(doc.styles.order)) doc.styles.order[k] = list.filter(x => x !== key);
+    selected = sec; commit(); focusPanel();
+  }
+  function copyBlock() {
+    const at = blockAt(byKey(selected)), key = at.node.dataset.el, id = blockId(), next = key.replace(at.b.id, id);
+    at.list.splice(at.bi + 1, 0, { ...clone(at.b), id });
+    copyStyles(at.b.id, id);
+    for (const list of Object.values(doc.styles.order)) { const i = list.indexOf(key); if (i >= 0) list.splice(i + 1, 0, next); }
+    selected = next; commit(); focusPanel();
+  }
+  function blockFields({ b, path }) {
+    const act = '<div class="row"><button data-blockcopy>Duplicate block</button><button data-blockdel>Remove block</button></div>';
+    if (b.type === 'text') return field(`${path}.text`, b.text, 'Text') + '<p class="hint">**word** makes bold.</p>' + act;
+    if (b.type === 'image') return field(`${path}.src`, b.src, 'Picture') + field(`${path}.alt`, b.alt, 'Description for screen readers') + field(`${path}.caption`, b.caption || '', 'Caption') + act;
+    if (b.type === 'button') {
+      const places = doc.content.sections.map(s => ['#' + s.id, `Go to “${s.title}”`]), other = !places.some(p => p[0] === b.link);
+      return field(`${path}.label`, b.label, 'Button label') + `<div class="f tall"><label for="bl">Where it goes</label><select id="bl" data-path="${path}.link">${places.map(([v, t]) => `<option value="${esc(v)}"${b.link === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}<option value="https://"${other ? ' selected' : ''}>A web or email address</option></select></div>` +
+        (other ? `<div class="f tall"><label for="blu">Address (https:// or mailto:)</label><input id="blu" data-path="${path}.link" value="${esc(b.link)}"></div>` : '') + act;
+    }
+    return act;
   }
 
   const R = $('#right');
@@ -435,6 +582,9 @@
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset; if (b.closest('summary')) e.preventDefault();
     if (d.pick) return select(d.pick);
+    if (d.addblock) return addBlock(d.addblock);
+    if (d.blockdel != null) return removeBlock();
+    if (d.blockcopy != null) return copyBlock();
     if (d.reset) { const k = styleKey(byKey(selected)), el = doc.styles.elements[k]; if (el?.[layerName()]) delete el[layerName()][d.reset]; prune(k); return commit(); }
     if (d.clear != null) { delete doc.styles.elements[styleKey(byKey(selected))]; if (!alike) delete doc.styles.order[selected]; return commit(); }
     if (d.gr) { delete doc.styles.global[d.gr]; return commit(); }
@@ -498,7 +648,7 @@
     };
     $('#useCrop').onclick = async () => {
       try {
-        const original = box().original || await A.put(url.startsWith('data:') ? url : await asWebp(img));
+        const original = box().original || (A.get(from) ? from : await A.put(await asWebp(img)));
         box().src = await A.cropped(A.get(original), crop); box().original = original;
         dlg.close(); commit();
       } catch (e) { alert(e.message); }
@@ -549,7 +699,7 @@
 
   /* ---------- publish, history, backup ---------- */
   const dlg = $('#dlg'), body = $('#dlgBody');
-  const show = html => { body.innerHTML = html; if (!dlg.open) dlg.showModal(); };
+  const show = html => { body.innerHTML = html; if (!dlg.open) dlg.showModal(); (body.querySelector('button.primary:not(:disabled)') || body.querySelector('button,input'))?.focus(); };
   dlg.addEventListener('close', () => { if (showing) { showing = null; refresh(); } });
   function flat(o, p, out) { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) flat(v, p ? `${p}.${k}` : k, out); else out[p] = o; return out; }
   const pathName = p => p.split('.').map(k => (/^\d+$/.test(k) ? '#' + (+k + 1) : nice(k))).join(' › ');
@@ -588,41 +738,75 @@
       <h3>Package totals your client will see</h3><table><tr><th>Package</th><th>Live now</th><th>After publishing</th><th>Payments</th></tr>${totals(doc.content).map(t => `<tr><td>${esc(t.name)}</td><td>${esc(was.find(x => x.id === t.id)?.total ?? 'new')}</td><td>${t.total}</td><td>${t.pay}</td></tr>`).join('')}</table>
       <h3>${changes.length} change${changes.length === 1 ? '' : 's'}</h3>${changes.length ? `<table><tr><th>Setting</th><th>Was</th><th>Now</th></tr>${changes.slice(0, 60).map(k => `<tr><td>${esc(pathName(k.replace(/^content\./, '')))}</td><td>${esc(short(a[k]))}</td><td>${esc(short(b[k]))}</td></tr>`).join('')}</table>${changes.length > 60 ? '<p class="hint">Showing the first 60.</p>' : ''}` : '<p class="hint">The draft matches the live version.</p>'}
       <label class="f tall"><span>Note for your history</span><input id="note" placeholder="What changed?"></label>
-      <div class="acts"><button data-close>Keep editing</button><button class="primary" id="go" ${errors.length || !changes.length ? 'disabled' : ''}>Publish version ${live().n + 1} (simulated)</button></div>`);
-    $('#go').onclick = () => { if (save()) { publish(doc, $('#note').value || 'Edited'); done(`Version ${live().n} is published in this prototype.`); } else dlg.close(); };
+      <div class="acts"><button data-close>Keep editing</button><button class="primary" id="go" ${errors.length || !changes.length ? 'disabled' : ''}>Publish version ${live().n + 1}</button></div>`);
+    $('#go').onclick = async () => {
+      $('#go').disabled = true;
+      const note = $('#note').value || 'Edited';
+      if (!(await save())) return failed('Not published', problem || 'A newer draft was saved somewhere else. Load it first.');
+      try {
+        await call('/api/publish', 'POST', { revision: rev, note });
+        await loadVersions(); status(); done(`Version ${live().n} is published. The public page on this computer shows it on its next load.`);
+      } catch (e) { if (e.status === 409) conflict = true; status(); failed('Not published', e.message); }
+    };
   }
-  function publish(snap, note) { db.versions.push({ n: live().n + 1, at: new Date().toISOString(), note, content: clone(snap.content), styles: clone(snap.styles) }); write(db); status(); }
-  const done = msg => show(`<h2>Done</h2><p>${esc(msg)}</p><p class="hint">In the real system the public address would show it on the next page load, with no redeploy. Here nothing has left your browser.</p><div class="acts"><button data-close class="primary">Back to editor</button></div>`);
+  const done = msg => show(`<h2>Done</h2><p>${esc(msg)}</p><p class="hint">This is running on your computer only. Nothing is on the internet until it is deployed.</p><div class="acts"><button data-close class="primary">Back to editor</button></div>`);
+  const failed = (title, why) => show(`<h2>${esc(title)}</h2><div class="msg bad">${esc(why)}</div><div class="acts"><button data-close class="primary">Back to editor</button></div>`);
   $('#publish').onclick = review;
   function historyDlg() {
-    show(`<h2>Version history</h2><p class="hint">Published versions never change. Restoring one publishes a copy as a new version.</p><table>${[...db.versions].reverse().map((v, i) => `<tr><td><b>Version ${v.n}</b>${i === 0 ? ' (live)' : ''}<br><span class="hint">${esc(when(v.at))}</span></td><td>${esc(v.note)}</td><td><button data-view="${v.n}">View</button> <button data-restore="${v.n}" ${i === 0 ? 'disabled' : ''}>Restore</button></td></tr>`).join('')}</table><div class="acts"><button data-close>Close</button></div>`);
+    show(`<h2>Version history</h2><p class="hint">Published versions never change. Restoring one publishes a copy as a new version and replaces your draft (Undo brings the draft back).</p><table>${db.versions.map((v, i) => `<tr><td><b>Version ${v.number}</b>${i === 0 ? ' (live)' : ''}<br><span class="hint">${esc(when(v.publishedAt))}</span></td><td>${esc(v.note)}</td><td><button data-view="${v.number}" aria-label="View version ${v.number}">View</button> <button data-restore="${v.number}" aria-label="Restore version ${v.number}" ${i === 0 ? 'disabled' : ''}>Restore</button></td></tr>`).join('')}</table><div class="acts"><button data-close>Close</button></div>`);
+  }
+  async function viewVersion(n) {
+    try { showing = await call('/api/versions/' + n); } catch (e) { return failed('Could not open it', e.message); }
+    paint(); show(`<h2>Viewing version ${n}</h2><p class="hint">The preview behind this box shows it. Close to return to your draft.</p><div class="acts"><button data-back>Back to history</button><button data-close class="primary">Close</button></div>`);
+  }
+  async function restoreVersion(n) {
+    if (!(await save())) return failed('Not restored', problem || 'A newer draft was saved somewhere else.');
+    const before = clone(doc);
+    try {
+      const out = await call(`/api/versions/${n}/restore`, 'POST', { revision: rev });
+      await takeServerDraft(); past.push(before); future = [];
+      await loadVersions(); refresh(); done(`Version ${n} was restored as version ${out.number}.`);
+    } catch (e) { if (e.status === 409) conflict = true; status(); failed('Not restored', e.message); }
   }
   $('#history').onclick = historyDlg;
-  $('#files').onclick = () => show(`<h2>Backup</h2><p class="hint">A backup holds your content and styling. Importing loads it into the draft only, so you can review before publishing.</p><div class="row"><button id="exp">Export JSON</button></div><label class="f tall"><span>Import JSON</span><input type="file" id="imp" accept="application/json"></label><div id="impMsg"></div><div class="row"><button class="link" id="wipe">Reset the prototype to the approved proposal</button></div><div class="acts"><button data-close>Close</button></div>`);
-  function backup() {
-    const figure = doc.content.intro.figure, assets = {};
-    for (const name of [figure.src, figure.original]) if (A.get(name)) assets[name] = A.get(name);
-    return { schema: 2, ...doc, assets };
+  $('#files').onclick = () => show(`<h2>Backup</h2><p class="hint">A backup holds your content and styling. Importing loads it into the draft only, so you can review before publishing.</p><div class="row"><button id="exp">Export JSON</button></div><label class="f tall"><span>Import JSON</span><input type="file" id="imp" accept="application/json"></label><div id="impMsg"></div><div class="acts"><button data-close>Close</button></div>`);
+  const picturesIn = x => [...new Set(JSON.stringify(x).match(/asset:[0-9a-f]{64}/g) || [])];
+  async function backup() {
+    const snap = clone(doc), assets = {};
+    for (const name of picturesIn(snap)) assets[name] = await A.dataUrl(name);
+    return { schema: 2, ...snap, assets };
   }
   async function restoreBackup(text) {
-    const x = JSON.parse(text);
-    if (x.schema !== 2) throw new Error('This is not a proposal backup from this editor.');
+    let x;
+    try { x = JSON.parse(text); } catch (e) { throw new Error('That file is not a backup.'); }
+    if (x?.schema !== 2 || !x.content) throw new Error('This is not a proposal backup from this editor.');
+    /* an older backup lacks newer wording settings: take them from the shipped file */
+    x.content.ui = { ...base.ui, ...x.content.ui };
     const styles = S.cleanStyles(x.styles), [errors] = S.validate(x.content, styles);
-    if (errors.length) throw new Error(errors[0]);
+    const fatal = errors.find(e => /not allowed|too large|missing required parts|damaged|PNG, JPEG/.test(e));
+    if (fatal) throw new Error(fatal);
     /* a picture is accepted only if it really is what its name says */
-    for (const [name, url] of Object.entries(x.assets || {})) { if (await A.nameOf(url) !== name) throw new Error('A picture in this backup is damaged.'); await A.put(url); }
-    const src = x.content.intro.figure.src;
-    if (src.startsWith('asset:') && !A.get(src)) throw new Error('The backup is missing its picture.');
-    doc = { content: x.content, styles }; commit();
+    for (const [name, url] of Object.entries(x.assets || {})) {
+      if (await A.nameOf(url) !== name) throw new Error('A picture in this backup is damaged.');
+      await A.put(url);
+    }
+    /* the server checks the whole file first; the screen changes only if it is accepted */
+    if (!(await save())) throw new Error(problem || 'A newer draft was saved somewhere else. Load it first.');
+    const before = clone(doc);
+    try { await call('/api/draft', 'PUT', { revision: rev, content: x.content, styles }); }
+    catch (e) { if (e.status === 409) { conflict = true; status(); } throw e; }
+    await takeServerDraft(); past.push(before); future = []; refresh();
   }
+
   body.addEventListener('click', e => {
     const d = e.target.dataset;
     if (d.close != null) dlg.close();
-    else if (d.view) { showing = db.versions.find(v => v.n === +d.view); paint(); show(`<h2>Viewing version ${showing.n}</h2><p class="hint">The preview behind this box shows it. Close to return to your draft.</p><div class="acts"><button data-back>Back to history</button><button data-close class="primary">Close</button></div>`); }
+    else if (d.view) viewVersion(+d.view);
     else if (d.back != null) { showing = null; refresh(); historyDlg(); }
-    else if (d.restore) { const v = db.versions.find(x => x.n === +d.restore); doc = clone({ content: v.content, styles: v.styles }); commit(); if (save()) { publish(doc, `Restored version ${v.n}`); done(`Version ${v.n} was restored as version ${live().n}.`); } }
-    else if (e.target.id === 'exp') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(backup(), null, 1)], { type: 'application/json' })); a.download = 'nova-proposal-backup.json'; a.click(); }
-    else if (e.target.id === 'wipe') { if (confirm('Delete the prototype draft and history in this browser?')) { localStorage.removeItem(KEY); doc = lastDoc = clone({ content: db.draft.content, styles: db.draft.styles }); location.reload(); } }
+    else if (d.restore) restoreVersion(+d.restore);
+    else if (e.target.id === 'exp') {
+      backup().then(data => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })); a.download = `nova-proposal-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); }, err => failed('Not exported', err.message));
+    }
   });
   body.addEventListener('change', async e => {
     if (e.target.id !== 'imp') return;
@@ -630,10 +814,9 @@
     try { await restoreBackup(await e.target.files[0].text()); msg.innerHTML = '<p>Loaded into your draft. Review before publishing.</p>'; }
     catch (err) { msg.innerHTML = `<div class="msg bad">Not imported. ${esc(err.message)}</div>`; }
   });
-  addEventListener('storage', e => { if (e.key === KEY && e.newValue && JSON.parse(e.newValue).draft.rev !== rev && !conflict) { conflict = true; status(); } });
 
   setWidth(1280);
-  window.__editor = { backup, restoreBackup, lowContrast, state: () => ({ doc, db, selected }) };   /* prototype only: used by the browser checks */
+  window.__editor = { backup, restoreBackup, lowContrast, save, state: () => ({ doc, db, selected, rev }) };   /* used by the browser checks */
   /* start last: the preview may already have loaded while the content file was being fetched */
   frame.addEventListener('load', ready);
   if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.getElementById('docin')) ready();

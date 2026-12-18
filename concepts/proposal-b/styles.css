@@ -341,3 +341,11 @@ h1{font:var(--display-lg);letter-spacing:var(--display-lg-ls)}
 .nds{grid-template-columns:minmax(0,1fr)}
 .nd{display:grid;grid-template-columns:32px 1fr;grid-template-areas:"i b" ". t";column-gap:var(--g-sm)}
 .nd .idx{grid-area:i}.nd b{grid-area:b}.nd>span:last-child{grid-area:t}
+
+/* blocks added in the editor */
+.blk{margin:var(--g-lg) 0 0;min-width:0}
+.blk-text p{max-width:68ch;margin:0}
+.blk-img img{display:block;width:100%;height:auto}
+.blk-img figcaption{margin-top:var(--g-sm);font-size:13px}
+.blk-btn .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:auto}
+hr.blk-div{border:0;border-top:1px solid var(--border-hairline);height:0}

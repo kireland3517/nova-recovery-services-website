@@ -288,13 +288,27 @@
   };
   const REGIONS = { packages, cmp: comparison, maps: sitemaps, dom: domains, ledger: catalog, invest: investment, timeline, support, accsum: accSummary };
 
+  /* ---- blocks you add to a section: text, picture, button, divider ---- */
+  const LINK = /^(#[a-z-]+|https:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+)$/i;
+  function block(c, b) {
+    const at = `data-k="${esc(b.id)}" data-block="${esc(b.type)}"`;
+    if (b.type === 'text') return `<div class="blk-text blk" ${at}><p>${rich(c, b.text)}</p></div>`;
+    if (b.type === 'image') return `<figure class="blk-img blk" ${at}><img src="${esc(src(b.src || 'images/placeholder-photo.svg'))}" alt="${t(c, b.alt)}">${b.caption ? `<figcaption>${t(c, b.caption)}</figcaption>` : ''}</figure>`;
+    if (b.type === 'button') {
+      const to = LINK.test(b.link) ? b.link : '#';
+      const go = to.length > 1 && to[0] === '#' ? ` data-act="go" data-v="${esc(to.slice(1))}"` : ' rel="noopener noreferrer"';
+      return `<div class="blk-btn blk" ${at}><a class="btn btn-primary" href="${esc(to)}"${go}>${t(c, b.label)}</a></div>`;
+    }
+    return b.type === 'divider' ? `<hr class="blk-div blk" ${at}>` : '';
+  }
+
   function page(c) {
     return L.visibleSections(c).map(s => {
       const def = SEC[s.id]; if (!def) return '';
       const inner = def.own ? def.body(c, s) : head(s) + def.body(c, s);
-      return `<section class="sec" id="${esc(s.id)}" data-sec="${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">${inner}</section>`;
+      return `<section class="sec" id="${esc(s.id)}" data-sec="${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">${inner}${(s.blocks || []).map(b => block(c, b)).join('')}</section>`;
     }).join('');
   }
 
   root.NovaRender = { esc, T, t, ico, page, REGIONS, selOf, pl, computed, lookup };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

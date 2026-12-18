@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Proposal editor (prototype)</title>
+<title>Proposal editor</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="editor.css">
 </head>
 <body>
-<p class="proto"><b>Prototype.</b> Editing, preview, undo and checks work. Saving and publishing stay in this browser only. There is no sign-in, server or database yet, and your public proposal is not changed.</p>
+<a class="skip" href="#right">Skip to properties</a>
+<p class="proto"><b>Local build.</b> Drafts, versions and pictures are saved in a database on this computer. Nothing is on the internet, and signing is not built.</p>
 <header class="bar">
   <strong class="title">NOVA proposal</strong>
   <div class="grp"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
@@ -29,7 +30,7 @@
   <main class="stage" id="stage">
     <div class="shot" id="shot"><iframe id="frame" title="Live proposal preview" src="../index.html"></iframe></div>
   </main>
-  <aside class="right" aria-label="Properties"><div id="right"></div></aside>
+  <aside class="right" aria-label="Properties"><div id="right" tabindex="-1"></div></aside>
 </div>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <script src="../logic.js"></script>

@@ -1,6 +1,6 @@
 # Where to change things
 
-Run locally: `python -m http.server 8765` inside this folder, then open http://localhost:8765/ (the page loads `content.json`, so opening the file directly will not work).
+Everyday changes are made in the editor: see `USER-GUIDE.md`. The files below are the starting content and design. Once the database exists, editing `content.json` no longer changes the saved draft or the published versions; it only supplies new wording settings.
 
 ## Words, prices and lists: `content.json`
 | To change | Look in |

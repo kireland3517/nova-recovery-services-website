@@ -7,8 +7,11 @@
   const L = NovaLogic, R = NovaRender, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const q = new URLSearchParams(location.search);
 
+  /* the published page carries its live content with it; a plain folder of files reads content.json */
+  const liveData = document.getElementById('nova-live');
   let content;
-  try { content = await (await fetch(/^[\w-]+\.json$/.test(q.get('content') || '') ? q.get('content') : 'content.json')).json(); }
+  if (liveData) { const live = JSON.parse(liveData.textContent); content = live.content; window.NOVA_STYLES = live.styles; q.forEach((v, k) => { if (k !== 'go') q.delete(k); }); }
+  else try { content = await (await fetch(/^[\w-]+\.json$/.test(q.get('content') || '') ? q.get('content') : 'content.json')).json(); }
   catch (e) { document.body.innerHTML = '<p style="padding:40px;font:16px system-ui">Could not load content.json. Open this page through a local web server (see docs/EDITING.md).</p>'; return; }
   content = Fixtures.apply(content, q.get('fixture'));
   /* never trust numeric or enum fields that reach markup or style attributes */

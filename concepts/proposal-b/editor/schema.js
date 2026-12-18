@@ -156,6 +156,32 @@
   /* shipped files, or uploads named by the hash of their bytes */
   const imageSrc = s => /^images\/[\w-]+\.(svg|png|jpe?g|webp)$/.test(s) || /^asset:[0-9a-f]{64}$/.test(s);
 
+  /* added blocks */
+  const BLOCK_TYPES = ['text', 'image', 'button', 'divider'];
+  const LINK = /^(#[a-z-]+|https:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+)$/i;
+  /* a link that names a protocol other than https or mailto is refused even in a draft */
+  const unsafeLink = v => { const m = String(v || '').replace(/[\u0000-\u0020]/g, '').match(/^([a-z][a-z0-9+.-]*):/i); return !!m && !/^(https|mailto)$/i.test(m[1]); };
+  function blockErrors(c) {
+    const errors = [], seen = new Set();
+    for (const s of c.sections) {
+      if (s.blocks === undefined) continue;
+      if (!Array.isArray(s.blocks) || s.blocks.length > 30) return ['A section has too many blocks or a damaged block list.'];
+      for (const b of s.blocks) {
+        const where = `${s.title || s.id}: the ${b && b.type} block`;
+        if (!b || typeof b !== 'object' || !BLOCK_TYPES.includes(b.type) || !/^blk-[\w-]+$/.test(b.id) || seen.has(b.id)) { errors.push('A block is damaged and cannot be saved.'); continue; }
+        seen.add(b.id);
+        if (['text', 'label', 'link', 'alt', 'caption', 'src'].some(k => b[k] !== undefined && typeof b[k] !== 'string')) errors.push('A block is damaged and cannot be saved.');
+        else if (b.type === 'text' && !b.text.trim()) errors.push(`${where} is empty.`);
+        else if (b.type === 'image' && !imageSrc(b.src)) errors.push(`${where} must be a PNG, JPEG or WebP image.`);
+        else if (b.type === 'image' && !String(b.alt || '').trim()) errors.push(`${where} needs a description for screen readers.`);
+        else if (b.type === 'button' && unsafeLink(b.link)) errors.push(`${where} has a kind of link that is not allowed.`);
+        else if (b.type === 'button' && !String(b.label || '').trim()) errors.push(`${where} has no label.`);
+        else if (b.type === 'button' && !LINK.test(b.link || '')) errors.push(`${where} needs a section, an https:// address or a mailto: address.`);
+      }
+    }
+    return errors;
+  }
+
   /* Returns [errors, warnings]. Errors block publishing. */
   function validate(c, styles) {
     const errors = [], warnings = [];
@@ -185,6 +211,7 @@
       if (!imageSrc(c.intro.figure.src)) errors.push('The photo must be a PNG, JPEG or WebP image.');
       if (c.packages.filter(p => p.recommended).length > 1) warnings.push('More than one package is marked Recommended.');
       need(c.intro.figure.alt, 'The photo description');
+      errors.push(...blockErrors(c));
     } catch (e) { errors.push('The content file is missing required parts.'); }
     const g = (styles && styles.global) || {};
     const col = (k, d) => g[k] || d;
@@ -202,5 +229,5 @@
     return [errors, [...new Set(warnings)]];
   }
 
-  return { FONTS, LAYERS, KEY_RE, PROPS, TOKENS, TYPE_DEFAULTS, LOCKED_SECTIONS, REQUIRED_TERMS, styleCss, cleanStyles, tokenCss, contrast, validate, imageSrc };
+  return { BLOCK_TYPES, LINK, FONTS, LAYERS, KEY_RE, PROPS, TOKENS, TYPE_DEFAULTS, LOCKED_SECTIONS, REQUIRED_TERMS, styleCss, cleanStyles, tokenCss, contrast, validate, imageSrc };
 });
