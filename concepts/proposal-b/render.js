@@ -269,6 +269,7 @@
         <div class="two"><label class="fld" data-k="date"><span>${t(c, c.ui.dateLabel)}</span><input id="fD" type="date" required></label>
         <label class="fld" data-k="signature"><span>${t(c, c.ui.signLabel)}</span><input id="fS" class="sigin" type="text" autocomplete="off" required></label></div>
         <label class="agree"><input type="checkbox" id="fA"><span>${esc(a.agreement)}</span></label>
+        <p class="fine noprint" data-k="signpending"><b>${t(c, c.ui.signPending)}</b></p>
         <div class="acts"><button class="btn btn-primary lg" type="submit">${t(c, c.ui.signButton)}</button><button class="btn btn-outline noprint" type="button" data-act="print">${ico('print', 16)} ${t(c, c.ui.printButton)}</button></div>
         <div class="status" id="fSt" role="status" aria-live="polite"></div></form></div>`;
   }

@@ -954,6 +954,7 @@
     "paymentToBegin": "to begin",
     "paymentBeforeLaunch": "before launch",
     "reviewTitle": "Review before you accept",
+    "signPending": "Signing is not switched on yet. Nothing you type here is sent or saved.",
     "signNote": "Preview only: nothing has been sent. Signing and saving your acceptance will be switched on before this proposal is shared with you.",
     "compareLink": "Compare every detail",
     "unavailable": "Unavailable",

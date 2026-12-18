@@ -2,21 +2,17 @@
      npm start                 public page http://127.0.0.1:8788, editor http://127.0.0.1:8787
    Saved work lives in server/.state and survives restarts and updates. */
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { generateKeyPair, exportJWK } from 'jose';
+import { stage } from './stage.mjs';
 
 const at = p => fileURLToPath(new URL(p, import.meta.url));
 const state = process.env.NOVA_STATE || at('.state');
 const DB_ID = '00000000-0000-4000-8000-00000000a001';
 
 /* 1. the files each Worker may serve */
-const SITE = ['index.html', 'app.js', 'fixtures.js', 'ids.js', 'logic.js', 'render.js', 'styles.css', 'tokens.css', 'content.json', 'fonts', 'images'];
-rmSync(at('.build'), { recursive: true, force: true });
-for (const [dir, files] of [['public', SITE.filter(f => f !== 'content.json')], ['admin', [...SITE, 'editor']]]) {
-  mkdirSync(at(`.build/${dir}`), { recursive: true });
-  for (const f of files) cpSync(at('../' + f), at(`.build/${dir}/${f}`), { recursive: true });
-}
+stage();
 
 /* 2. a sign-in key that exists only on this computer */
 if (!existsSync(at('.local/auth.json'))) {

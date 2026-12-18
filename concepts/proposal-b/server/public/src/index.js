@@ -1,6 +1,9 @@
-/* The public, read-only Worker: the live version and nothing else. No drafts, no history, no writes. */
+/* The proposal Worker, read-only: the live version and nothing else. No drafts, no history, no writes.
+   While the proposal is under review, every visit needs a sign-in. It is only skipped on this computer,
+   or once PUBLIC_ACCESS is deliberately set to 'open'. A missing setting keeps it closed. */
 import defaults from '../../../content.json';
 import * as store from '../../shared/store.js';
+import { identify } from '../../shared/auth.js';
 import { published } from '../../shared/published.js';
 import { S } from '../../shared/site.js';
 import { headers, withHeaders, bad, asset } from '../../shared/http.js';
@@ -14,6 +17,10 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return secure(bad(405, 'Not allowed.'));
     const url = new URL(request.url), path = url.pathname;
     try {
+      if (env.PUBLIC_ACCESS !== 'open' && !['127.0.0.1', 'localhost'].includes(url.hostname)) {
+        const who = await identify(request, env);
+        if (!who.ok) return secure(bad(who.status, who.why));
+      }
       const hit = path.match(/^\/asset\/([0-9a-f]{64})$/);
       if (hit) {
         const row = (await store.liveUses(env.DB, hit[1])) && (await store.asset(env.DB, hit[1]));
