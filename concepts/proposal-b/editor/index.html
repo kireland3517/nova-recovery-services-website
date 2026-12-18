@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposal editor (prototype)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<p class="proto"><b>Prototype.</b> Editing, preview, undo and checks work. Saving and publishing stay in this browser only. There is no sign-in, server or database yet, and your public proposal is not changed.</p>
+<header class="bar">
+  <strong class="title">NOVA proposal</strong>
+  <div class="grp"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
+  <div class="grp seg" role="group" aria-label="Preview width">
+    <button data-w="1280">Desktop</button><button data-w="820">Tablet</button><button data-w="390">Mobile</button>
+  </div>
+  <label class="wid">Width <input id="width" type="range" min="320" max="1440" step="10"><output id="widthOut"></output></label>
+  <div class="grp seg" role="group" aria-label="Mode"><button id="mEdit" aria-pressed="true">Edit</button><button id="mView" aria-pressed="false">Preview</button></div>
+  <p class="stat" id="status" role="status"></p>
+  <div class="grp end"><button id="history">History</button><button id="files">Backup</button><button id="save">Save draft</button><button id="publish" class="primary">Review and publish</button></div>
+</header>
+<div class="work">
+  <aside class="left" aria-label="Sections and layers">
+    <div class="tabs"><button data-l="layers" aria-pressed="true">Layers</button><button data-l="design" aria-pressed="false">Global design</button></div>
+    <div id="left"></div>
+  </aside>
+  <main class="stage" id="stage">
+    <div class="shot" id="shot"><iframe id="frame" title="Live proposal preview" src="../index.html"></iframe></div>
+  </main>
+  <aside class="right" aria-label="Properties"><div id="right"></div></aside>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<script src="../logic.js"></script>
+<script src="schema.js"></script>
+<script src="assets.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

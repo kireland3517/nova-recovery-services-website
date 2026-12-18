@@ -38,3 +38,7 @@ The signing service and the private content editor. The Acceptance form checks i
 
 ## Photo
 `images/placeholder-photo.svg` is a temporary neutral placeholder. Replace the file (or change `intro.figure` in `content.json`) when a photograph is chosen; the frame keeps a 16:10 crop.
+
+## Visual editor (prototype)
+
+Serve this folder and open `/editor/`. Changes stay in your browser; export a backup to keep them. All fixed labels are in `content.json` under `ui`; `ids.js` gives elements their permanent ids.

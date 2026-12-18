@@ -51,7 +51,7 @@
     }
     if (pageEnh && sel.pages > 0) {
       const cents = toCents(pageEnh.price) * sel.pages;
-      lines.push({ id: pageEnh.id, name: `${sel.pages} additional page${sel.pages > 1 ? 's' : ''}`, cents, from: true, qty: sel.pages });
+      lines.push({ id: pageEnh.id, name: ((content.ui || {})[sel.pages > 1 ? 'extraPageMany' : 'extraPageOne'] || (sel.pages > 1 ? '{{count}} additional pages' : '{{count}} additional page')).replace('{{count}}', sel.pages), cents, from: true, qty: sel.pages });
       add += cents; estimate = true;
     }
 

@@ -38,13 +38,22 @@
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   sanitize(); save();
 
-  /* ---- build the page ---- */
-  const secs = L.visibleSections(content), mt = content.meta;
-  $('#docin').insertAdjacentHTML('beforeend', R.page(content));
-  const navItem = s => `<li><a href="#${R.esc(s.id)}" data-act="go" data-v="${R.esc(s.id)}" data-s="${R.esc(s.id)}"><i>${String(s.no).padStart(2, '0')}</i><span class="nm">${R.esc(s.nav)}</span></a></li>`;
-  $('#railNav').innerHTML = secs.map(navItem).join('');
-  $('#menuList').innerHTML = secs.map(navItem).join('');
-  $('#railBrand').innerHTML = `<div class="mast"><span class="sqm" aria-hidden="true"></span><p class="idx">Website Proposal</p></div><p class="mastn">${R.esc(mt.client.business)}</p><p class="mut">Prepared ${R.esc(mt.prepared || '')}</p>`;
+  /* ---- build the page (the editor calls build() again after changing content) ---- */
+  let secs = L.visibleSections(content);
+  const U = k => R.t(content, content.ui[k]);
+  const navItem = s => `<li data-k="${R.esc(s.id)}"><a class="navlink" href="#${R.esc(s.id)}" data-act="go" data-v="${R.esc(s.id)}" data-s="${R.esc(s.id)}"><i class="navno">${String(s.no).padStart(2, '0')}</i><span class="nm">${R.esc(s.nav)}</span></a></li>`;
+  /* fixed words in the page shell come from the content file too */
+  const shell = () => { for (const [sel, k] of [['.skip', 'skipLink'], ['.mtop .mark', 'brandShort'], ['#mnavBtn span', 'indexButton'], ['#mbar a', 'reviewButton']]) { const el = $(sel); if (el) el.textContent = R.T(content, content.ui[k]); } };
+  function build() {
+    secs = L.visibleSections(content);
+    const mt = content.meta;
+    $('#docin').innerHTML = R.page(content);
+    $('#railNav').innerHTML = secs.map(navItem).join('');
+    $('#menuList').innerHTML = secs.map(navItem).join('');
+    $('#railBrand').innerHTML = `<div class="mast"><span class="sqm" aria-hidden="true"></span><p class="idx">${U('siteKicker')}</p></div><p class="mastn">${R.esc(mt.client.business)}</p><p class="mut">${U('preparedLabel')} ${R.esc(mt.prepared || '')}</p>`;
+    shell();
+    spy.done = 0; renderAll(); spy();
+  }
 
   /* ---- regions ---- */
   const DYN = Object.keys(R.REGIONS);
@@ -58,17 +67,17 @@
     });
   }
   function chrome() {
-    const qt = L.quote(content, R.selOf(S));
+    const mt = content.meta, qt = L.quote(content, R.selOf(S));
     $('#railSum').innerHTML = qt.pkg
-      ? `<span class="idx">Selected Package</span><b>${R.esc(qt.pkg.name)} · ${L.fmt(qt.total)}</b><span class="mut">${R.esc(mt.platformName)} recommended</span>`
-      : `<span class="idx">Selected Package</span><b>None yet</b><span class="mut">${R.esc(mt.platformName)} recommended</span>`;
+      ? `<span class="idx">${U('railSelected')}</span><b>${R.esc(qt.pkg.name)} · ${L.fmt(qt.total)}</b><span class="mut">${U('railPlatform')}</span>`
+      : `<span class="idx">${U('railSelected')}</span><b>${U('railNone')}</b><span class="mut">${U('railPlatform')}</span>`;
     $('#mbarInfo').innerHTML = qt.pkg ? `<span>${R.esc(qt.pkg.name)}</span><b class="num">${L.fmt(qt.total)}</b>` : '';
     barVisibility();
   }
-  function renderAll() { regions(); chrome(); const d = $('#fD'); if (d && !d.value) d.value = new Date().toISOString().slice(0, 10); }
+  function renderAll() { regions(); chrome(); NovaIds.apply(document, window.NOVA_STYLES); const d = $('#fD'); if (d && !d.value) d.value = new Date().toISOString().slice(0, 10); }
 
   /* ---- navigation ---- */
-  let current = secs[0].id;
+  let current = null;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const drawer = $('#mnav'), dbtn = $('#mnavBtn');
   function drawerOpen(open) { drawer.hidden = !open; dbtn.setAttribute('aria-expanded', open); barVisibility(); }
@@ -102,9 +111,9 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) { drawerOpen(false); dbtn.focus(); } });
 
   /* ---- events ---- */
-  const pe = content.enhancements.items.find(e => e.kind === 'page');
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
+    const pe = content.enhancements.items.find(x => x.kind === 'page');
     const a = b.dataset.act, v = b.dataset.v;
     if (a === 'go') { e.preventDefault(); return go(v); }
     if (a === 'print') return print();
@@ -136,19 +145,19 @@
     const st = $('#fSt'), val = id => $(id).value.trim();
     const check = L.validateSelection(content, R.selOf(S));
     const missing = [];
-    if (!S.pkg) missing.push('choose a package');
-    else if (!check.ok) missing.push('fix your selection (' + check.errors.join(' ') + ')');
-    if (!val('#fN')) missing.push('enter your name');
-    if (!$('#fE').checkValidity() || !val('#fE')) missing.push('enter a valid email address');
-    if (!val('#fD')) missing.push('choose a date');
-    if (!val('#fS') || val('#fS').toLowerCase() !== val('#fN').toLowerCase()) missing.push('type your name exactly as above to sign');
-    if (!$('#fA').checked) missing.push('tick the agreement box');
+    if (!S.pkg) missing.push(content.ui.needPackage);
+    else if (!check.ok) missing.push(content.ui.needSelection + ' (' + check.errors.join(' ') + ')');
+    if (!val('#fN')) missing.push(content.ui.needName);
+    if (!$('#fE').checkValidity() || !val('#fE')) missing.push(content.ui.needEmail);
+    if (!val('#fD')) missing.push(content.ui.needDate);
+    if (!val('#fS') || val('#fS').toLowerCase() !== val('#fN').toLowerCase()) missing.push(content.ui.needSignature);
+    if (!$('#fA').checked) missing.push(content.ui.needAgree);
     st.className = 'status show' + (missing.length ? ' err' : ' ok');
     st.textContent = missing.length ? `${content.ui.signNeeds} ${missing.join(', ')}.` : content.ui.signNote;
   });
 
-  renderAll(); spy();
+  build();
   if (location.hash && document.getElementById(location.hash.slice(1))) setTimeout(() => go(location.hash.slice(1)), 60);
   else if (q.get('go')) setTimeout(() => go(q.get('go')), 60);
-  window.__nova = { content, state: () => S, L, R };
+  window.__nova = { content, state: () => S, L, R, build };
 })();

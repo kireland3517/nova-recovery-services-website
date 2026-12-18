@@ -94,7 +94,10 @@
   "intro": {
     "greeting": "Hi Kristina,",
     "paragraphs": [
-      "I love the meaning behind NOVA and its connection to rediscovering your light. I'd like to build a warm, personal website that reflects that message, establishes credibility and grows with your business."
+      {
+        "id": "para1",
+        "text": "I love the meaning behind NOVA and its connection to rediscovering your light. I'd like to build a warm, personal website that reflects that message, establishes credibility and grows with your business."
+      }
     ],
     "symbolism": {
       "draft": true,
@@ -106,34 +109,58 @@
       "draft": true,
       "title": "Who it is for",
       "items": [
-        "Adults in or considering recovery",
-        "Families",
-        "Organizations"
+        {
+          "id": "aud1",
+          "text": "Adults in or considering recovery"
+        },
+        {
+          "id": "aud2",
+          "text": "Families"
+        },
+        {
+          "id": "aud3",
+          "text": "Organizations"
+        }
       ]
     },
     "purposes": {
       "draft": true,
       "title": "What it should do",
       "items": [
-        "Make it easy to get in touch through one simple contact form",
-        "Explain each service: recovery coaching, family coaching, interventions, trainings and supervision",
-        "Help visitors feel confident this is someone they can trust",
-        "Let organizations ask about trainings and supervision"
+        {
+          "id": "purpose1",
+          "text": "Make it easy to get in touch through one simple contact form"
+        },
+        {
+          "id": "purpose2",
+          "text": "Explain each service: recovery coaching, family coaching, interventions, trainings and supervision"
+        },
+        {
+          "id": "purpose3",
+          "text": "Help visitors feel confident this is someone they can trust"
+        },
+        {
+          "id": "purpose4",
+          "text": "Let organizations ask about trainings and supervision"
+        }
       ],
       "aim": "Aim: more inquiries from the people you serve. Search rankings are not guaranteed."
     },
     "principles": [
       {
+        "id": "principle1",
         "tone": "turquoise",
         "title": "Warm and personal",
         "text": "Plain, friendly wording that sounds like you, on phones and computers."
       },
       {
+        "id": "principle2",
         "tone": "cerulean",
         "title": "Builds credibility",
         "text": "A clear page that shows who you are and how to reach you."
       },
       {
+        "id": "principle3",
         "tone": "sky",
         "title": "Grows with you",
         "text": "A foundation you can add to later without starting over."
@@ -149,14 +176,17 @@
       "title": "How it comes together",
       "steps": [
         {
+          "id": "step1",
           "label": "01. Design and wording, together",
           "tag": "With you"
         },
         {
+          "id": "step2",
           "label": "02. The website build",
           "tag": "{{deliveryRange}}"
         },
         {
+          "id": "step3",
           "label": "03. Domain, site and accounts",
           "tag": "Client-owned accounts",
           "tone": "jade"
@@ -173,12 +203,22 @@
       "recommended": false,
       "description": "A simple, professional online presence for referrals.",
       "highlights": [
-        "1 page: Home, all-in-one",
-        "Contact form, domain and business email",
-        "1 round of revisions"
+        {
+          "id": "f-h1",
+          "text": "{{pages.f}} page: Home, all-in-one"
+        },
+        {
+          "id": "f-h2",
+          "text": "Contact form, domain and business email"
+        },
+        {
+          "id": "f-h3",
+          "text": "{{row.revisions.f}} round of revisions"
+        }
       ],
       "pages": [
         {
+          "id": "f-pg1",
           "key": "home",
           "label": "Home (all-in-one)"
         }
@@ -192,24 +232,37 @@
       "recommended": true,
       "description": "A complete website that helps prospective clients learn about you, explore your services and connect with you.",
       "highlights": [
-        "4 pages",
-        "Free consultation scheduling and a tagline",
-        "2 rounds of revisions, 1 hour of content updates"
+        {
+          "id": "p-h1",
+          "text": "{{pages.p}} pages"
+        },
+        {
+          "id": "p-h2",
+          "text": "Free consultation scheduling and a tagline"
+        },
+        {
+          "id": "p-h3",
+          "text": "{{row.revisions.p}} rounds of revisions, 1 hour of content updates"
+        }
       ],
       "pages": [
         {
+          "id": "p-pg1",
           "key": "home",
           "label": "Home"
         },
         {
+          "id": "p-pg2",
           "key": "about",
           "label": "About"
         },
         {
+          "id": "p-pg3",
           "key": "services",
           "label": "Services"
         },
         {
+          "id": "p-pg4",
           "key": "contact",
           "label": "Contact"
         }
@@ -223,36 +276,52 @@
       "recommended": false,
       "description": "An expanded website with resources and business tools to support client relationships, organizational outreach and day-to-day operations.",
       "highlights": [
-        "7 pages, with paths for individuals, families and organizations",
-        "Resource library, invoicing, brochure, analytics walkthrough",
-        "3 hours of content updates within 90 days"
+        {
+          "id": "g-h1",
+          "text": "{{pages.g}} pages, with paths for individuals, families and organizations"
+        },
+        {
+          "id": "g-h2",
+          "text": "Resource library, invoicing, brochure, analytics walkthrough"
+        },
+        {
+          "id": "g-h3",
+          "text": "3 hours of content updates within 90 days"
+        }
       ],
       "pages": [
         {
+          "id": "g-pg1",
           "key": "home",
           "label": "Home"
         },
         {
+          "id": "g-pg2",
           "key": "about",
           "label": "About"
         },
         {
+          "id": "g-pg3",
           "key": "services",
           "label": "Services"
         },
         {
+          "id": "g-pg4",
           "key": "families",
           "label": "Individuals & Families"
         },
         {
+          "id": "g-pg5",
           "key": "orgs",
           "label": "Organizations"
         },
         {
+          "id": "g-pg6",
           "key": "resources",
           "label": "Resources"
         },
         {
+          "id": "g-pg7",
           "key": "contact",
           "label": "Contact"
         }
@@ -263,15 +332,16 @@
     "note": "Business Growth includes setup of up to five initial resources supplied or approved by you, five reusable invoice service items and three inquiry response templates. Consultation scheduling includes one appointment type. Search rankings are not guaranteed.",
     "groups": [
       {
+        "id": "group1",
         "title": "Website Design",
         "rows": [
           {
             "id": "pages",
             "label": "Number of website pages",
             "values": {
-              "f": "1",
-              "p": "4",
-              "g": "7"
+              "f": "{{pages.f}}",
+              "p": "{{pages.p}}",
+              "g": "{{pages.g}}"
             }
           },
           {
@@ -304,6 +374,7 @@
         ]
       },
       {
+        "id": "group2",
         "title": "Content & Messaging",
         "rows": [
           {
@@ -327,6 +398,7 @@
         ]
       },
       {
+        "id": "group3",
         "title": "Features & Functionality",
         "rows": [
           {
@@ -395,6 +467,7 @@
         ]
       },
       {
+        "id": "group4",
         "title": "Business Essentials",
         "rows": [
           {
@@ -436,6 +509,7 @@
         ]
       },
       {
+        "id": "group5",
         "title": "Marketing Materials",
         "rows": [
           {
@@ -468,6 +542,7 @@
         ]
       },
       {
+        "id": "group6",
         "title": "Training & Support",
         "rows": [
           {
@@ -582,14 +657,17 @@
     "summary": "I recommend Squarespace Core for NOVA because it offers the flexibility to grow with your business while remaining simple to manage. Its visual editor makes it easy to update content independently, and its built-in tools and integration options provide a strong foundation for future expansion.",
     "flow": [
       {
+        "id": "node1",
         "title": "Your domain and email",
         "text": "Registered and paid by you"
       },
       {
+        "id": "node2",
         "title": "Squarespace Core",
         "text": "Recommended platform, subscription paid by you"
       },
       {
+        "id": "node3",
         "title": "Client-owned accounts",
         "text": "Your website, domain and accounts belong to you",
         "tone": "jade"
@@ -599,11 +677,13 @@
     "assumption": "The pricing and scope in this proposal assume Squarespace Core. If you would prefer another platform, we can talk through what that changes before we begin.",
     "points": [
       {
+        "id": "point1",
         "icon": "shield",
         "title": "Full Ownership",
         "text": "You own your website, domain and accounts, and you pay your subscriptions directly. I work through separate administrator access."
       },
       {
+        "id": "point2",
         "icon": "edit",
         "title": "Easy to Manage",
         "text": "The visual editor lets you update your own words, photos and business details, and I will show you how to manage your site."
@@ -616,14 +696,17 @@
     "note": "Both available names work well. Availability may change before registration, and a preference is not a commitment.",
     "options": [
       {
+        "id": "domain1",
         "name": "novarecoveryservices.com",
         "status": "taken"
       },
       {
+        "id": "domain2",
         "name": "recoverwithnova.com",
         "status": "available"
       },
       {
+        "id": "domain3",
         "name": "novarecoverysupport.com",
         "status": "available"
       }
@@ -633,11 +716,13 @@
     "title": "Estimated annual costs",
     "items": [
       {
+        "id": "cost1",
         "label": "Squarespace Core",
         "first": 348,
         "following": 348
       },
       {
+        "id": "cost2",
         "label": "Domain",
         "first": {
           "text": "Included*"
@@ -645,6 +730,7 @@
         "following": 20
       },
       {
+        "id": "cost3",
         "label": "Business email",
         "first": {
           "text": "Included*"
@@ -660,31 +746,37 @@
   "timeline": {
     "steps": [
       {
+        "id": "phase1",
         "owner": "you",
         "title": "Start",
         "text": "{{payment.beginPct}}% to begin and the materials I need"
       },
       {
+        "id": "phase2",
         "owner": "katie",
         "title": "Build",
         "text": "Your website is built"
       },
       {
+        "id": "phase3",
         "owner": "you",
         "title": "Review",
         "text": "One consolidated set of feedback per round"
       },
       {
+        "id": "phase4",
         "owner": "katie",
         "title": "Revise",
         "text": "Changes made within your revision rounds"
       },
       {
+        "id": "phase5",
         "owner": "you",
         "title": "Approve",
         "text": "Approve, then pay the remaining {{payment.launchPct}}% before launch"
       },
       {
+        "id": "phase6",
         "owner": "katie",
         "title": "Launch",
         "text": "Launch, then website management training"
@@ -698,10 +790,22 @@
       "days": 30,
       "summary": "After launch, with every package.",
       "items": [
-        "Correcting broken links",
-        "Fixing display or formatting issues",
-        "Correcting form or integration errors",
-        "Fixing original development errors"
+        {
+          "id": "technical-item1",
+          "text": "Correcting broken links"
+        },
+        {
+          "id": "technical-item2",
+          "text": "Fixing display or formatting issues"
+        },
+        {
+          "id": "technical-item3",
+          "text": "Correcting form or integration errors"
+        },
+        {
+          "id": "technical-item4",
+          "text": "Fixing original development errors"
+        }
       ],
       "note": "Covers issues with the original implementation, not third-party outages, subsequent edits or new features."
     },
@@ -710,10 +814,22 @@
       "summary": "Hours included with your package:",
       "rowId": "contentUpdates",
       "items": [
-        "Editing text and service descriptions",
-        "Replacing photos",
-        "Updating business information",
-        "Adding resources to existing pages or making minor design adjustments"
+        {
+          "id": "content-item1",
+          "text": "Editing text and service descriptions"
+        },
+        {
+          "id": "content-item2",
+          "text": "Replacing photos"
+        },
+        {
+          "id": "content-item3",
+          "text": "Updating business information"
+        },
+        {
+          "id": "content-item4",
+          "text": "Adding resources to existing pages or making minor design adjustments"
+        }
       ]
     },
     "ongoing": {
@@ -791,10 +907,22 @@
     "agreement": "I have read this proposal and accept the package, enhancements and terms above.",
     "nextTitle": "What happens next",
     "next": [
-      "I confirm receipt of your acceptance.",
-      "Your {{payment.beginPct}}% payment to begin and the materials I need start the timeline.",
-      "I build, and you give one consolidated set of feedback per round.",
-      "The remaining {{payment.launchPct}}% is paid before launch."
+      {
+        "id": "next1",
+        "text": "I confirm receipt of your acceptance."
+      },
+      {
+        "id": "next2",
+        "text": "Your {{payment.beginPct}}% payment to begin and the materials I need start the timeline."
+      },
+      {
+        "id": "next3",
+        "text": "I build, and you give one consolidated set of feedback per round."
+      },
+      {
+        "id": "next4",
+        "text": "The remaining {{payment.launchPct}}% is paid before launch."
+      }
     ]
   },
   "ui": {
@@ -843,12 +971,106 @@
     "yearlyTitle": "Yearly operating costs",
     "yearlyTag": "Paid by you, not part of the project total",
     "accountTitle": "Direct client accounts",
-    "accountText": "Your Squarespace Core subscription, domain and business email are billed directly to your own accounts, so you keep full ownership from day one.",
+    "accountText": "Your {{meta.platformName}} subscription, domain and business email are billed directly to your own accounts, so you keep full ownership from day one.",
     "timelineBadge": "Estimated: {{weeks}} ({{name}})",
     "timelineBadgeNone": "Estimated: {{range}}",
     "signNeeds": "Please complete the following before accepting:",
     "optionalSupport": "Optional ongoing website support",
     "payBeginNote": "Due to begin, along with the materials I need.",
-    "payLaunchNote": "Due after your approval and before launch."
+    "payLaunchNote": "Due after your approval and before launch.",
+    "siteKicker": "Website Proposal",
+    "preparedLabel": "Prepared",
+    "railSelected": "Selected Package",
+    "railNone": "None yet",
+    "railPlatform": "{{meta.platformName}} recommended",
+    "skipLink": "Skip to the proposal",
+    "brandShort": "NOVA",
+    "indexButton": "Index",
+    "reviewButton": "Review",
+    "structureLabel": "Site structure",
+    "deliveryLabel": "Delivery estimate",
+    "focusLabel": "Core focus",
+    "highlightsLabel": "Highlights",
+    "selectLabel": "Select option",
+    "comparisonLabel": "Comparison",
+    "tierLabel": "Tier",
+    "pagesWebsite": "{{count}}-page website",
+    "packagesAria": "Website packages",
+    "deliverableHeading": "Deliverable",
+    "tableCaption": "Package comparison",
+    "includedSr": "Included",
+    "notIncludedSr": "Not included",
+    "sitemapHeading": "Your pages, laid out",
+    "pageOne": "page",
+    "pageMany": "pages",
+    "weekOne": "week",
+    "weekMany": "weeks",
+    "rangeWord": "to",
+    "clearDomain": "Clear my preference",
+    "enhancementLabel": "Enhancement",
+    "eachWord": "each",
+    "fewerPage": "One fewer page",
+    "morePage": "One more page",
+    "clearSupport": "Clear",
+    "changeLink": "change",
+    "choosePackage": "Choose a package",
+    "noPackageSelected": "No package selected",
+    "yourSelection": "Your selection",
+    "noPackageYet": "No package yet",
+    "websiteLabel": "Website",
+    "enhancementsLabel": "Enhancements",
+    "totalLabel": "One-time total",
+    "webAddress": "Web address",
+    "includedNotCharged": "Already included, not charged",
+    "breakdownLink": "See the breakdown",
+    "investSwitch": "Choose a package to see its investment",
+    "editLink": "edit",
+    "fromSuffix": "(from)",
+    "includedSuffix": ", already included",
+    "quotedSuffix": ", quoted before any work begins",
+    "noneSelected": "None selected",
+    "packageWord": "package",
+    "accountKicker": "Account Transparency",
+    "scheduleLabel": "Payment schedule",
+    "splitWord": "split",
+    "itemHeading": "Item",
+    "firstYearHeading": "First year",
+    "afterHeading": "After",
+    "estimatedTotal": "Estimated total",
+    "youLabel": "You",
+    "phaseLabel": "Phase",
+    "weekLabel": "Week",
+    "daysWord": "days",
+    "perWord": "per",
+    "orWord": ", or ",
+    "noPackageChosen": "No package chosen yet",
+    "chooseBefore": "Choose a package before accepting.",
+    "packageRow": "Package",
+    "noneChosen": "None chosen",
+    "noneWord": "None",
+    "includedRow": "Already included",
+    "noPreference": "No preference yet",
+    "platformLabel": "Platform:",
+    "platformNote": "(recommended, and the basis for this pricing).",
+    "separateCosts": "Separate: estimated yearly costs",
+    "andSupportChosen": "and optional support",
+    "andSupport": "and optional ongoing support",
+    "nameLabel": "Your name",
+    "namePlaceholder": "Full name",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "dateLabel": "Date",
+    "signLabel": "Type your full name to sign",
+    "signButton": "Sign and accept",
+    "printButton": "Print or save as PDF",
+    "needPackage": "choose a package",
+    "needSelection": "fix your selection",
+    "needName": "enter your name",
+    "needEmail": "enter a valid email address",
+    "needDate": "choose a date",
+    "needSignature": "type your name exactly as above to sign",
+    "needAgree": "tick the agreement box",
+    "extraPageOne": "{{count}} additional page",
+    "extraPageMany": "{{count}} additional pages"
   }
 }

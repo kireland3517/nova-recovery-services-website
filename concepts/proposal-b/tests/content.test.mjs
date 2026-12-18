@@ -19,7 +19,9 @@ test('every row has a value for every package', () => {
 
 test('quantities and eligibility match nova-proposal-updated.md', () => {
   const v = (id) => Object.values(row(id).values);
-  assert.deepEqual(v('pages'), ['1', '4', '7']);
+  /* page counts are derived from each package's page list, so they cannot drift apart */
+  assert.deepEqual(v('pages'), ['{{pages.f}}', '{{pages.p}}', '{{pages.g}}']);
+  assert.deepEqual(c.packages.map(p => p.pages.length), [1, 4, 7]);
   assert.deepEqual(v('training'), ['30 minutes', '60 minutes', '90 minutes']);
   assert.deepEqual(v('revisions'), ['1', '2', '2']);
   assert.deepEqual(v('contentUpdates'), ['None', '1 hour within 30 days', '3 hours within 90 days']);

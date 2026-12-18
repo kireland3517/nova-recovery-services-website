@@ -8,13 +8,13 @@ window.Fixtures = (function () {
       c.sections[1].headline = 'Three considered ways to bring NOVA online, each one sized to match where your practice is today and where you hope it will be next year.';
       c.packages[0].name = 'Foundation Starter Edition';
       c.packages[0].description += ' Designed for people who are just starting out and want a polished page they can share with referral partners, colleagues and community contacts straight away, without learning anything technical first.';
-      c.packages[1].highlights.push('A seventh highlight line that is intentionally much longer than the others so the card has to grow taller without clipping anything');
+      c.packages[1].highlights.push({ id: 'p-long', text: 'A seventh highlight line that is intentionally much longer than the others so the card has to grow taller without clipping anything' });
       c.packages[2].name = 'Business Growth and Organizational Outreach';
       c.enhancements.items[1].name = 'Business card design with QR code, including print-ready files for two professional print shops';
       c.enhancements.items[4].name = 'Professional email signature, set up and tested in your two most-used email apps';
       c.domains.options[1].name = 'recoverwithnovarecoveryservicesonline.com';
       c.comparison.groups.flatMap(g => g.rows).find(r => r.id === 'descriptions').values.p = 'Collaborative writing, with two rounds of reviewing every page together';
-      c.support.technical.items.push('Adjusting how a page looks after the original build when something is clearly broken');
+      c.support.technical.items.push({ id: 'technical-long', text: 'Adjusting how a page looks after the original build when something is clearly broken' });
       c.terms[3].text += ' ' + c.terms[3].text;
     },
     short(c) {
