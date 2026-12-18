@@ -48,9 +48,11 @@ Drafts and version history are already stored per proposal (`proposal_id`), with
 
 Only code changes need a deployment: `node deploy.mjs` in `server/`, with settings in `server/.local/deploy.json` (not in Git). That folder is bound to the `nova` sign-in of the `cf` tool (`cf auth activate nova`). `npm start` still runs a separate practice copy on your computer. It does not share data with the online one.
 
-## Test copy
+## Fallback from the first deployment
 
-`proposal-editor-test` and `nova-proposal-test` are a second pair of sites with their own database, used to try code changes without touching your history. Same sign-in rule. Deploy to it with `NOVA_SETTINGS=.local/deploy.test.json node deploy.mjs`.
+An earlier copy of NOVA (Workers `nova-proposal` and `nova-proposal-admin`, database `nova-proposal`) is still in the original personal account. It refuses every visitor and does not receive your edits, so it only holds your work as it was on 18 December 2026. Delete it once you are happy with the new editor.
+
+The test copy used to check the hosted version has been deleted.
 
 ## Not switched on
 
