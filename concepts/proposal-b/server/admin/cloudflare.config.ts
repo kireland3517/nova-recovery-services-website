@@ -21,6 +21,7 @@ export default defineConfig({
 			TEAM_DOMAIN: bindings.text(real || local?.issuer || ""),
 			POLICY_AUD: bindings.text(process.env.NOVA_POLICY_AUD || local?.audience || ""),
 			ALLOWED_EMAILS: bindings.text(process.env.NOVA_ALLOWED_EMAILS || local?.email || ""),
+			PUBLIC_URL: bindings.text(process.env.NOVA_PUBLIC_URL || (local ? "http://127.0.0.1:8788/" : "")),
 			LOCAL_JWKS: bindings.text(local ? JSON.stringify({ keys: [local.publicKey] }) : ""),
 		},
 	},

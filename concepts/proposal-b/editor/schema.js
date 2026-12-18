@@ -65,18 +65,39 @@
   const TOKENS = {
     'Color palette': [['--deep-slate-ink', 'Headings', 'color'], ['--deep-slate', 'Body text', 'color'], ['--cerulean', 'Links and labels', 'color'], ['--turquoise-deep', 'Button fill', 'color'], ['--turquoise-tint', 'Button text and tint', 'color'], ['--turquoise', 'Accent bars', 'color'], ['--linen', 'Page background', 'color'], ['--border-hairline', 'Borders', 'color']],
     'Type styles': [['--display-lg', 'Page headline', 'type'], ['--headline-lg', 'Section headline', 'type'], ['--headline-md', 'Subheading', 'type'], ['--title-lg', 'Card title', 'type'], ['--body-lg', 'Lead text', 'type'], ['--body-md', 'Body text', 'type']],
-    'Navigation': [['--rail', 'Panel width', 200, 380], ['--bw-accent', 'Current-item marker', 0, 8]],
-    'Spacing': [['--page-margin', 'Page side margin', 0, 96], ['--g-sm', 'Small', 0, 32], ['--g-md', 'Medium', 4, 48], ['--g-lg', 'Large', 8, 64], ['--g-xl', 'Extra large', 12, 96], ['--section', 'Between sections', 24, 160], ['--content', 'Content width', 640, 1280]],
+    'Navigation': [['--bw-accent', 'Current-item marker', 0, 8]],
+    'Spacing': [['--g-sm', 'Small', 0, 32], ['--g-md', 'Medium', 4, 48], ['--g-lg', 'Large', 8, 64], ['--g-xl', 'Extra large', 12, 96]],
     'Borders and corners': [['--bw', 'Border width', 0, 4], ['--r-sm', 'Button corners', 0, 16], ['--r', 'Other corners', 0, 16]],
   };
+  /* Page Layout: a length is a number (pixels), 'Npx' or 'N%'. Leaving one unset means automatic. */
+  const LAYOUT = [
+    ['--layout-mode', 'Layout', 'choice', [['constrained', 'Constrained width'], ['full', 'Full width']]],
+    ['--content-width', 'Main content width', 'len', { px: [320, 2400], '%': [30, 100] }],
+    ['--content', 'Maximum content width', 'len', { px: [640, 2400], '%': [40, 100] }],
+    ['--content-align', 'Content alignment', 'choice', [['left', 'Left'], ['center', 'Center'], ['right', 'Right']]],
+    ['--page-margin-left', 'Left page margin', 'len', { px: [0, 200], '%': [0, 15] }],
+    ['--page-margin-right', 'Right page margin', 'len', { px: [0, 200], '%': [0, 15] }],
+    ['--sec-px', 'Section padding, sides', 'len', { px: [0, 160], '%': [0, 10] }],
+    ['--sec-py', 'Section padding, top and bottom', 'len', { px: [0, 160], '%': [0, 10] }],
+    ['--section', 'Section spacing', 'len', { px: [0, 200], '%': [0, 10] }],
+    ['--rail', 'Navigation width', 'len', { px: [200, 480], '%': [12, 35] }],
+    ['--nav-gap', 'Gap between navigation and content', 'len', { px: [0, 200], '%': [0, 15] }],
+  ];
+  /* settings saved by the first release that the panel no longer shows */
+  const OLD_TOKENS = [['--page-margin', 'Page side margin', 0, 96]];
   const TYPE_DEFAULTS = {
     '--display-lg': [300, 52, 56, 'Urbanist'], '--headline-lg': [400, 36, 42, 'Urbanist'], '--headline-md': [500, 24, 30, 'Urbanist'],
     '--title-lg': [600, 20, 26, 'Urbanist'], '--body-lg': [400, 17, 27, 'Figtree'], '--body-md': [400, 15, 24, 'Figtree'],
   };
 
   function tokenCss(name, value) {
-    const def = Object.values(TOKENS).flat().find(t => t[0] === name);
+    const def = [...Object.values(TOKENS).flat(), ...LAYOUT, ...OLD_TOKENS].find(t => t[0] === name);
     if (!def) return null;
+    if (def[2] === 'choice') return def[3].some(o => o[0] === value) ? value : null;
+    if (def[2] === 'len') {
+      const m = typeof value === 'number' ? [0, value, 'px'] : typeof value === 'string' && value.match(/^(\d{1,4}(?:\.\d{1,2})?)(px|%)$/);
+      return m ? num(def[3][m[2]][0], def[3][m[2]][1], m[2])(m[1]) : null;
+    }
     if (def[2] === 'color') return hex(value);
     if (def[2] === 'type') {
       if (!Array.isArray(value) || value.slice(0, 3).some(n => typeof n !== 'number')) return null;
@@ -89,7 +110,11 @@
 
   /* styles = { global:{token:value}, elements:{key:{layer:{prop:value}}}, order:{parentId:[childIds]} } -> safe CSS */
   function styleCss(styles) {
-    const root = Object.entries(styles.global || {}).map(([k, v]) => [k, tokenCss(k, v)]).filter(x => x[1] != null);
+    const root = Object.entries(styles.global || {}).map(([k, v]) => [k, tokenCss(k, v)]).filter(x => x[1] != null && x[0] !== '--content-align' && x[0] !== '--layout-mode');
+    const align = tokenCss('--content-align', styles.global?.['--content-align']);
+    if (align) root.push(['--content-ml', align === 'left' ? '0' : 'auto'], ['--content-mr', align === 'right' ? '0' : 'auto']);
+    /* last, so full width wins over any saved widths without deleting them */
+    if (styles.global?.['--layout-mode'] === 'full') root.push(['--content', 'none'], ['--content-width', '100%']);
     let out = root.length ? `:root{${root.map(([k, v]) => `${k}:${v}`).join(';')}}` : '';
     const entries = Object.entries(styles.elements || {}).filter(([k]) => KEY_RE.test(k)).sort((a, b) => (b[0][0] === '*') - (a[0][0] === '*'));
     const target = k => (k[0] === '*' ? `[data-kind="${k.slice(1)}"]` : `[data-el="${k}"]`);
@@ -229,5 +254,5 @@
     return [errors, [...new Set(warnings)]];
   }
 
-  return { BLOCK_TYPES, LINK, FONTS, LAYERS, KEY_RE, PROPS, TOKENS, TYPE_DEFAULTS, LOCKED_SECTIONS, REQUIRED_TERMS, styleCss, cleanStyles, tokenCss, contrast, validate, imageSrc };
+  return { BLOCK_TYPES, LINK, FONTS, LAYERS, KEY_RE, PROPS, TOKENS, LAYOUT, TYPE_DEFAULTS, LOCKED_SECTIONS, REQUIRED_TERMS, styleCss, cleanStyles, tokenCss, contrast, validate, imageSrc };
 });

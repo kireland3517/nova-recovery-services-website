@@ -56,3 +56,17 @@ test('contract sections cannot be hidden through styling either', () => {
   const [errors] = S.validate(load(), { elements: { 'acceptance/div.acc': { all: { hidden: true } } } });
   assert.equal(errors.length, 1);
 });
+
+test('page layout values are checked, and older saved widths still work', () => {
+  const S = createRequire(import.meta.url)('../editor/schema.js');
+  assert.equal(S.tokenCss('--content-width', '80%'), '80%');
+  assert.equal(S.tokenCss('--content', '1440px'), '1440px');
+  assert.equal(S.tokenCss('--content', 920), '920px', 'numbers saved by the first release');
+  assert.equal(S.tokenCss('--page-margin', 40), '40px');
+  for (const bad of ['9999px', '10%', '50vw', 'calc(1px)', '80%;}body{display:none', '']) assert.equal(S.tokenCss('--content-width', bad), null, bad);
+  assert.equal(S.tokenCss('--content-align', 'justify'), null);
+  const full = S.styleCss({ global: { '--content': '1200px', '--layout-mode': 'full', '--content-align': 'right' } });
+  assert.ok(full.indexOf('--content:none') > full.indexOf('--content:1200px'), 'full width wins without deleting the saved width');
+  assert.match(full, /--content-mr:0/);
+  assert.match(full, /--content-ml:auto/);
+});

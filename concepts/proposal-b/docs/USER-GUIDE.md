@@ -27,6 +27,23 @@ Press Ctrl+C in the terminal to stop.
 
 **Global design** holds page-wide colors, type and spacing. **Desktop**, **Tablet** and **Mobile** change the preview width. **Preview** lets you click around as a visitor would.
 
+## Page layout
+
+Choose **Global design**, then **Page Layout** at the top. You can set the content width and its maximum, full or constrained width, left, center or right alignment, page margins, section padding and spacing, navigation width and the gap beside it. Pick px or % next to a number, or Auto to go back to the default. The preview changes as you type. Save draft, then Review and publish, as usual.
+
+By default the content fills the window up to 1440px, with 32 to 48px at each side. Width, margin and navigation settings apply to screens 1024px and wider; phones and tablets keep their own layout.
+
+## Preview sizes
+
+- The buttons above the preview set a screen size. **Width** and **Height** take any size you like, from 320 to 2560 wide.
+- **Fit to window** previews at the size of the space you have.
+- **Zoom** only makes the picture bigger or smaller. It never changes the layout.
+- **Layers panel** and **Properties panel** hide either side.
+- **Full-screen preview** shows only the proposal. Press Esc to return.
+- **Open published proposal** opens what visitors see.
+
+Text can wrap very slightly differently between computers and browsers, so look at the published page once after a big change.
+
 ## Add text, pictures, buttons and dividers
 
 1. Select a section, or a column inside one.

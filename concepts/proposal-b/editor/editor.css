@@ -3,7 +3,7 @@
 @font-face{font-family:"Figtree";src:url("../fonts/Figtree-var-latin.woff2") format("woff2");font-weight:300 900;font-display:swap}
 :root{--ink:#1c1d21;--mid:#5d6068;--line:#dcdde1;--well:#f1f2f4;--stage:#e4e5e8;--sel:#6d35e0;--bad:#a4161a;--warn:#8a5300}
 *{box-sizing:border-box;margin:0}
-body{font:13px/1.45 "Figtree",system-ui,sans-serif;color:var(--ink);height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:#fff;overflow:hidden}
+body{font:13px/1.45 "Figtree",system-ui,sans-serif;color:var(--ink);height:100vh;display:flex;flex-direction:column;background:#fff;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;min-height:28px;cursor:pointer}
 button:hover:not(:disabled):not([aria-pressed=true]){background:var(--well)}
@@ -23,10 +23,12 @@ textarea{resize:vertical;min-height:54px;field-sizing:content}
 .grp{display:flex;gap:4px}.grp.end{margin-left:auto}
 .wid{display:flex;align-items:center;gap:6px;color:var(--mid)}.wid input{width:110px;padding:0;border:0}.wid output{width:46px;font-variant-numeric:tabular-nums}
 .stat{color:var(--mid);font-size:12px}.stat b{color:var(--warn);font-weight:600}
-.work{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;min-height:0}
+.work{display:grid;flex:1;grid-template-columns:var(--lw,240px) minmax(0,1fr) var(--rw,300px);grid-template-rows:minmax(0,1fr);min-height:0}
+.no-left{--lw:0px}.no-right{--rw:0px}.no-left .left,.no-right .right{visibility:hidden;border:0}
 .left,.right{overflow:auto;min-height:0;background:#fff}
 .left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}
-.stage{background:var(--stage);overflow:hidden;position:relative;min-height:0}
+.stage{background:var(--stage);overflow:auto;position:relative;min-height:0;min-width:0}
+#canvas{position:relative;overflow:hidden;min-width:100%;min-height:100%}
 .shot{position:absolute;top:12px;transform-origin:top left;box-shadow:0 1px 8px rgba(0,0,0,.14);background:#fff}
 .shot iframe{border:0;display:block;width:100%;height:100%}
 .tabs{display:flex;gap:4px;padding:8px;position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
@@ -71,7 +73,7 @@ dialog::backdrop{background:rgba(20,20,30,.4)}
 table{width:100%;border-collapse:collapse;font-size:12px}
 th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .acts{display:flex;gap:6px;justify-content:flex-end;position:sticky;bottom:0;background:#fff;padding:8px 0 0}
-@media(max-width:1000px){.work{grid-template-columns:180px minmax(0,1fr) 250px}.wid{display:none}}
+@media(max-width:1000px){.work{--lw:180px;--rw:250px}.work.no-left{--lw:0px}.work.no-right{--rw:0px}}
 .scope{display:flex;flex-direction:column;gap:6px;background:var(--well);border-radius:8px;padding:8px}
 .crop{display:flex;flex-direction:column;gap:8px}
 .crop canvas{width:100%;max-height:46vh;object-fit:contain;background:var(--stage);border-radius:8px;cursor:grab;touch-action:none}
@@ -82,3 +84,17 @@ th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertic
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #6d35e0;outline-offset:1px}
 .skip{position:absolute;left:-999px;top:0;z-index:50;background:#fff;padding:8px 12px}
 .skip:focus{left:8px;top:8px}
+
+.btn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:0 10px;min-height:28px;color:var(--ink);text-decoration:none}
+.btn[hidden]{display:none}
+.views{padding-top:5px;padding-bottom:5px}
+.wid input{width:68px}.wid select{width:74px}
+.info{color:var(--mid);font-size:12px;font-variant-numeric:tabular-nums}
+.len{display:grid;grid-template-columns:minmax(0,1fr) 62px 20px;gap:6px;align-items:center}
+.len.set .rs,.f.set .rs{visibility:visible}
+.len .rs{border:0;padding:0;min-height:20px;color:var(--sel);visibility:hidden}
+.lay>label{display:block;color:var(--mid);margin-bottom:2px}.lay.set>label{color:var(--sel);font-weight:600}
+.fullview .proto,.fullview .bar,.fullview .left,.fullview .right,.fullview .skip{display:none}
+.fullview .work{grid-template-columns:minmax(0,1fr)}
+#exitFull{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#exitFull[hidden]{display:none}

@@ -210,6 +210,7 @@
     d.addEventListener('submit', e => { if (mode === 'edit') { e.preventDefault(); e.stopPropagation(); } }, true);
     d.addEventListener('keydown', hotkeys);
     d.addEventListener('keydown', escUp);
+    d.addEventListener('keydown', e => { if (e.key === 'Escape') fullView(false); });
     observer = new frame.contentWindow.MutationObserver(() => { observer.disconnect(); decorate(); observer.observe(d.body, { childList: true, subtree: true }); });
     paint(); left(); right(); status();
   }
@@ -361,9 +362,60 @@
     setTimeout(() => panel.querySelector(next)?.focus(), 30);
   });
 
+  /* measured in the preview, to start from when a unit is chosen */
+  function measured(name) {
+    const d = frame.contentDocument, w = frame.contentWindow, cs = q => w.getComputedStyle(d.querySelector(q));
+    const px = {
+      '--content-width': () => d.querySelector('.docin').offsetWidth, '--content': () => 1440,
+      '--page-margin-left': () => parseFloat(cs('#doc').paddingLeft), '--page-margin-right': () => parseFloat(cs('#doc').paddingRight),
+      '--sec-px': () => parseFloat(cs('.sec').paddingLeft), '--sec-py': () => parseFloat(cs('.sec').paddingBottom),
+      '--section': () => parseFloat(cs('.docin').rowGap), '--rail': () => d.querySelector('.rail').offsetWidth || 260, '--nav-gap': () => parseFloat(cs('.shell').columnGap) || 0,
+    }[name]();
+    return Math.round(px);
+  }
+  function layoutRow([name, label, type, opt]) {
+    const g = doc.styles.global, v = g[name], set_ = v != null, rs = `<button class="rs" data-rt="${name}" aria-label="Reset ${esc(label)}" title="Reset">↺</button>`;
+    const off = g['--layout-mode'] === 'full' && (name === '--content' || name === '--content-width');
+    if (type === 'choice') {
+      const now = v ?? (name === '--content-align' ? 'center' : 'constrained');
+      return `<div class="lay${set_ ? ' set' : ''}"><label for="l${name}">${esc(label)}</label><div class="len"><select id="l${name}" data-choice="${name}" style="grid-column:1/3">${opt.map(([val, t]) => `<option value="${val}"${now === val ? ' selected' : ''}>${t}</option>`).join('')}</select>${rs}</div></div>`;
+    }
+    const m = typeof v === 'number' ? [0, v, 'px'] : String(v ?? '').match(/^([\d.]+)(px|%)$/), unit = m ? m[2] : '', [min, max] = opt[unit || 'px'];
+    return `<div class="lay${set_ ? ' set' : ''}"><label for="l${name}">${esc(label)}</label><div class="len"><input id="l${name}" type="number" data-len="${name}" min="${min}" max="${max}" value="${esc(m ? m[1] : '')}" placeholder="Auto" ${off ? 'disabled' : ''}><select data-unit="${name}" aria-label="${esc(label)} unit" ${off ? 'disabled' : ''}>${[['', 'Auto'], ['px', 'px'], ['%', '%']].map(([u, t]) => `<option value="${u}"${unit === u ? ' selected' : ''}>${t}</option>`).join('')}</select>${rs}</div></div>`;
+  }
+  const layoutPanel = () => `<details data-k="g-layout" open><summary>Page Layout</summary><div><p class="hint">Width, margins and navigation apply to screens 1024px and wider. Phones and tablets keep their own layout. Auto is the default.</p>${S.LAYOUT.map(layoutRow).join('')}<p class="hint">Percentages are of the space beside the navigation; navigation width is a share of the screen.</p></div></details>`;
+  function setLayout(name, value) {
+    if (value == null) delete doc.styles.global[name];
+    else if (S.tokenCss(name, value) != null) doc.styles.global[name] = value;
+    else return left();
+    commit();
+  }
+  /* the preview follows while typing; the change is saved when the field is left or Enter is pressed */
+  $('#left').addEventListener('input', e => {
+    const name = e.target.dataset.len; if (!name) return;
+    const value = e.target.value + ($(`#left [data-unit="${name}"]`).value || 'px');
+    if (S.tokenCss(name, value) == null) return;
+    $('#editorCss', frame.contentDocument).textContent = S.styleCss({ ...doc.styles, global: { ...doc.styles.global, [name]: value } });
+  });
+  $('#left').addEventListener('change', e => {
+    const t = e.target.dataset;
+    if (t.choice) return setLayout(t.choice, e.target.value === (t.choice === '--content-align' ? 'center' : 'constrained') ? null : e.target.value);
+    if (t.len) return setLayout(t.len, e.target.value === '' ? null : e.target.value + ($(`#left [data-unit="${t.len}"]`).value || 'px'));
+    if (!t.unit) return;
+    const unit = e.target.value, def = S.LAYOUT.find(x => x[0] === t.unit)[3];
+    if (!unit) return setLayout(t.unit, null);
+    const d = frame.contentDocument, whole = t.unit === '--rail' ? frame.contentWindow.innerWidth : d.querySelector('#doc').clientWidth;
+    const start = unit === 'px' ? measured(t.unit) : Math.round(measured(t.unit) / whole * 100);
+    setLayout(t.unit, Math.max(def[unit][0], Math.min(def[unit][1], start)) + unit);
+  });
+  function openLayout() {
+    tab = 'design'; $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === 'design'));
+    if ($('.work').classList.contains('no-left')) $('#tLeft').click();
+    left(); setTimeout(() => $('#left summary')?.focus(), 40);
+  }
   function designPanel(box) {
     const g = doc.styles.global, cs = frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement);
-    box.innerHTML = '<div class="pane"><p class="hint">Changes apply to the whole proposal. The approved design is the default.</p>' + Object.entries(S.TOKENS).map(([group, list], gi) => `<details ${gi === 0 ? 'open' : ''}><summary>${esc(group)}</summary><div>${list.map(([name, label, type, max]) => {
+    box.innerHTML = '<div class="pane"><p class="hint">Changes apply to the whole proposal. The approved design is the default.</p>' + layoutPanel() + Object.entries(S.TOKENS).map(([group, list], gi) => `<details ${gi === -1 ? 'open' : ''}><summary>${esc(group)}</summary><div>${list.map(([name, label, type, max]) => {
       const set_ = g[name] != null, rs = `<button class="rs" data-rt="${name}" title="Reset">↺</button>`;
       if (type === 'color') { const v = g[name] || cs.getPropertyValue(name).trim(); return `<div class="f${set_ ? ' set' : ''}"><label>${esc(label)}</label><input type="color" data-tok="${name}" value="${esc(v)}" aria-label="${esc(label)}">${rs}</div>`; }
       if (type === 'type') { const v = g[name] || S.TYPE_DEFAULTS[name]; return `<div class="f${set_ ? ' set' : ''}"><label>${esc(label)}</label><span></span>${rs}</div><div class="row" data-type="${name}">${['Weight', 'Size', 'Line'].map((n, i) => `<input style="width:62px" type="number" data-ti="${i}" value="${esc(v[i])}" aria-label="${esc(label)} ${n}" title="${n}">`).join('')}<select data-ti="3" aria-label="${esc(label)} font">${Object.keys(S.FONTS).map(f => `<option${v[3] === f ? ' selected' : ''}>${f}</option>`).join('')}</select></div>`; }
@@ -474,8 +526,9 @@
     const globalNum = (tok, label, min, max) => `<div class="f${doc.styles.global[tok] != null ? ' set' : ''}"><label>${label}</label><input type="number" min="${min}" max="${max}" data-gtok="${tok}" value="${esc(doc.styles.global[tok] ?? parseFloat(frame.contentWindow.getComputedStyle(frame.contentDocument.documentElement).getPropertyValue(tok)))}" aria-label="${label}"><button class="rs" data-gr="${tok}" title="Reset">↺</button></div>`;
 
     const where = `<div class="scope">${choose('alike', 'Change', [['one', 'Only this one'], ['all', `Every ${labelOf(el).split(':')[0].toLowerCase()} like it (${likeIt(el)})`]], alike ? 'all' : 'one')}${choose('scope', 'On', [['all', 'All screen sizes'], ['tablet', 'Tablet and phone only'], ['mobile', 'Phone only']], scope)}${canState ? choose('state', 'When', [['', 'Normal'], ['hover', 'Pointer is over it'], ...(isLink ? [['current', 'It is the section being read']] : [])], state) : ''}</div>`;
-    const special = el.matches('.rail,.rail-in,.shell') ? group('Navigation panel', globalNum('--rail', 'Panel width', 200, 380) + globalNum('--bw-accent', 'Current marker', 0, 8) + '<p class="hint">The panel stays fixed while the page scrolls. Below 1024px it becomes the phone header and menu.</p>', true)
-      : el.matches('.docin,#doc') ? group('Page', globalNum('--content', 'Content width', 640, 1280) + globalNum('--page-margin', 'Side margin', 0, 96) + globalNum('--section', 'Section spacing', 24, 160), true) : '';
+    const toLayout = '<button data-openlayout>Open Page Layout</button>';
+    const special = el.matches('.rail,.rail-in,.shell') ? group('Navigation panel', toLayout + globalNum('--bw-accent', 'Current marker', 0, 8) + '<p class="hint">Width and gap are under Global design, Page Layout. The panel stays fixed while the page scrolls.</p>', true)
+      : el.matches('.docin,#doc') ? group('Page', toLayout + '<p class="hint">Content width, margins and spacing are under Global design, Page Layout.</p>', true) : '';
     const typography = group('Typography',
       o('fontFamily', 'Font', Object.keys(S.FONTS).map(f => [f, f])) + n('fontSize', 'Size', px(comp.fontSize)) + o('fontWeight', 'Weight', [['300', 'Light'], ['400', 'Regular'], ['500', 'Medium'], ['600', 'Semibold'], ['700', 'Bold']]) +
       n('lineHeight', 'Line height', Math.round(parseFloat(comp.lineHeight) / parseFloat(comp.fontSize) * 100) / 100 || 'auto', 0.05) + n('letterSpacing', 'Letter spacing', px(comp.letterSpacing) === 'auto' ? 0 : px(comp.letterSpacing), 0.25) +
@@ -581,6 +634,7 @@
   R.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset; if (b.closest('summary')) e.preventDefault();
+    if (d.openlayout != null) return openLayout();
     if (d.pick) return select(d.pick);
     if (d.addblock) return addBlock(d.addblock);
     if (d.blockdel != null) return removeBlock();
@@ -667,19 +721,61 @@
     if (up) { e.preventDefault(); select(up); }
   }
   /* ---------- toolbar ---------- */
-  let width = 1280;
-  function setWidth(w) {
-    width = w; $('#width').value = w; $('#widthOut').textContent = w + 'px';
-    $$('[data-w]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === w));
+  /* The preview is a real window of the chosen size (width x height). Zoom only scales the picture of it,
+     so breakpoints and layout are the same at every zoom level. */
+  let view = { w: 1440, h: 900, zoom: 'fit', fit: false };
+  const heightFor = w => (w <= 480 ? 844 : w <= 900 ? 1180 : w <= 1200 ? 768 : w <= 1680 ? 900 : w <= 2200 ? 1080 : 1440);
+  function fit() {
+    const st = $('#stage'), canvas = $('#canvas'), shot = $('#shot'), gap = document.body.classList.contains('fullview') ? 0 : 12;
+    canvas.style.width = canvas.style.height = '0px';
+    const sw = st.clientWidth, sh = st.clientHeight;
+    if (view.fit) { view.w = Math.max(320, Math.min(2560, sw - 2 * gap)); view.h = Math.max(320, sh - 2 * gap); }
+    const k = view.fit ? Math.min(1, (sw - 2 * gap) / view.w) : view.zoom === 'fit' ? Math.min(1, (sw - 2 * gap) / view.w, (sh - 2 * gap) / view.h) : +view.zoom;
+    const cw = Math.max(sw, view.w * k + 2 * gap), ch = Math.max(sh, view.h * k + 2 * gap);
+    Object.assign(canvas.style, { width: cw + 'px', height: ch + 'px' });
+    Object.assign(shot.style, { width: view.w + 'px', height: view.h + 'px', transform: `scale(${k})`, left: (cw - view.w * k) / 2 + 'px', top: gap + 'px' });
+    if (document.activeElement !== $('#width')) $('#width').value = view.w;
+    if (document.activeElement !== $('#height')) $('#height').value = view.h;
+    $('#zoom').value = view.fit ? '1' : view.zoom; $('#zoom').disabled = view.fit;
+    $('#viewInfo').textContent = `${view.w} × ${view.h}, shown at ${Math.round(k * 100)}%`;
+    $$('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === 'fit' ? view.fit : !view.fit && +b.dataset.w === view.w));
+  }
+  function setWidth(w) { view = w === 'fit' ? { ...view, fit: true } : { ...view, fit: false, w: +w, h: heightFor(+w) }; fit(); }
+  addEventListener('resize', fit);
+  new ResizeObserver(() => fit()).observe($('#stage'));
+  $$('[data-w]').forEach(b => b.onclick = () => setWidth(b.dataset.w));
+  for (const [id, key, min, max] of [['width', 'w', 320, 2560], ['height', 'h', 320, 2000]]) {
+    $('#' + id).onchange = e => {
+      const v = Math.round(Math.max(min, Math.min(max, +e.target.value || view[key])));
+      view = { ...view, fit: false, [key]: v, ...(key === 'w' ? { h: heightFor(v) } : {}) };
+      e.target.value = v; fit();
+    };
+  }
+  $('#zoom').onchange = e => { view.zoom = e.target.value; fit(); };
+  for (const [btn, cls] of [['#tLeft', 'no-left'], ['#tRight', 'no-right']]) {
+    $(btn).onclick = () => { const off = $('.work').classList.toggle(cls); $(btn).setAttribute('aria-pressed', !off); };
+  }
+
+  /* full-screen preview: only the proposal, as a visitor would use it */
+  let before = null;
+  function fullView(on) {
+    if (on === !!before) return;
+    document.body.classList.toggle('fullview', on); $('#exitFull').hidden = !on;
+    if (on) {
+      before = { view, mode };
+      view = { ...view, fit: true }; setMode('view'); $('#exitFull').focus();
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      view = before.view; setMode(before.mode); before = null; $('#full').focus();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    }
     fit();
   }
-  function fit() {
-    const st = $('#stage'), shot = $('#shot'), k = Math.min(1, (st.clientWidth - 24) / width);
-    Object.assign(shot.style, { width: width + 'px', height: (st.clientHeight - 24) / k + 'px', transform: `scale(${k})`, left: Math.max(12, (st.clientWidth - width * k) / 2) + 'px' });
-  }
-  addEventListener('resize', fit);
-  $$('[data-w]').forEach(b => b.onclick = () => setWidth(+b.dataset.w));
-  $('#width').oninput = e => setWidth(+e.target.value);
+  $('#full').onclick = () => fullView(true); $('#exitFull').onclick = () => fullView(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') fullView(false); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) fullView(false); });
+  call('/api/session').then(x => { if (x.publicUrl) { $('#openPub').href = x.publicUrl; $('#openPub').hidden = false; } }).catch(() => {});
+  setWidth(1440);
   function setMode(m) {
     mode = m; $('#mEdit').setAttribute('aria-pressed', m === 'edit'); $('#mView').setAttribute('aria-pressed', m === 'view');
     frame.contentDocument.body.classList.toggle('editing', m === 'edit'); mark(); right();
@@ -815,7 +911,7 @@
     catch (err) { msg.innerHTML = `<div class="msg bad">Not imported. ${esc(err.message)}</div>`; }
   });
 
-  setWidth(1280);
+
   window.__editor = { backup, restoreBackup, lowContrast, save, state: () => ({ doc, db, selected, rev }) };   /* used by the browser checks */
   /* start last: the preview may already have loaded while the content file was being fetched */
   frame.addEventListener('load', ready);

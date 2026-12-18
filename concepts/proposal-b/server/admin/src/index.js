@@ -33,7 +33,7 @@ async function api(request, env, url, who) {
   if (writing && (request.headers.get('origin') !== url.origin || request.headers.get('x-nova-editor') !== '1')) return bad(403, 'This request did not come from the editor.');
   await store.seed(db, defaults);
 
-  if (method === 'GET' && path === '/api/session') return json({ email: who.email });
+  if (method === 'GET' && path === '/api/session') return json({ email: who.email, publicUrl: env.PUBLIC_URL || '' });
   if (method === 'GET' && path === '/api/draft') return json(await store.draft(db, defaults));
   if (method === 'GET' && path === '/api/versions') return json(await store.versions(db));
   let m = path.match(/^\/api\/versions\/(\d{1,9})$/);

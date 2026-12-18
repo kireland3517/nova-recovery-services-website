@@ -14,24 +14,32 @@
 <header class="bar">
   <strong class="title">NOVA proposal</strong>
   <div class="grp"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
-  <div class="grp seg" role="group" aria-label="Preview width">
-    <button data-w="1280">Desktop</button><button data-w="820">Tablet</button><button data-w="390">Mobile</button>
-  </div>
-  <label class="wid">Width <input id="width" type="range" min="320" max="1440" step="10"><output id="widthOut"></output></label>
   <div class="grp seg" role="group" aria-label="Mode"><button id="mEdit" aria-pressed="true">Edit</button><button id="mView" aria-pressed="false">Preview</button></div>
   <p class="stat" id="status" role="status"></p>
-  <div class="grp end"><button id="history">History</button><button id="files">Backup</button><button id="save">Save draft</button><button id="publish" class="primary">Review and publish</button></div>
+  <div class="grp end"><a class="btn" id="openPub" target="_blank" rel="noopener" hidden>Open published proposal</a><button id="history">History</button><button id="files">Backup</button><button id="save">Save draft</button><button id="publish" class="primary">Review and publish</button></div>
 </header>
+<div class="bar views">
+  <button id="tLeft" aria-pressed="true">Layers panel</button>
+  <div class="grp seg" role="group" aria-label="Preview width">
+    <button data-w="390">Mobile</button><button data-w="820">Tablet</button><button data-w="1024">1024</button><button data-w="1440">1440</button><button data-w="1920">1920</button><button data-w="2560">2560</button><button data-w="fit">Fit to window</button>
+  </div>
+  <label class="wid">Width <input id="width" type="number" min="320" max="2560" step="1"></label>
+  <label class="wid">Height <input id="height" type="number" min="320" max="2000" step="1"></label>
+  <label class="wid">Zoom <select id="zoom"><option value="fit">Fit</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select></label>
+  <output id="viewInfo" class="info"></output>
+  <div class="grp end"><button id="full">Full-screen preview</button><button id="tRight" aria-pressed="true">Properties panel</button></div>
+</div>
 <div class="work">
   <aside class="left" aria-label="Sections and layers">
     <div class="tabs"><button data-l="layers" aria-pressed="true">Layers</button><button data-l="design" aria-pressed="false">Global design</button></div>
     <div id="left"></div>
   </aside>
   <main class="stage" id="stage">
-    <div class="shot" id="shot"><iframe id="frame" title="Live proposal preview" src="../index.html"></iframe></div>
+    <div id="canvas"><div class="shot" id="shot"><iframe id="frame" title="Live proposal preview" src="../index.html"></iframe></div></div>
   </main>
   <aside class="right" aria-label="Properties"><div id="right" tabindex="-1"></div></aside>
 </div>
+<button id="exitFull" class="primary" hidden>Exit full-screen preview (Esc)</button>
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <script src="../logic.js"></script>
 <script src="schema.js"></script>
