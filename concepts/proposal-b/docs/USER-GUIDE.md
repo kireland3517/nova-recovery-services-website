@@ -1,5 +1,7 @@
 # Editing and publishing your proposal
 
+**Everyday editing is online now:** see [HOSTING.md](HOSTING.md) for the address and sign-in. Skip "Start and stop" below; it is only for the practice copy on your computer.
+
 Everything here runs on your computer. Nothing is on the internet until it is deployed, and signing is not built yet.
 
 ## Start and stop

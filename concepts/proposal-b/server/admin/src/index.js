@@ -18,6 +18,8 @@ export default {
       if (hit) { const row = await store.asset(env.DB, hit[1]); return secure(row ? asset(row) : bad(404, 'No such picture.')); }
       if (request.method !== 'GET' && request.method !== 'HEAD') return secure(bad(405, 'Not allowed.'));
       if (path === '/') return Response.redirect(new URL('/editor/', url), 302);
+      /* the preview loads ../index.html; the hosted file server would send that to '/', which is the editor */
+      if (path === '/index.html') return withHeaders(secure(await env.ASSETS.fetch(new URL('/', url))), { 'cache-control': 'no-store' });
       return withHeaders(secure(await env.ASSETS.fetch(request)), { 'cache-control': 'no-store' });
     } catch (e) {
       console.error(e.stack || e);

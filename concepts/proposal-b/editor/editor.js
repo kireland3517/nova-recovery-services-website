@@ -841,11 +841,13 @@
       if (!(await save())) return failed('Not published', problem || 'A newer draft was saved somewhere else. Load it first.');
       try {
         await call('/api/publish', 'POST', { revision: rev, note });
-        await loadVersions(); status(); done(`Version ${live().n} is published. The public page on this computer shows it on its next load.`);
+        await loadVersions(); status(); done(`Version ${live().n} is published. The published proposal shows it the next time it is loaded.`);
       } catch (e) { if (e.status === 409) conflict = true; status(); failed('Not published', e.message); }
     };
   }
-  const done = msg => show(`<h2>Done</h2><p>${esc(msg)}</p><p class="hint">This is running on your computer only. Nothing is on the internet until it is deployed.</p><div class="acts"><button data-close class="primary">Back to editor</button></div>`);
+  const LOCAL = ['127.0.0.1', 'localhost'].includes(location.hostname);
+  if (LOCAL) $('#where').textContent = 'Practice copy on this computer. Changes here do not reach the online proposal. Signing is not switched on yet.';
+  const done = msg => show(`<h2>Done</h2><p>${esc(msg)}</p>${LOCAL ? '<p class="hint">This is the practice copy on your computer. It does not change the online proposal.</p>' : ''}<div class="acts"><button data-close class="primary">Back to editor</button></div>`);
   const failed = (title, why) => show(`<h2>${esc(title)}</h2><div class="msg bad">${esc(why)}</div><div class="acts"><button data-close class="primary">Back to editor</button></div>`);
   $('#publish').onclick = review;
   function historyDlg() {

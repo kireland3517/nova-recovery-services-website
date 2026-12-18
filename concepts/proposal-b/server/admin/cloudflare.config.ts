@@ -13,7 +13,7 @@ const local = !deploying && !real && existsSync(keyFile) ? JSON.parse(readFileSy
 
 export default defineConfig({
 	worker: {
-		name: "nova-proposal-admin",
+		name: "proposal-editor" + (process.env.NOVA_SUFFIX || ""),
 		entrypoint,
 		compatibilityDate: "2026-09-01",
 		assets: { runWorkerFirst: true },

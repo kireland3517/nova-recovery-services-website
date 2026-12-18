@@ -11,12 +11,13 @@ import { fileURLToPath } from 'node:url';
 import { stage } from './stage.mjs';
 
 const at = p => fileURLToPath(new URL(p, import.meta.url));
-const s = JSON.parse(readFileSync(at('.local/deploy.json'), 'utf8'));
+const s = JSON.parse(readFileSync(at(process.env.NOVA_SETTINGS || '.local/deploy.json'), 'utf8'));
 if (!s.d1 || !s.allowedEmails) { console.error('.local/deploy.json needs "d1" and "allowedEmails".'); process.exit(1); }
 
 stage();
 const env = {
   ...process.env,
+  NOVA_SUFFIX: s.suffix || '',
   NOVA_D1_ID: s.d1,
   NOVA_ALLOWED_EMAILS: s.allowedEmails,
   NOVA_TEAM_DOMAIN: s.teamDomain || '',

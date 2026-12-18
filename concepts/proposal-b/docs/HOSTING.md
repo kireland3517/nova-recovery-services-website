@@ -1,23 +1,23 @@
 # The hosted proposal: addresses, sign-in, backups and recovery
 
-**Status, 18 December 2026:** both sites are online and refuse every visitor, because Cloudflare Access is not switched on yet. Nothing below about signing in works until it is.
+Hosted in the Cloudflare account **NOVA Recovery Services**, separate from Faith House. Free plan.
 
 ## Addresses
 
 | What | Address |
 | --- | --- |
-| Editor (private) | https://nova-proposal-admin.faith-house-proposal.workers.dev/editor/ |
-| Proposal (private during review) | https://nova-proposal.faith-house-proposal.workers.dev/ |
-
-`faith-house-proposal` is the workers.dev name of the whole Cloudflare account, so it appears in every address there.
+| Editor (private) | https://proposal-editor.katie-proposals.workers.dev/editor/ |
+| NOVA proposal (private during review) | https://nova-proposal.katie-proposals.workers.dev/ |
 
 ## Sign in and bookmark in Chrome
 
-1. Open the editor address. Cloudflare asks for your email address and sends a one-time code.
-2. Enter the code. You stay signed in until the session ends, then it asks again.
-3. Press **Ctrl+D**, name it "NOVA editor", choose **Bookmarks bar**. Do the same on the proposal page as "NOVA proposal".
+1. Open the editor address. Cloudflare Access shows a sign-in page. Choose Cloudflare and sign in with the account that owns this site, if you are not already signed in.
+2. You stay signed in for 24 hours, then it asks again.
+3. Press **Ctrl+D**, name it "Proposal editor", choose **Bookmarks bar**. Do the same on the proposal page as "NOVA proposal".
 
-It works the same way from any computer or browser. Your work is stored online, not on the computer.
+It works the same way from another computer or browser. Your work is stored online, not on the computer.
+
+Only the one allowed email address gets in. To change it: Cloudflare dashboard, Zero Trust, Access, Applications, and also `allowedEmails` in `server/.local/deploy.json` followed by `node deploy.mjs`.
 
 ## Everyday editing
 
@@ -27,12 +27,12 @@ Save draft, then Review and publish. Publishing changes the hosted proposal at o
 
 - **From the editor:** press **Backup** and download the file. It holds your draft and its pictures, not the version history. Do this after any big change and keep a copy somewhere else, such as Google Drive.
 - **Published versions** can never be changed or deleted, and **History** restores any of them.
-- **The whole database:** Cloudflare can return it to an earlier moment (D1 Time Travel, about the last 7 days on the free plan), or export all of it:
+- **The whole database:** Cloudflare can return it to an earlier moment (D1 Time Travel, about the last 7 days on the free plan), or export all of it, from `server/`:
 
-      node node_modules/cf/bin/cf d1 export cbe926b7-ba9e-4ecb-89c7-287e30661ba8
+      node node_modules/cf/bin/cf d1 export e0e6b7b7-bb9f-4477-a920-dcd45ca1c344
 
   Returning the whole database to an earlier time discards everything saved since. Export first.
-- **Before the move online:** `server/backups/2026-12-18-091732/` on your computer holds an exact copy of the old local database and the SQL that was loaded online. It is not in Git, so copy that folder somewhere safe too.
+- **From before the move online:** `server/backups/` on your computer holds exact copies of the old local database and the SQL that was loaded online. It is not in Git, so copy that folder somewhere safe too.
 
 ## One difference from the local copy
 
@@ -40,9 +40,17 @@ Version 1 was published when the proposal column was 920px wide with 40px margin
 
 A later change to the app's own default styling would also change how older versions look, unless their values are saved with them in the same way.
 
+## More clients later
+
+Drafts and version history are already stored per proposal (`proposal_id`), with NOVA as `nova`. Serving several clients, reusable templates and a link per client are not built yet. Pictures are shared storage, named by their contents.
+
 ## Changing the app itself
 
-Only code changes need a deployment: `node deploy.mjs` in `server/`, with settings in `server/.local/deploy.json` (not in Git). `npm start` still runs a separate practice copy on your computer. It does not share data with the online one.
+Only code changes need a deployment: `node deploy.mjs` in `server/`, with settings in `server/.local/deploy.json` (not in Git). That folder is bound to the `nova` sign-in of the `cf` tool (`cf auth activate nova`). `npm start` still runs a separate practice copy on your computer. It does not share data with the online one.
+
+## Test copy
+
+`proposal-editor-test` and `nova-proposal-test` are a second pair of sites with their own database, used to try code changes without touching your history. Same sign-in rule. Deploy to it with `NOVA_SETTINGS=.local/deploy.test.json node deploy.mjs`.
 
 ## Not switched on
 
